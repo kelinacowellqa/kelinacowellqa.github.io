@@ -326,8 +326,8 @@
         <li><strong>Studio:</strong> GDO Games</li>
         <li><strong>Credited Role:</strong> QA Lead</li>
         <li><strong>Testing dates:</strong> Ongoing from 8 June 2026</li>
-        <li><strong>Status:</strong> In development, with ongoing QA support across builds and updates</li>
-        <li><strong>Platform:</strong> PC / Browser / itch.io</li>
+        <li><strong>Platform:</strong> PC / Browser / itch.io / Steam</li>
+        <li><strong>Current focus:</strong> Quest progression, gameplay system validation, player guidance, regression testing, and Steam demo readiness</li>
         <li><strong>Current focus:</strong> Onboarding, progression clarity, feature validation, regression testing, and Steam demo readiness</li>
       </ul>
     </div>
@@ -361,7 +361,7 @@
   "isBasedOn": {
     "@type": "VideoGame",
     "name": "Grove Bound",
-    "gamePlatform": ["PC", "Browser", "itch.io"]
+    "gamePlatform": ["PC", "Browser", "itch.io", "Steam"]
   },
   "about": [
     { "@type": "Thing", "name": "Game QA" },
@@ -388,11 +388,17 @@
     "player-focused exploratory testing",
     "Steam demo QA",
     "structured QA reporting"
+  "quest state validation",
+"alternative quest sequencing",
+"concurrent quest progression",
+"save state persistence",
+"Steam installation testing",
+"game distribution testing"
   ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Role", "value": "QA Tester" },
+    { "@type": "PropertyValue", "name": "Role", "value": "QA Lead" },
     { "@type": "PropertyValue", "name": "Studio", "value": "GDO Games" },
-    { "@type": "PropertyValue", "name": "Platform", "value": "PC / Browser / itch.io" },
+    { "@type": "PropertyValue", "name": "Platform", "value": "PC / Browser / itch.io / Steam" },
     { "@type": "PropertyValue", "name": "Status", "value": "In development with ongoing QA support" },
     { "@type": "PropertyValue", "name": "Testing approach", "value": "Player-focused exploratory QA, onboarding review, progression clarity testing, regression testing, feature validation, and structured reporting" }
   ]
@@ -409,11 +415,11 @@
   </p>
 
   <p>
-    My initial work focused on onboarding, player guidance, object interaction clarity, progression flow, and the overall first-session experience. More recently, my testing has expanded into targeted quest and progression validation ahead of further content development.
+    My initial work focused on onboarding, player guidance, object interaction clarity, progression flow, and the overall first-session experience. Testing has since expanded into farming system validation, targeted quest testing, alternative progression paths, quest-state persistence, and Steam demo distribution testing.
   </p>
 
   <p>
-    My responsibilities include exploratory QA, player-facing risk identification, test planning, structured reporting, regression testing, quest and feature validation, dialogue quality checks, and practical recommendations to support continued development and future Steam demo readiness.
+    My responsibilities include test planning, charter-based exploratory and functional testing, regression testing, feature validation, player-facing risk identification, structured reporting, and practical recommendations to support continued development and Steam demo readiness.
   </p>
 </section>
 
@@ -461,29 +467,32 @@ I would highly recommend working with her."
   <ul>
     <li>Tutorial, onboarding and player guidance</li>
     <li>Early-game progression and feature discoverability</li>
-    <li>Quest progression and objective clarity</li>
+    <li>Quest progression and objective tracking</li>
+    <li>Alternative quest sequencing and concurrent objectives</li>
+    <li>Quest completion and reward feedback</li>
     <li>Inventory and quest-item interactions</li>
-    <li>Resource gathering and crafting</li>
-    <li>Cooking and buildable systems</li>
-    <li>Farming setup, planting and crop lifecycle</li>
-    <li>Watering, crop growth and harvesting behaviour</li>
-    <li>Crop processing and food-production workflows</li>
-    <li>NPC interaction and dialogue quality</li>
+    <li>Resource gathering, crafting and cooking</li>
+    <li>Buildable and storage systems</li>
+    <li>Farming and crop lifecycle validation</li>
+    <li>NPC dialogue and interaction behaviour</li>
+    <li>Save/load and quest-state persistence</li>
+    <li>Steam demo activation, installation and launch</li>
     <li>Player feedback and UX clarity</li>
   </ul>
 </section>
 
-  <section class="card">
-    <h3>🔁 Ongoing Support</h3>
-    <ul>
-      <li>Regression testing after fixes</li>
-      <li>Fix and reproduction validation</li>
-      <li>New feature and system validation</li>
-      <li>Targeted testing using developer-provided QA saves</li>
-      <li>Quest and progression validation</li>
-      <li>Continued Steam demo readiness support</li>
-    </ul>
-  </section>
+<section class="card">
+  <h3>🔁 Ongoing Support</h3>
+  <ul>
+    <li>Regression testing after fixes</li>
+    <li>Fix and reproduction validation</li>
+    <li>New feature and system validation</li>
+    <li>Targeted testing using developer-provided QA saves</li>
+    <li>Quest and progression validation</li>
+    <li>Steam demo readiness support</li>
+    <li>Planned Steam update and save compatibility testing</li>
+  </ul>
+</section>
 
 </div>
 
@@ -492,11 +501,9 @@ I would highly recommend working with her."
 <section aria-labelledby="workflow">
   <h2 id="workflow">🛠️ Workflow &amp; Communication</h2>
 
-  <p>
-    Testing is carried out through ongoing collaboration with the developer using Discord. Testing priorities
-    are aligned with current development needs, previously identified risks, newly implemented changes, and
-    areas requiring focused validation.
-  </p>
+<p>
+  Testing is organised through charter and session logs, with findings recorded separately in bug logs and player experience logs. Structured QA reports summarise testing outcomes, coverage limitations, player-facing risks, and recommended developer actions. Screenshots and video recordings support individual findings where appropriate.
+</p>
 
   <p>
     My approach varies depending on the objective of each pass, ranging from first-time-player exploratory
@@ -587,6 +594,7 @@ I would highly recommend working with her."
       <th>Aug 2026</th>
       <th>Sep 2026</th>
       <th>Oct 2026</th>
+      <th>Nov 2026</th>
     </tr>
   </thead>
 
@@ -594,6 +602,7 @@ I would highly recommend working with her."
     <tr>
       <td>Tutorial &amp; Onboarding</td>
       <td>✓</td>
+      <td>—</td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -607,12 +616,14 @@ I would highly recommend working with her."
       <td>—</td>
       <td>—</td>
       <td>—</td>
+      <td>—</td>
     </tr>
 
     <tr>
       <td>Progression &amp; Player Guidance</td>
       <td>✓</td>
       <td>—</td>
+      <td>✓</td>
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
@@ -625,12 +636,24 @@ I would highly recommend working with her."
       <td>✓</td>
       <td>—</td>
       <td>—</td>
+      <td>✓</td>
+    </tr>
+
+    <tr>
+      <td>Alternative Quest Sequencing</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>✓</td>
     </tr>
 
     <tr>
       <td>Inventory &amp; Item Interactions</td>
       <td>✓</td>
       <td>—</td>
+      <td>✓</td>
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
@@ -643,6 +666,7 @@ I would highly recommend working with her."
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -652,6 +676,7 @@ I would highly recommend working with her."
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -661,6 +686,7 @@ I would highly recommend working with her."
       <td>—</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -670,6 +696,7 @@ I would highly recommend working with her."
       <td>—</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -679,6 +706,7 @@ I would highly recommend working with her."
       <td>—</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
     </tr>
 
     <tr>
@@ -688,10 +716,12 @@ I would highly recommend working with her."
       <td>✓</td>
       <td>—</td>
       <td>—</td>
+      <td>✓</td>
     </tr>
 
     <tr>
       <td>Dialogue System &amp; Content Quality</td>
+      <td>✓</td>
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
@@ -706,12 +736,14 @@ I would highly recommend working with her."
       <td>—</td>
       <td>✓</td>
       <td>✓</td>
+      <td>✓</td>
     </tr>
 
     <tr>
       <td>Regression &amp; Fix Validation</td>
       <td>✓</td>
       <td>✓</td>
+      <td>—</td>
       <td>—</td>
       <td>—</td>
       <td>—</td>
@@ -724,6 +756,27 @@ I would highly recommend working with her."
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>✓</td>
+    </tr>
+
+    <tr>
+      <td>Steam Activation &amp; Installation</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>✓</td>
+    </tr>
+
+    <tr>
+      <td>Steam Launch &amp; Relaunch</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>✓</td>
     </tr>
   </tbody>
 </table>
@@ -732,34 +785,52 @@ I would highly recommend working with her."
   ✓ Tested during this period &nbsp;&nbsp; — Not tested or not a focus during this period
 </p>
 </section>
-
+    
 <hr>
 
 <section aria-labelledby="quest-progression-testing">
   <h2 id="quest-progression-testing">🗺️ Quest &amp; Progression Testing</h2>
 
   <p>
-    As development progressed, my testing expanded into focused validation of existing quest content ahead of further planned content development.
+    As development progressed, my testing expanded into focused, charter-based validation of existing quest content, covering objective discovery, NPC interactions, progression flow, puzzles, completion feedback, and quest-state persistence.
   </p>
 
   <p>
-    I carried out exploratory quest playthroughs from a first-time-player perspective, testing progression flow, objective clarity, inventory interactions, puzzles, resource gathering, crafting, cooking, and NPC dialogue.
+    I carried out exploratory quest testing from a first-time-player perspective, assessing not only whether objectives could be completed, but whether players could understand the required actions using the information provided by the game.
   </p>
 
   <p>
-    A key part of this testing was evaluating not only whether quest systems functioned correctly, but whether the intended progression could be understood using the information available to the player.
+    Where progression became unclear, I avoided requesting the intended solution from the developer. Instead, I tested logical player actions and documented where the progression path could not be determined naturally.
+  </p>
+
+  <h3>Alternative Quest Sequencing</h3>
+
+  <p>
+    Using developer-provided save states, I restored the same starting conditions and changed the order of NPC interactions to investigate alternative progression paths.
   </p>
 
   <p>
-    Where progression became unclear, I avoided requesting the intended solution from the developer. Instead, I tested logical player actions, documented the resulting behaviour, and reported where the progression path could not be determined naturally. This preserved the value of the first-time-player perspective and helped identify discoverability and guidance issues.
+    This allowed me to validate NPC redirection, concurrent quest progression, dialogue consistency, and whether subsequent objectives could be accessed while earlier objectives remained incomplete.
+  </p>
+
+  <h3>Objective Tracking &amp; Completion Feedback</h3>
+
+  <p>
+    Testing identified situations where quest mechanics functioned correctly, but the game did not sufficiently communicate objective requirements, individual action success, completion status, or the next stage of progression.
   </p>
 
   <p>
-    Individual systems and progression steps were isolated where appropriate to distinguish functional defects from unclear instructions, missing feedback, or player-facing communication issues. This allowed findings to be reported according to the underlying problem rather than treating every unexpected result as a bug.
+    These findings were documented separately from functional defects, with recommendations addressing the combined impact of missing guidance and feedback on player progression.
+  </p>
+
+  <h3>Quest-State Persistence &amp; Dialogue</h3>
+
+  <p>
+    Quest progression was checked across repeated save, exit, and reload cycles. Dialogue was reviewed for consistency with previous NPC interactions and current objective states, alongside grammar, spelling, punctuation, formatting, and readability.
   </p>
 
   <p>
-    Dialogue was also reviewed during these passes for grammar, spelling, punctuation, capitalisation, formatting, and clarity.
+    Coverage limitations, equipment dependencies, and unconfirmed design behaviour were documented to distinguish verified results from areas requiring further testing or developer clarification.
   </p>
 </section>
 
@@ -797,6 +868,74 @@ I would highly recommend working with her."
   </p>
 </section>
     
+    <hr>
+
+<section aria-labelledby="steam-testing">
+  <h2 id="steam-testing">💻 Steam Demo &amp; Distribution Testing</h2>
+
+  <p>
+    As part of the project's Steam demo preparation, I was provided with early access through a developer-issued Steam key to validate the distribution and installation process.
+  </p>
+
+  <p>
+    Testing focused on the steps a player would encounter when accessing the demo through Steam, from product activation through to successful installation and launch.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Verification Area</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Steam key activation</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Correct product activation</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Steam Library availability</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Download and installation</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Initial launch</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Main menu functionality</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Game exit and relaunch</td>
+        <td>Pass</td>
+      </tr>
+      <tr>
+        <td>Automatic Steam update delivery</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>Cross-build save compatibility</td>
+        <td>Pending</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    All nine initial verification checks passed with no issues identified.
+    Further testing is planned to validate automatic Steam update delivery,
+    post-update launch behaviour, and existing save compatibility once an
+    updated build becomes available.
+  </p>
+</section>
+
     <hr>
 
 <section aria-labelledby="risk-areas">
@@ -844,6 +983,16 @@ I would highly recommend working with her."
         <td>Retention Risk</td>
         <td>Repeated uncertainty around progression, interactions, or system behaviour can interrupt gameplay flow and reduce motivation to continue.</td>
       </tr>
+
+      <tr>
+  <td>Objective Tracking &amp; Completion Feedback</td>
+  <td>Players may complete an objective without recognising their success or understanding whether further actions are required.</td>
+</tr>
+
+<tr>
+  <td>Dialogue &amp; Quest-State Consistency</td>
+  <td>Dialogue options that do not reflect previous interactions or current objective states can make progression unclear and disrupt narrative continuity.</td>
+</tr>
     </tbody>
   </table>
 </section>
@@ -898,20 +1047,28 @@ I would highly recommend working with her."
         <td>Testing browser-based builds and player-facing functionality.</td>
       </tr>
       <tr>
-        <td>Developer-Provided Save States</td>
-        <td>Accessing specific progression points for focused quest and feature testing.</td>
+        <td>itch.io</td>
+        <td>Accessing and testing available project builds.</td>
+      </tr>
+      <tr>
+        <td>Steam</td>
+        <td>Demo key activation, product entitlement, download, installation, launch, and relaunch verification.</td>
+      </tr>
+      <tr>
+        <td>Developer-Provided JSON Save Files</td>
+        <td>Accessing specific progression points and restoring consistent starting conditions for targeted quest, feature, and alternative progression testing.</td>
       </tr>
       <tr>
         <td>Google Docs</td>
-        <td>QA summaries and structured test reporting.</td>
+        <td>Structured QA reports, testing summaries, coverage limitations, and developer recommendations.</td>
       </tr>
       <tr>
         <td>Google Sheets</td>
-        <td>Bug logs and friction tracking.</td>
+        <td>Charter logs, session logs, bug logs, and player experience logs.</td>
       </tr>
       <tr>
         <td>Discord</td>
-        <td>Developer communication, testing priorities, and feedback discussion.</td>
+        <td>Developer communication, testing priorities, design clarification, and feedback discussion.</td>
       </tr>
       <tr>
         <td>Screenshot Evidence</td>
@@ -919,16 +1076,12 @@ I would highly recommend working with her."
       </tr>
       <tr>
         <td>Video Evidence</td>
-        <td>Capturing gameplay behaviour and reproduction evidence.</td>
-      </tr>
-      <tr>
-        <td>itch.io</td>
-        <td>Accessing and testing available project builds.</td>
+        <td>Capturing gameplay behaviour and supporting bug reproduction.</td>
       </tr>
     </tbody>
   </table>
 </section>
-
+  
 <hr>
 
 <section aria-labelledby="case-study-shows">
@@ -936,20 +1089,17 @@ I would highly recommend working with her."
 
   <ul>
     <li>Ongoing QA Lead responsibility on an actively developed indie project.</li>
-    <li>Player-focused exploratory testing from a first-time-user perspective.</li>
-    <li>Charter-based testing adapted to developer priorities and changing builds.</li>
-    <li>Targeted quest, progression, farming, and feature validation using developer-provided test states.</li>
-    <li>Testing of interconnected inventory, gathering, crafting, farming, cooking, and progression systems.</li>
-    <li>End-to-end validation of gameplay workflows, including planting, growth, harvesting, crop processing, and food production.</li>
-    <li>Controlled comparison testing to validate system behaviour, including the effect of watering on crop growth.</li>
-    <li>Identification of onboarding, progression, usability, feedback, and feature-discoverability risks.</li>
-    <li>Investigation of unexpected behaviour to distinguish functional defects, intended behaviour, and player-experience issues.</li>
-    <li>Reclassification of findings when developer clarification establishes intended design behaviour.</li>
-    <li>Dialogue and content-quality checks alongside functional gameplay testing.</li>
-    <li>Structured QA reporting with reproducible findings, evidence, player-impact analysis, and clear developer recommendations.</li>
-    <li>Regression planning and feature validation across multiple development updates.</li>
-    <li>Independent testing based on priorities agreed directly with the developer.</li>
-    <li>Ongoing contribution to player-experience improvements and future demo readiness.</li>
+    <li>Independent, charter-based exploratory and functional testing aligned with developer priorities.</li>
+    <li>First-time-player testing focused on onboarding, progression clarity, and feature discoverability.</li>
+    <li>Targeted quest, farming, and interconnected gameplay system validation.</li>
+    <li>Controlled comparison testing and restoration of consistent test states.</li>
+    <li>Alternative quest sequencing and concurrent objective validation.</li>
+    <li>Save/load and quest-state persistence testing.</li>
+    <li>Identification of objective tracking, completion feedback, and dialogue consistency risks.</li>
+    <li>Investigation and classification of functional defects, intended behaviour, and player-facing usability concerns.</li>
+    <li>Steam demo activation, installation, and launch verification.</li>
+    <li>Structured QA documentation, supporting evidence, and actionable developer recommendations.</li>
+    <li>Regression planning and ongoing QA support across development builds.</li>
   </ul>
 </section>
 
