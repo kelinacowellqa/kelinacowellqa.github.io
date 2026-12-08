@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://kelinacowellqa.github.io/Game-QA-Portfolio/grove-bound.html" />
   <link rel="stylesheet" href="/assets/css/site.css?v=5">
 
- <style>
+<style>
   .hero{
     width:100%;
     height:260px;
@@ -57,14 +57,46 @@
   }
 
   @keyframes heroPulse{
-    0%{ box-shadow:0 0 14px rgba(0,255,240,0.28),0 0 28px rgba(0,255,240,0.16),0 0 52px rgba(0,255,240,0.10); }
-    50%{ box-shadow:0 0 22px rgba(0,255,240,0.42),0 0 42px rgba(0,255,240,0.24),0 0 72px rgba(0,255,240,0.14); }
-    100%{ box-shadow:0 0 14px rgba(0,255,240,0.28),0 0 28px rgba(0,255,240,0.16),0 0 52px rgba(0,255,240,0.10); }
+    0%{
+      box-shadow:
+        0 0 14px rgba(0,255,240,0.28),
+        0 0 28px rgba(0,255,240,0.16),
+        0 0 52px rgba(0,255,240,0.10);
+    }
+
+    50%{
+      box-shadow:
+        0 0 22px rgba(0,255,240,0.42),
+        0 0 42px rgba(0,255,240,0.24),
+        0 0 72px rgba(0,255,240,0.14);
+    }
+
+    100%{
+      box-shadow:
+        0 0 14px rgba(0,255,240,0.28),
+        0 0 28px rgba(0,255,240,0.16),
+        0 0 52px rgba(0,255,240,0.10);
+    }
   }
 
-  body h2{ margin:32px 0 12px !important; }
-  body hr{ margin:28px 0 !important; }
-  body p{ line-height:1.7 !important; margin:0 0 14px !important; }
+  @media (prefers-reduced-motion:reduce){
+    .hero::after{
+      animation:none;
+    }
+  }
+
+  body h2{
+    margin:32px 0 12px !important;
+  }
+
+  body hr{
+    margin:28px 0 !important;
+  }
+
+  body p{
+    line-height:1.7 !important;
+    margin:0 0 14px !important;
+  }
 
   body ul,
   body ol{
@@ -203,99 +235,146 @@
     margin-bottom:20px;
   }
 
-   .impact-image{
-  margin:18px auto;
-  max-width:320px;
-  text-align:center;
-}
+  /* Impact Image */
 
-.impact-image img{
-  width:100%;
-  height:auto;
-  border-radius:10px;
-  border:1px solid var(--line);
-  box-shadow:0 6px 18px rgba(0,0,0,.28);
-}
-
-.testimonial-card{
-  margin:24px 0 28px;
-  padding:20px 22px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-left:4px solid #00fff0;
-  border-radius:14px;
-  box-shadow:0 10px 30px rgba(0,0,0,.28);
-}
-
-.testimonial-card h2{
-  margin:0 0 12px !important;
-}
-
-.testimonial-card blockquote{
-  margin:0;
-  padding:14px 18px;
-  border-left:0;
-  background:rgba(0,255,240,.04);
-  color:#cfd6dd;
-  font-size:1.05rem;
-  line-height:1.75;
-  font-style:italic;
-  border-radius:10px;
-}
-
-.testimonial-card blockquote em{
-  color:#ffffff;
-}
-
-.testimonial-author{
-  margin:14px 0 0 !important;
-  color:#00fff0;
-  font-weight:700;
-  text-align:right;
-}
-
-.project-overview-grid{
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) 500px;
-  gap:28px;
-  align-items:start;
-}
-
-.project-overview-video{
-  padding-top:6px;
-}
-
-.project-overview-video iframe{
-  width:100%;
-  aspect-ratio:16/9;
-  display:block;
-  border:none;
-  border-radius:12px;
-  box-shadow:
-    0 0 12px rgba(0,255,240,.18),
-    0 0 24px rgba(0,255,240,.08);
-}
-
-@media (max-width:900px){
-  .project-overview-grid{
-    grid-template-columns:1fr;
+  .impact-image{
+    margin:18px auto;
+    max-width:320px;
+    text-align:center;
   }
-}
 
-@media (max-width:640px){
+  .impact-image img{
+    width:100%;
+    height:auto;
+    border-radius:10px;
+    border:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(0,0,0,.28);
+  }
+
+  /* Developer Feedback */
+
   .testimonial-card{
-    padding:16px;
+    position:relative;
+    margin:18px 0 28px;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:14px;
+    box-shadow:none;
   }
 
-  .testimonial-card blockquote{
-    padding:12px 14px;
-    font-size:1rem;
+  .testimonial-image{
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    border-radius:14px;
+    border:0;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+
+  /* Accessible Testimonial Text */
+
+  .testimonial-text{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .testimonial-quote{
+    margin:0;
+    padding:14px 18px;
+    border-left:3px solid #00fff0;
+    background:rgba(0,255,240,.04);
+    color:#cfd6dd;
+    font-size:1.05rem;
+    line-height:1.75;
+    font-style:italic;
+    border-radius:10px;
+  }
+
+  .testimonial-quote p:last-child{
+    margin-bottom:0 !important;
   }
 
   .testimonial-author{
-    text-align:left;
+    margin:14px 0 0 !important;
+    color:#00fff0;
+    font-weight:700;
+    text-align:right;
   }
-}
+
+  /* Project Overview */
+
+  .project-overview-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 500px;
+    gap:28px;
+    align-items:start;
+  }
+
+  .project-overview-video{
+    padding-top:6px;
+  }
+
+  .project-overview-video iframe{
+    width:100%;
+    aspect-ratio:16/9;
+    display:block;
+    border:none;
+    border-radius:12px;
+    box-shadow:
+      0 0 12px rgba(0,255,240,.18),
+      0 0 24px rgba(0,255,240,.08);
+  }
+
+  @media (max-width:900px){
+    .project-overview-grid{
+      grid-template-columns:1fr;
+    }
+  }
+
+  /* Mobile Developer Feedback */
+
+  @media (max-width:640px){
+    .testimonial-image{
+      display:none;
+    }
+
+    .testimonial-card{
+      padding:16px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+
+    .testimonial-text{
+      position:static;
+      width:auto;
+      height:auto;
+      padding:0;
+      margin:0;
+      overflow:visible;
+      clip-path:none;
+      white-space:normal;
+      border:0;
+    }
+
+    .testimonial-quote{
+      padding:12px 14px;
+      font-size:1rem;
+    }
+
+    .testimonial-author{
+      text-align:left;
+    }
+  }
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
@@ -425,27 +504,39 @@
 
 <hr>
 
-    <section aria-labelledby="developer-feedback">
+<section aria-labelledby="developer-feedback">
   <h2 id="developer-feedback">Developer Feedback</h2>
 
   <div class="testimonial-card">
-    <blockquote class="testimonial-quote">
-      <p>
-        “Kelina is a pleasure to work with. She is hardworking and provides genuine insight into Grove Bound, approaching it from the perspective of a first time player. Her feedback on player onboarding was essential and greatly improved the overall flow through her suggestions.
-</p>
-      
- <p>     
-She is very good at understanding my needs as a developer and turning them into effective test plans. She requires very little supervision and is more than capable of working independently. Her work was always delivered promptly and included excellent breakdowns and documentation.
-I would highly recommend working with her."
-      </p>
-    </blockquote>
 
-    <p class="testimonial-author">
-      — Glenn Osborne, Founder, GDO Games
-    </p>
+    <img
+      src="/assets/img/grovebounddevfeedback.png"
+      alt=""
+      class="testimonial-image"
+      loading="lazy"
+      decoding="async"
+      width="1645"
+      height="928"
+    >
+
+    <div class="testimonial-text">
+      <blockquote class="testimonial-quote">
+        <p>
+          “Kelina is a pleasure to work with. She is hardworking and provides genuine insight into Grove Bound, approaching it from the perspective of a first time player. Her feedback on player onboarding was essential and greatly improved the overall flow through her suggestions.
+        </p>
+
+        <p>
+          She is very good at understanding my needs as a developer and turning them into effective test plans. She requires very little supervision and is more than capable of working independently. Her work was always delivered promptly and included excellent breakdowns and documentation. I would highly recommend working with her.”
+        </p>
+      </blockquote>
+
+      <p class="testimonial-author">
+        — Glenn Osborne, Founder, GDO Games
+      </p>
+    </div>
+
   </div>
 </section>
-
     <hr>
 
 <div class="grid-3">
