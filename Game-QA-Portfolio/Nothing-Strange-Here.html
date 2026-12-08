@@ -17,281 +17,364 @@
   <link rel="canonical" href="https://kelinacowellqa.github.io/Game-QA-Portfolio/Nothing-Strange-Here.html" />
   <link rel="stylesheet" href="/assets/css/site.css?v=5">
 
-  <style>
-    .hero{
-      width:100%;
-      height:260px;
-      position:relative;
-      margin:28px 0 26px !important;
-      padding:0 !important;
-      border:0;
-      border-radius:20px;
-      background:transparent !important;
-      box-shadow:none !important;
-      overflow:visible !important;
-    }
+ <style>
+  .hero{
+    width:100%;
+    height:260px;
+    position:relative;
+    margin:28px 0 26px !important;
+    padding:0 !important;
+    border:0;
+    border-radius:20px;
+    background:transparent !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+  }
 
-    .hero img{
-      width:100%;
-      height:100%;
-      display:block;
-      object-fit:cover;
-      object-position:center center;
-      border-radius:20px;
-      border:0;
-      box-shadow:none !important;
-      background:transparent;
-    }
+  .hero img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center center;
+    border-radius:20px;
+    border:0;
+    box-shadow:none !important;
+    background:transparent;
+  }
 
-    .hero::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:20px;
-      pointer-events:none;
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    pointer-events:none;
+    box-shadow:
+      0 0 14px rgba(0,255,240,0.28),
+      0 0 28px rgba(0,255,240,0.16),
+      0 0 52px rgba(0,255,240,0.10);
+    animation:heroPulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes heroPulse{
+    0%{
       box-shadow:
         0 0 14px rgba(0,255,240,0.28),
         0 0 28px rgba(0,255,240,0.16),
         0 0 52px rgba(0,255,240,0.10);
-      animation:heroPulse 3.2s ease-in-out infinite;
     }
 
-    @keyframes heroPulse{
-      0%{ box-shadow:0 0 14px rgba(0,255,240,0.28),0 0 28px rgba(0,255,240,0.16),0 0 52px rgba(0,255,240,0.10); }
-      50%{ box-shadow:0 0 22px rgba(0,255,240,0.42),0 0 42px rgba(0,255,240,0.24),0 0 72px rgba(0,255,240,0.14); }
-      100%{ box-shadow:0 0 14px rgba(0,255,240,0.28),0 0 28px rgba(0,255,240,0.16),0 0 52px rgba(0,255,240,0.10); }
+    50%{
+      box-shadow:
+        0 0 22px rgba(0,255,240,0.42),
+        0 0 42px rgba(0,255,240,0.24),
+        0 0 72px rgba(0,255,240,0.14);
     }
 
-    body h2{ margin:32px 0 12px !important; }
-    body hr{ margin:28px 0 !important; }
-    body p{ line-height:1.7 !important; margin:0 0 14px !important; }
-
-    body ul,
-    body ol{
-      margin:12px 0 20px !important;
-      padding-left:1.3rem !important;
+    100%{
+      box-shadow:
+        0 0 14px rgba(0,255,240,0.28),
+        0 0 28px rgba(0,255,240,0.16),
+        0 0 52px rgba(0,255,240,0.10);
     }
-
-    body li{
-      line-height:1.7 !important;
-      margin:8px 0 !important;
-    }
-
-    .cta-row{
-      margin:20px 0 34px !important;
-      text-align:center;
-    }
-
-    .cta-row .cta-btn{
-      margin:6px 8px;
-    }
-
-    @media (max-width:560px){
-      .cta-row .cta-btn{
-        display:block;
-        margin:8px auto;
-        width:fit-content;
-      }
-    }
-
-    .grid-3{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-      margin:12px 0;
-    }
-
-    .grid-2{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:14px;
-      margin:12px 0;
-    }
-
-    .grid-3 .card,
-    .grid-2 .card{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:16px;
-    }
-
-    .grid-3 .card h3,
-    .grid-2 .card h3{
-      margin-top:0;
-    }
-
-    @media (max-width:900px){
-      .grid-3,
-      .grid-2{
-        grid-template-columns:1fr 1fr;
-      }
-    }
-
-    @media (max-width:640px){
-      .grid-3,
-      .grid-2{
-        grid-template-columns:1fr;
-      }
-    }
-
-    table{
-      width:100%;
-      border-collapse:collapse;
-      background:#0f1215;
-      border:1px solid rgba(255,255,255,.08);
-      margin:12px 0;
-      border-radius:8px;
-      overflow:hidden;
-    }
-
-    thead th{
-      background:rgba(0,255,240,.08);
-      color:#00fff0;
-      text-align:left;
-      font-weight:700;
-      font-size:14px;
-      padding:12px 14px;
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
-
-    tbody td,
-    tbody th{
-      color:#cfd6dd;
-      padding:12px 14px;
-      vertical-align:top;
-    }
-
-    thead th+th,
-    tbody td+td,
-    tbody th+td{
-      border-left:1px solid rgba(255,255,255,.08);
-    }
-
-    tbody tr+tr td,
-    tbody tr+tr th{
-      border-top:1px solid rgba(255,255,255,.08);
-    }
-
-    blockquote{
-      border-left:3px solid #00fff0;
-      margin:18px 0;
-      padding:12px 18px;
-      background:rgba(0,255,240,.04);
-      color:#cfd6dd;
-    }
-
-    .service-card{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:16px;
-      box-shadow:0 10px 30px rgba(0,0,0,.35);
-    }
-
-    .service-card.hero-copy{
-      max-width:900px;
-      margin:0 auto;
-      padding:20px 24px;
-      text-align:center;
-    }
-
-    .service-card.hero-copy h2{
-      margin-top:0;
-    }
-
-    .service-card.hero-copy .lead{
-      margin-bottom:20px;
-    }
-
-    .placeholder-note{
-      border:1px dashed rgba(0,255,240,.35);
-      background:rgba(0,255,240,.04);
-      padding:14px 16px;
-      border-radius:10px;
-      color:#cfd6dd;
-      margin:16px 0;
-    }
-
-.testimonial-card{
-  margin:24px 0 28px;
-  padding:20px 22px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-left:4px solid #00fff0;
-  border-radius:14px;
-  box-shadow:0 10px 30px rgba(0,0,0,.28);
-}
-
-.testimonial-card h2{
-  margin:0 0 12px !important;
-}
-
-.testimonial-card blockquote{
-  margin:0;
-  padding:14px 18px;
-  border-left:0;
-  background:rgba(0,255,240,.04);
-  color:#cfd6dd;
-  font-size:1.05rem;
-  line-height:1.75;
-  font-style:italic;
-  border-radius:10px;
-}
-
-.testimonial-card blockquote em{
-  color:#ffffff;
-}
-
-.testimonial-author{
-  margin:14px 0 0 !important;
-  color:#00fff0;
-  font-weight:700;
-  text-align:right;
-}
-
-.project-overview-grid{
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) 500px;
-  gap:28px;
-  align-items:start;
-}
-
-.project-overview-video{
-  padding-top:6px;
-}
-
-.project-overview-video iframe{
-  width:100%;
-  aspect-ratio:16/9;
-  display:block;
-  border:none;
-  border-radius:12px;
-  box-shadow:
-    0 0 12px rgba(0,255,240,.18),
-    0 0 24px rgba(0,255,240,.08);
-}
-
-@media (max-width:900px){
-  .project-overview-grid{
-    grid-template-columns:1fr;
   }
-}
 
-@media (max-width:640px){
-  .testimonial-card{
+  @media (prefers-reduced-motion:reduce){
+    .hero::after{
+      animation:none;
+    }
+  }
+
+  body h2{
+    margin:32px 0 12px !important;
+  }
+
+  body hr{
+    margin:28px 0 !important;
+  }
+
+  body p{
+    line-height:1.7 !important;
+    margin:0 0 14px !important;
+  }
+
+  body ul,
+  body ol{
+    margin:12px 0 20px !important;
+    padding-left:1.3rem !important;
+  }
+
+  body li{
+    line-height:1.7 !important;
+    margin:8px 0 !important;
+  }
+
+  .cta-row{
+    margin:20px 0 34px !important;
+    text-align:center;
+  }
+
+  .cta-row .cta-btn{
+    margin:6px 8px;
+  }
+
+  @media (max-width:560px){
+    .cta-row .cta-btn{
+      display:block;
+      margin:8px auto;
+      width:fit-content;
+    }
+  }
+
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin:12px 0;
+  }
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin:12px 0;
+  }
+
+  .grid-3 .card,
+  .grid-2 .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
     padding:16px;
   }
 
-  .testimonial-card blockquote{
+  .grid-3 .card h3,
+  .grid-2 .card h3{
+    margin-top:0;
+  }
+
+  @media (max-width:900px){
+    .grid-3,
+    .grid-2{
+      grid-template-columns:1fr 1fr;
+    }
+  }
+
+  @media (max-width:640px){
+    .grid-3,
+    .grid-2{
+      grid-template-columns:1fr;
+    }
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:#0f1215;
+    border:1px solid rgba(255,255,255,.08);
+    margin:12px 0;
+    border-radius:8px;
+    overflow:hidden;
+  }
+
+  thead th{
+    background:rgba(0,255,240,.08);
+    color:#00fff0;
+    text-align:left;
+    font-weight:700;
+    font-size:14px;
     padding:12px 14px;
-    font-size:1rem;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+
+  tbody td,
+  tbody th{
+    color:#cfd6dd;
+    padding:12px 14px;
+    vertical-align:top;
+  }
+
+  thead th+th,
+  tbody td+td,
+  tbody th+td{
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+
+  tbody tr+tr td,
+  tbody tr+tr th{
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+
+  blockquote{
+    border-left:3px solid #00fff0;
+    margin:18px 0;
+    padding:12px 18px;
+    background:rgba(0,255,240,.04);
+    color:#cfd6dd;
+  }
+
+  .service-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+
+  .service-card.hero-copy{
+    max-width:900px;
+    margin:0 auto;
+    padding:20px 24px;
+    text-align:center;
+  }
+
+  .service-card.hero-copy h2{
+    margin-top:0;
+  }
+
+  .service-card.hero-copy .lead{
+    margin-bottom:20px;
+  }
+
+  /* Placeholder Note */
+
+  .placeholder-note{
+    border:1px dashed rgba(0,255,240,.35);
+    background:rgba(0,255,240,.04);
+    padding:14px 16px;
+    border-radius:10px;
+    color:#cfd6dd;
+    margin:16px 0;
+  }
+
+  /* Developer Feedback */
+
+  .testimonial-card{
+    position:relative;
+    margin:18px 0 28px;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:14px;
+    box-shadow:none;
+  }
+
+  .testimonial-image{
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    border-radius:14px;
+    border:0;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+
+  /* Accessible Testimonial Text */
+
+  .testimonial-text{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .testimonial-quote{
+    margin:0;
+    padding:14px 18px;
+    border-left:3px solid #00fff0;
+    background:rgba(0,255,240,.04);
+    color:#cfd6dd;
+    font-size:1.05rem;
+    line-height:1.75;
+    font-style:italic;
+    border-radius:10px;
+  }
+
+  .testimonial-quote em{
+    color:#ffffff;
+  }
+
+  .testimonial-quote p:last-child{
+    margin-bottom:0 !important;
   }
 
   .testimonial-author{
-    text-align:left;
+    margin:14px 0 0 !important;
+    color:#00fff0;
+    font-weight:700;
+    text-align:right;
   }
-}
-  </style>
+
+  /* Project Overview */
+
+  .project-overview-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 500px;
+    gap:28px;
+    align-items:start;
+  }
+
+  .project-overview-video{
+    padding-top:6px;
+  }
+
+  .project-overview-video iframe{
+    width:100%;
+    aspect-ratio:16/9;
+    display:block;
+    border:none;
+    border-radius:12px;
+    box-shadow:
+      0 0 12px rgba(0,255,240,.18),
+      0 0 24px rgba(0,255,240,.08);
+  }
+
+  @media (max-width:900px){
+    .project-overview-grid{
+      grid-template-columns:1fr;
+    }
+  }
+
+  /* Mobile Developer Feedback */
+
+  @media (max-width:640px){
+    .testimonial-image{
+      display:none;
+    }
+
+    .testimonial-card{
+      padding:16px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+
+    .testimonial-text{
+      position:static;
+      width:auto;
+      height:auto;
+      padding:0;
+      margin:0;
+      overflow:visible;
+      clip-path:none;
+      white-space:normal;
+      border:0;
+    }
+
+    .testimonial-quote{
+      padding:12px 14px;
+      font-size:1rem;
+    }
+
+    .testimonial-author{
+      text-align:left;
+    }
+  }
+</style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -444,19 +527,31 @@
 
 <hr>
 
-        <section aria-labelledby="developer-feedback">
+<section aria-labelledby="developer-feedback">
   <h2 id="developer-feedback">Developer Feedback</h2>
 
   <div class="testimonial-card">
-    <blockquote class="testimonial-quote">
-      <p>
-        “Kelina gave very precise and clear documents with all problems that she encountered. She highlighted several problems to player guidance and progression which we had completely missed.”
-      </p>
-    </blockquote>
 
-    <p class="testimonial-author">
-      — Hampus, Producer, Dandelion Developers
-    </p>
+    <img
+      src="/assets/img/nothingstrangehere_devfeedback.png"
+      alt=""
+      class="testimonial-image"
+      loading="lazy"
+      decoding="async"
+    >
+
+    <div class="testimonial-text">
+      <blockquote class="testimonial-quote">
+        <p>
+          “Kelina gave very precise and clear documents with all problems that she encountered. She highlighted several problems to player guidance and progression which we had completely missed.”
+        </p>
+      </blockquote>
+
+      <p class="testimonial-author">
+        — Hampus, Producer, Dandelion Developers
+      </p>
+    </div>
+
   </div>
 </section>
 
