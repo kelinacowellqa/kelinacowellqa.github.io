@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Echoes of Delivery – Sample Game QA Report | Kelina Cowell</title>
+<style>
+:root{color-scheme:dark;--teal:#00fff0;--bg:#0b0f14;--panel:#11161b;--text:#cfd6dd;--muted:#a9b3bd;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 18px 48px}
+h1,h2{color:var(--teal);line-height:1.25}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:12px 0 6px}
+h2{font-size:1.1rem;margin:0}
+p{margin:8px 0 16px}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.intro{color:var(--muted);font-size:.96rem}
+.controls{position:sticky;top:0;z-index:2;display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+button{appearance:none;font:inherit;font-weight:650;color:var(--teal);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+.pager button:first-child{justify-self:start}.pager button:last-child{justify-self:end}
+#page-status{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.page-buttons{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.page-buttons button{min-width:44px;padding:6px 10px}
+.page-buttons button[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.report-page{background:var(--panel);padding:14px;margin:0 0 24px;border:1px solid var(--line);border-radius:12px}
+.page-title{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.image-link{display:block;max-width:860px;margin:auto;cursor:zoom-in}
+.image-link img{display:block;width:100%;height:auto;background:white;border-radius:4px}
+details{padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:12px}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+.transcript{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+@media(max-width:540px){main{padding:16px 8px}.report-page{padding:8px}.controls{padding:8px;gap:6px}.page-title{padding:4px}.pager button{padding:6px 10px}.page-buttons{gap:4px}.page-buttons button{min-width:38px;min-height:38px;padding:4px 7px}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/freelance-game-qa-services.html">← Back to Game QA Services</a></p>
+<h1>Echoes of Delivery – Sample Game QA Report</h1>
+<p class="intro">Prepared by Kelina Cowell • 10 pages. Use the page controls or arrow keys to browse. Select an image to view the full-size PNG, or expand its text version.</p>
+
+<div id="report-carousel" role="region" aria-roledescription="carousel" aria-label="Sample QA report">
+  <nav class="controls" id="report-controls" aria-label="Report page controls" hidden>
+    <div class="pager">
+      <button type="button" id="prev-page" aria-label="Previous report page">← Previous</button>
+      <span id="page-status" role="status" aria-live="polite" aria-atomic="true">Page 1 of 10</span>
+      <button type="button" id="next-page" aria-label="Next report page">Next →</button>
+    </div>
+    <div class="page-buttons" aria-label="Choose a report page"><button type="button" data-page="1" aria-label="Page 1" aria-current="page">1</button>
+<button type="button" data-page="2" aria-label="Page 2">2</button>
+<button type="button" data-page="3" aria-label="Page 3">3</button>
+<button type="button" data-page="4" aria-label="Page 4">4</button>
+<button type="button" data-page="5" aria-label="Page 5">5</button>
+<button type="button" data-page="6" aria-label="Page 6">6</button>
+<button type="button" data-page="7" aria-label="Page 7">7</button>
+<button type="button" data-page="8" aria-label="Page 8">8</button>
+<button type="button" data-page="9" aria-label="Page 9">9</button>
+<button type="button" data-page="10" aria-label="Page 10">10</button></div>
+  </nav>
+  <section class="report-page" id="page-1" role="group" aria-roledescription="slide" aria-labelledby="page-1-title">
+    <div class="page-title"><h2 id="page-1-title">Page 1 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-01.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-01.png" target="_blank" rel="noopener" aria-label="Open report page 1 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-01.png" width="1490" height="2105" alt="Echoes of Delivery QA report, page 1. Text version available below."></a>
+    <details><summary>Read page 1 as text</summary><div class="transcript">Echoes of Delivery - Game QA Report 
+Onboarding Failure QA Pass | Pre-Alpha PC 
+QA Tester: Kelina Cowell
+Test Date: 05 May 2026
+Build: Pre-Alpha v0.2.0 (Major Update)
+Test Type: Focused Exploratory Testing 
+ 
+Test Overview &amp; Environment 
+Parameter 
+Details 
+Game 
+Echoes of Delivery 
+Developer 
+Innervision Studio 
+Build 
+Pre-Alpha v0.2.0 (Major Update) 
+Platform 
+PC – Windows 11 
+Resolution 
+1920 × 1080 
+Input Method 
+Keyboard and mouse 
+Test Method 
+Focused exploratory testing 
+Test Conditions 
+Fresh save, first-time-player 
+perspective 
+Session Duration 30 minutes 
+ 
+Test Objectives &amp; Scope 
+Test Objective 
+Assess whether a new player can understand and initiate the core driving interaction, steer 
+the vehicle, recover from mistakes and continue tutorial progression without prior knowledge 
+of the driving system. 
+Scope of Testing 
+● Vehicle movement initiation. 
+● Gear system understanding. 
+● Steering control clarity and input discoverability. 
+● Tutorial guidance and instruction. 
+● Feedback when incorrect inputs or gear states are used. 
+● Progression and recovery when the vehicle becomes stuck.</div></details>
+  </section>
+  <section class="report-page" id="page-2" role="group" aria-roledescription="slide" aria-labelledby="page-2-title">
+    <div class="page-title"><h2 id="page-2-title">Page 2 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-02.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-02.png" target="_blank" rel="noopener" aria-label="Open report page 2 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-02.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 2. Text version available below."></a>
+    <details><summary>Read page 2 as text</summary><div class="transcript">Scope Limitations 
+Testing was limited to the onboarding sequence. Wider gameplay systems and other 
+platforms were outside the scope of this QA pass. 
+ 
+Executive Summary 
+Four high-severity issues were identified during a focused exploratory QA session. 
+Missing gear explanations, movement instructions and steering guidance create significant 
+onboarding barriers, requiring the player to rely on trial and error to perform the core driving 
+interaction. 
+Additionally, a failed Reverse input prevents recovery when the vehicle becomes trapped 
+between a fence and bridge. With no available reset or recovery option identified, this results 
+in a progression blocker. 
+The tested onboarding sequence presents a high risk of progression failure and requires 
+further development before wider player testing. 
+ 
+Test Metrics 
+Metric 
+Value 
+Total Sessions Logged 
+1 
+Total Bugs / Issues 
+Logged 
+4 
+Critical 
+0 
+High 
+4 
+Medium 
+0 
+Low 
+0 
+Total Test Duration 
+30 minutes 
+Primary Risk Area 
+Onboarding failure and progression blockage 
+Reproducibility 
+All four issues observed consistently in tested 
+scenarios 
+Overall Risk Level 
+High 
+Individual reproduction attempt counts were not recorded in the supplied report. 
+ 
+Key Findings 
+System Area 
+Finding 
+Reference</div></details>
+  </section>
+  <section class="report-page" id="page-3" role="group" aria-roledescription="slide" aria-labelledby="page-3-title">
+    <div class="page-title"><h2 id="page-3-title">Page 3 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-03.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-03.png" target="_blank" rel="noopener" aria-label="Open report page 3 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-03.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 3. Text version available below."></a>
+    <details><summary>Read page 3 as text</summary><div class="transcript">Vehicle Control Driving cannot be reliably initiated due to an unclear gear 
+system and lack of instruction. 
+C01-01 
+Input Clarity 
+Steering controls are not communicated, preventing reliable 
+directional input. 
+C04-01 
+Feedback &amp; 
+Guidance 
+The tutorial provides no guidance on how to begin driving, 
+leaving the player without direction. 
+C03-01 
+Progression &amp; 
+Recovery 
+The vehicle can become trapped, with failed Reverse input 
+preventing recovery and blocking progression. 
+C02-01 
+ 
+Defect Summary 
+Bug ID 
+Title 
+Severity Reproducibility 
+C01-01 Gear system (P/R/N/D) is not explained, preventing 
+reliable movement initiation. 
+High 
+Consistent 
+C02-01 Vehicle becomes stuck between fence and bridge 
+and cannot reverse or recover. 
+High 
+Consistent 
+C03-01 Tutorial provides no guidance on how to initiate 
+movement. 
+High 
+Consistent 
+C04-01 Steering controls are not communicated, preventing 
+reliable directional input. 
+High 
+Consistent 
+Severity Rationale 
+The issues identified during this QA pass primarily relate to onboarding, input functionality, 
+player guidance and progression recovery rather than crashes. 
+All four issues have been classified as High severity due to their impact on the player's ability 
+to reliably initiate or complete the tutorial. 
+The affected systems represent core gameplay interactions required to begin progression. 
+ 
+Evidence &amp; Deliverables 
+QA Deliverables 
+● QA workbook containing README, test charters, session log, bug log, risk matrix 
+and one-line summary. 
+● Defect reports containing reproduction steps, expected versus actual behaviour, 
+severity ratings and evidence references. 
+● Developer-facing findings and recommendations. 
+● Risk assessment and system coverage summary.</div></details>
+  </section>
+  <section class="report-page" id="page-4" role="group" aria-roledescription="slide" aria-labelledby="page-4-title">
+    <div class="page-title"><h2 id="page-4-title">Page 4 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-04.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-04.png" target="_blank" rel="noopener" aria-label="Open report page 4 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-04.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 4. Text version available below."></a>
+    <details><summary>Read page 4 as text</summary><div class="transcript">Supporting Evidence 
+Bug ID 
+Evidence Description 
+C01-01 Screenshot showing the control overlay displaying P/R/N/D without explaining the 
+gear states. 
+C02-01 Gameplay recording showing Reverse input failing to change the gear from Drive at 
+00:15. 
+C03-01 Screenshot showing the control overlay without movement initiation guidance. 
+C04-01 Screenshot showing missing steering instructions within the control overlay. 
+Original screenshots, gameplay recordings and the full QA workbook are maintained 
+separately from this report. 
+ 
+Risk Assessment &amp; System Coverage 
+System Area 
+Risk Level Tested Test Depth Issues Found 
+Vehicle Control 
+High 
+Yes 
+Medium 
+Yes 
+Progression &amp; Recovery 
+High 
+Yes 
+Medium 
+Yes 
+Feedback &amp; Guidance 
+High 
+Yes 
+Medium 
+Yes 
+Input Clarity 
+High 
+Yes 
+Medium 
+Yes 
+Vehicle Control 
+Risk Level: High 
+The core interaction required to begin gameplay is not clearly communicated. Unexplained 
+gear states and missing movement instructions prevent reliable movement initiation. 
+Progression &amp; Recovery 
+Risk Level: High 
+The vehicle can become trapped within the tutorial environment. Failed Reverse input and 
+the absence of an identified recovery option prevent the player from continuing progression. 
+Feedback &amp; Guidance 
+Risk Level: High 
+The game provides no useful feedback when inputs fail or the vehicle does not respond. 
+This encourages repeated unsuccessful actions without helping the player identify or correct 
+the problem. 
+Input Clarity</div></details>
+  </section>
+  <section class="report-page" id="page-5" role="group" aria-roledescription="slide" aria-labelledby="page-5-title">
+    <div class="page-title"><h2 id="page-5-title">Page 5 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-05.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-05.png" target="_blank" rel="noopener" aria-label="Open report page 5 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-05.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 5. Text version available below."></a>
+    <details><summary>Read page 5 as text</summary><div class="transcript">Risk Level: High 
+Steering controls are not communicated, resulting in reduced directional control and an 
+increased risk of collisions and stuck states. 
+Coverage Limitations 
+Coverage depth reflects a focused exploratory QA pass rather than exhaustive validation of 
+the driving system. Additional testing is required following implementation of fixes. 
+ 
+Detailed Findings &amp; Technical Observations 
+Gear System Understanding 
+The tutorial presents the player with P/R/N/D gear states without explaining their meaning or 
+functionality. 
+The player is expected to operate a vehicle system without being provided with the 
+information required to understand it. 
+This creates an onboarding barrier, particularly for players unfamiliar with real-world driving 
+controls. 
+Movement Initiation 
+The tutorial communicates the objective of driving forward but does not explain the 
+interaction required to achieve it. 
+The player must discover the correct gear and movement inputs through trial and error. 
+This represents a gap between objective communication and actionable player guidance. 
+Steering Input Clarity 
+After movement begins, the player is not instructed on how to steer the vehicle. 
+Missing steering guidance increases the likelihood of: 
+● Loss of directional control. 
+● Unintended collisions. 
+● Vehicle entrapment. 
+● Progression interruption. 
+Steering instruction should be treated as a separate onboarding requirement rather than 
+assuming the player will discover the controls independently. 
+Failed Input Feedback</div></details>
+  </section>
+  <section class="report-page" id="page-6" role="group" aria-roledescription="slide" aria-labelledby="page-6-title">
+    <div class="page-title"><h2 id="page-6-title">Page 6 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-06.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-06.png" target="_blank" rel="noopener" aria-label="Open report page 6 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-06.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 6. Text version available below."></a>
+    <details><summary>Read page 6 as text</summary><div class="transcript">When the player uses an incorrect gear or input, the game provides no indication of why the 
+vehicle is not responding. 
+Without corrective feedback, the player cannot easily distinguish between: 
+● An incorrect input. 
+● An incorrect gear state. 
+● An unavailable action. 
+● A potential functional defect. 
+This reduces confidence in the control system and encourages repeated unsuccessful 
+interactions. 
+Progression Blocker &amp; Recovery Failure 
+During testing, the vehicle became trapped between a fence and bridge. 
+Attempting to switch to Reverse using the R input did not change the displayed gear state 
+from Drive (D). 
+As a result, the player was unable to recover using the normal vehicle controls. No 
+alternative reset or recovery option was identified. 
+The observed progression blocker involves both environmental entrapment and a failed 
+gear-switching interaction. 
+The underlying technical cause of the Reverse input failure has not been established and 
+requires further developer investigation. 
+ 
+Potential Player Impact 
+Players Without Driving Experience 
+● May have no existing understanding of P/R/N/D gear states. 
+● May be unable to identify the correct interaction required to initiate movement. 
+● Must rely on trial and error to understand the driving system. 
+Potential Impact: Progression blockage at the beginning of the tutorial. 
+Players Familiar With Automatic Vehicles 
+● May recognise the gear labels and their general purpose. 
+● May still experience difficulty determining why the vehicle is not responding. 
+● Lack of feedback may result in hesitation and repeated inputs. 
+Potential Impact: Increased onboarding friction and delayed progression. 
+Players Familiar With Manual Vehicles</div></details>
+  </section>
+  <section class="report-page" id="page-7" role="group" aria-roledescription="slide" aria-labelledby="page-7-title">
+    <div class="page-title"><h2 id="page-7-title">Page 7 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-07.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-07.png" target="_blank" rel="noopener" aria-label="Open report page 7 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-07.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 7. Text version available below."></a>
+    <details><summary>Read page 7 as text</summary><div class="transcript">● May have expectations regarding vehicle behaviour and mechanical interactions that 
+differ from the implemented system. 
+● May struggle to determine whether unexpected behaviour is intentional or caused by 
+an input failure. 
+Potential Impact: Reduced confidence in system behaviour and feedback. 
+These represent anticipated player impacts based on the observed findings, rather than 
+results from separate player-group testing. 
+ 
+Accessibility Considerations 
+Cognitive Accessibility 
+The current onboarding sequence assumes prior knowledge of driving terminology and 
+vehicle operation. 
+This creates a potential cognitive accessibility barrier by requiring players to interpret 
+unfamiliar terminology while simultaneously learning the game's controls. 
+Clear instructions, plain-language terminology and corrective feedback would reduce 
+unnecessary cognitive load. 
+Adaptive Onboarding 
+Consider introducing an optional adaptive onboarding approach that allows players to select 
+a control experience based on their familiarity with driving systems. 
+Option A – Gear-Based Controls 
+● Existing P/R/N/D gear-based input system. 
+● Clear explanation of gear functionality. 
+● Movement and steering instructions. 
+● Corrective feedback when inputs fail. 
+Option B – Simplified Controls 
+● W to move forward. 
+● S to reverse. 
+● Automatic gear switching. 
+● Clear contextual movement and steering prompts. 
+Both control options should include failed-input feedback and a visible recovery or reset 
+function. 
+This is a proposed accessibility and usability improvement, not a feature validated during the 
+current QA pass.</div></details>
+  </section>
+  <section class="report-page" id="page-8" role="group" aria-roledescription="slide" aria-labelledby="page-8-title">
+    <div class="page-title"><h2 id="page-8-title">Page 8 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-08.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-08.png" target="_blank" rel="noopener" aria-label="Open report page 8 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-08.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 8. Text version available below."></a>
+    <details><summary>Read page 8 as text</summary><div class="transcript">Recommended Fixes 
+Priority 1 – Progression &amp; Functional Fixes 
+Recommendation 
+Related 
+Defect 
+Investigate and resolve the Reverse input failure when the vehicle 
+becomes trapped. 
+C02-01 
+Implement a visible vehicle reset or recovery option. 
+C02-01 
+Review the tutorial environment for collision traps that can prevent 
+progression. 
+C02-01 
+Priority 2 – Onboarding &amp; Input Clarity 
+Recommendation 
+Related 
+Defect 
+Explain P/R/N/D gear states using clear, player-facing terminology. 
+C01-01 
+Add explicit guidance explaining how to select Drive and initiate 
+movement. 
+C03-01 
+Communicate steering inputs through tutorial prompts or the control 
+overlay. 
+C04-01 
+Provide corrective feedback when movement fails due to an incorrect gear 
+or input state. 
+C01-01 / 
+C03-01 
+ 
+Additional Usability Improvements 
+The following recommendations are intended to improve the overall onboarding experience 
+beyond resolving the identified defects. 
+Contextual Hints 
+Provide relevant guidance when the player appears unable to initiate movement. 
+Example: 
+“You’re not moving. Try switching to Drive (D).” 
+Plain-Language Gear Labels 
+Supplement abbreviated gear states with descriptions of their functionality. 
+Example: 
+● P – Park 
+● R – Reverse 
+● N – Neutral</div></details>
+  </section>
+  <section class="report-page" id="page-9" role="group" aria-roledescription="slide" aria-labelledby="page-9-title">
+    <div class="page-title"><h2 id="page-9-title">Page 9 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-09.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-09.png" target="_blank" rel="noopener" aria-label="Open report page 9 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-09.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 9. Text version available below."></a>
+    <details><summary>Read page 9 as text</summary><div class="transcript">● D – Drive 
+Feedback Reinforcement 
+Provide clear feedback when an action has no effect, allowing the player to understand why 
+the interaction failed and how to correct it. 
+Recovery Option Visibility 
+Ensure that any vehicle reset or recovery option is clearly communicated and accessible 
+throughout the tutorial. 
+ 
+Proposed Fix Verification &amp; Regression Testing 
+Following implementation of fixes, targeted verification and regression testing should be 
+conducted to confirm that the reported issues have been resolved and that existing 
+functionality has not been negatively affected. 
+Test Area 
+Recommended Verification 
+Reference 
+Gear System 
+Start a fresh save and confirm that gear explanations are 
+displayed and correspond with functional inputs. 
+C01-01 
+Movement 
+Initiation 
+Confirm that tutorial prompts clearly explain how to 
+initiate movement and that following the instructions 
+produces the expected result. 
+C03-01 
+Steering 
+Controls 
+Confirm that steering instructions match the implemented 
+inputs and allow reliable directional control. 
+C04-01 
+Reverse 
+Functionality 
+Recreate the trapped vehicle scenario and confirm that 
+Reverse engages successfully. 
+C02-01 
+Vehicle 
+Recovery 
+Confirm that the player can recover from a stuck state 
+using the implemented recovery or reset function. 
+C02-01 
+Failed Input 
+Feedback 
+Test valid and invalid gear and input combinations to 
+confirm appropriate corrective feedback is provided. 
+Cross-system 
+regression 
+Tutorial 
+Progression 
+Complete the tutorial from a fresh save to confirm that 
+the updated onboarding sequence supports 
+uninterrupted progression. 
+End-to-end 
+regression 
+Regression Testing Objectives 
+● Confirm resolution of all four reported defects. 
+● Validate interactions between vehicle controls, gear states and tutorial prompts. 
+● Confirm that recovery functionality does not introduce new progression issues. 
+● Verify that tutorial instructions accurately reflect implemented controls. 
+● Confirm that the tutorial can be completed without encountering the previously 
+identified progression blocker.</div></details>
+  </section>
+  <section class="report-page" id="page-10" role="group" aria-roledescription="slide" aria-labelledby="page-10-title">
+    <div class="page-title"><h2 id="page-10-title">Page 10 of 10</h2><a href="img/echoes-of-delivery-qa-report-page-10.png" target="_blank" rel="noopener">Open full-size PNG (new tab)</a></div>
+    <a class="image-link" href="img/echoes-of-delivery-qa-report-page-10.png" target="_blank" rel="noopener" aria-label="Open report page 10 full size in a new tab"><img src="img/echoes-of-delivery-qa-report-page-10.png" width="1490" height="2105" loading="lazy" decoding="async" alt="Echoes of Delivery QA report, page 10. Text version available below."></a>
+    <details><summary>Read page 10 as text</summary><div class="transcript">QA Conclusion 
+Overall Risk Assessment: High 
+The tested build presents a high-risk onboarding failure within the tutorial driving sequence. 
+The player is provided with a clear objective but is not given sufficient information to perform 
+the required interaction reliably. 
+The combination of unexplained gear states, missing steering guidance, insufficient 
+movement instructions and absent corrective feedback turns the initial gameplay interaction 
+into a trial-and-error experience. 
+Furthermore, the observed Reverse input failure prevents recovery when the vehicle 
+becomes trapped, resulting in a progression blocker. 
+As these issues occur during the first core gameplay interaction, they present a significant 
+risk to onboarding effectiveness, usability, accessibility and player retention. 
+QA Recommendation 
+Prioritise resolution of the four reported defects before considering the tutorial ready for 
+wider player testing. 
+Following implementation of fixes, conduct targeted fix verification and regression testing 
+across vehicle controls, tutorial guidance, failed-input feedback and progression recovery. 
+QA Status: Further development and retesting required. 
+Fix Verification Status: Pending. 
+No post-fix testing was performed as part of this QA report. 
+ 
+Prepared by: Kelina Cowell
+Role: Game QA Tester
+Report Type: Focused Exploratory QA Test Report
+Test Date: 05 May 2026</div></details>
+  </section>
+</div>
+<noscript><p>JavaScript is disabled; all report pages are displayed above.</p></noscript>
+<p><a href="/freelance-game-qa-services.html">Return to Game QA Services</a></p>
+</main>
+<script>
+(function(){
+  const carousel=document.getElementById('report-carousel');
+  const controls=document.getElementById('report-controls');
+  const pages=Array.from(carousel.querySelectorAll('.report-page'));
+  const buttons=Array.from(carousel.querySelectorAll('[data-page]'));
+  const prev=document.getElementById('prev-page'),next=document.getElementById('next-page');
+  const status=document.getElementById('page-status');
+  let current=0;
+  function show(index, scroll){
+    current=Math.max(0,Math.min(pages.length-1,index));
+    pages.forEach((page,i)=>{page.hidden=i!==current;});
+    buttons.forEach((button,i)=>{if(i===current)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+    prev.disabled=current===0;
+    next.disabled=current===pages.length-1;
+    status.textContent='Page '+(current+1)+' of '+pages.length;
+    if(scroll){
+      if(document.activeElement===prev&&prev.disabled || document.activeElement===next&&next.disabled) buttons[current].focus({preventScroll:true});
+      const bounds=carousel.getBoundingClientRect();
+      if(bounds.top<0) carousel.scrollIntoView({block:'start',behavior:'auto'});
+    }
+  }
+  prev.addEventListener('click',()=>show(current-1,true));
+  next.addEventListener('click',()=>show(current+1,true));
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i,true)));
+  document.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)||event.target.isContentEditable) return;
+    if(event.key==='ArrowLeft' && current>0){event.preventDefault();show(current-1,true);}
+    if(event.key==='ArrowRight' && current<pages.length-1){event.preventDefault();show(current+1,true);}
+  });
+  show(0,false);
+  controls.hidden=false;
+}());
+</script>
+</body>
+</html>
