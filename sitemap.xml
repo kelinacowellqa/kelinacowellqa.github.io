@@ -1,45 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-   <url>
-    <loc>https://kelinacowellqa.github.io/aboutme.html/</loc>
-    <lastmod>2026-06-26</lastmod>
-  </url>
-
   <url>
-    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/</loc>
-    <lastmod>2026-06-20</lastmod>
+    <loc>https://kelinacowellqa.github.io/</loc>
   </url>
-
   <url>
-    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/Game-QA-Portfolio.html</loc>
-    <lastmod>2026-06-20</lastmod>
+    <loc>https://kelinacowellqa.github.io/freelance-game-qa-services.html</loc>
   </url>
-
+  <url>
+    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio.html</loc>
+  </url>
+  <url>
+    <loc>https://kelinacowellqa.github.io/aboutme.html</loc>
+  </url>
   <url>
     <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/Mama-Llama.html</loc>
-    <lastmod>2026-06-20</lastmod>
   </url>
-
   <url>
     <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/Mobile-Game-QA.html</loc>
-    <lastmod>2026-06-20</lastmod>
   </url>
-
   <url>
     <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/Nothing-Strange-Here.html</loc>
-    <lastmod>2026-06-20</lastmod>
   </url>
-
+  <url>
+    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/Prime-Time-Slime-Time.html</loc>
+  </url>
   <url>
     <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/dungeon-raiders.html</loc>
-    <lastmod>2026-06-20</lastmod>
   </url>
-
   <url>
-    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/freelance-game-qa-services.html</loc>
-    <lastmod>2026-06-20</lastmod>
+    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/grove-bound.html</loc>
   </url>
-
+  <url>
+    <loc>https://kelinacowellqa.github.io/Game-QA-Portfolio/residuum.html</loc>
+  </url>
 </urlset>
 
