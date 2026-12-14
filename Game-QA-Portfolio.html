@@ -270,6 +270,13 @@
     display:block;
   }
 
+  /* Frame the existing Echoes artwork around the game logo. */
+  .project-logo--echoes{
+    aspect-ratio: 2.14 / 1;
+    object-fit:cover;
+    object-position:left center;
+  }
+
   .project-content{
     min-width:0;
   }
@@ -410,11 +417,7 @@
   .credibility-row{
     grid-template-columns:1fr;
   }
-
-@media (max-width:760px){
-  .credibility-row{
-    grid-template-columns:1fr;
-  }
+}
 
   /* Mobile */
 
@@ -786,6 +789,8 @@
     </div>
   </div>
 
+</section>
+
 <hr>
 
 <!-- DEVELOPMENT & CLOSED TESTING -->
@@ -845,47 +850,116 @@
 <section class="section" aria-labelledby="developer-feedback">
   <h2 id="developer-feedback">More Developer Feedback</h2>
 
-  <div class="testimonial-grid">
+  <p class="section-intro">
+    These were self-directed QA projects on publicly available game demos. I shared the completed case studies directly with the developers, who provided the feedback below.
+  </p>
 
-    <article class="testimonial-card">
-      <h3>Echoes of Delivery</h3>
+  <article class="project-highlight" aria-label="Echoes of Delivery">
+    <div class="project-media">
+      <img
+        src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/echoes-of-delivery-banner.png"
+        alt="Echoes of Delivery logo"
+        class="project-logo project-logo--echoes"
+        width="3840" height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
 
-      <blockquote>
-        “Thank you for taking the time to go through Echoes of Delivery and for putting together such a detailed, well-structured QA report. Your observations about onboarding, driving mechanics, input clarity, and player guidance are very helpful. I'll use your write-up as a reference while refining the onboarding flow and fixing the input-related issues.”
-      </blockquote>
-
-      <p class="testimonial-author">
-        — Markov, Innervision Studio
+    <div class="project-content">
+      <p class="project-title">
+        <strong>Echoes of Delivery</strong><br>
+        Innervision Studio • Self-Directed QA • Public PC Demo
       </p>
 
-      <a
-        class="cta-btn"
-        href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/echoes-of-delivery.html"
-      >
-        View Case Study
-      </a>
-    </article>
-
-    <article class="testimonial-card">
-      <h3>Cult of PiN</h3>
-
-      <blockquote>
-        “This is top tier professional level feedback. The formatting and presentation is as good (if not better) than QA analysis I've worked with before from major companies, and I've been doing this for over a decade. You're absolutely spot on about the colours, and this will drive improvements to information clarity. I would absolutely love to run future builds past you again”
-      </blockquote>
-
-      <p class="testimonial-author">
-        — Kenny, KennyMakesGames
+      <p>
+        Focused exploratory QA on the public PC pre-alpha demo, assessing tutorial onboarding, vehicle controls, input clarity, player guidance, and progression recovery from a first-time player perspective.
       </p>
 
-      <a
-        class="cta-btn"
-        href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/cult-of-pin.html"
-      >
-        View Case Study
-      </a>
-    </article>
+      <ul>
+        <li>Fresh-save, charter-driven exploratory testing of the first driving sequence</li>
+        <li>Vehicle gear selection, steering inputs, tutorial guidance, and failed-input feedback</li>
+        <li>Identified four consistently reproducible high-severity onboarding issues, including a progression blocker</li>
+        <li>Structured QA workbook and bug reports with reproducible steps, screenshots, and video evidence</li>
+      </ul>
 
-  </div>
+      <div class="project-feedback">
+        <p class="feedback-label">Developer Feedback</p>
+
+        <blockquote>
+          “Thank you for taking the time to go through Echoes of Delivery and for putting together such a detailed, well-structured QA report. Your observations about onboarding, driving mechanics, input clarity, and player guidance are very helpful. I'll use your write-up as a reference while refining the onboarding flow and fixing the input-related issues.”
+        </blockquote>
+
+        <p class="testimonial-author">
+          — Markov, Innervision Studio
+        </p>
+      </div>
+
+      <div class="cta-row project-cta">
+        <a
+          class="cta-btn"
+          href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/echoes-of-delivery.html"
+          aria-label="View Echoes of Delivery case study"
+        >
+          View Case Study
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="project-highlight" aria-label="Cult of PiN">
+    <div class="project-media">
+      <img
+        src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/cult-of-pin-logo.jpg"
+        alt="Cult of PiN logo"
+        class="project-logo"
+        width="920" height="430"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="project-content">
+      <p class="project-title">
+        <strong>Cult of PiN</strong><br>
+        KennyMakesGames • Self-Directed QA • Public PC Demo
+      </p>
+
+      <p>
+        Charter-driven exploratory QA on the public PC demo, covering ritual systems, timing behaviour, overlapping gameplay mechanics, progression flow, and player-facing information clarity.
+      </p>
+
+      <ul>
+        <li>Five focused exploratory testing sessions across high-risk gameplay systems</li>
+        <li>Ritual mechanics, system stacking, timing transitions, and end-to-end run flow</li>
+        <li>UI readability, colour consistency, and cause-and-effect feedback under pressure</li>
+        <li>Evidence-backed reporting separating verified behaviour, usability concerns, and a reproducible visual feedback defect</li>
+      </ul>
+
+      <div class="project-feedback">
+        <p class="feedback-label">Developer Feedback</p>
+
+        <blockquote>
+          “This is top tier professional level feedback. The formatting and presentation is as good (if not better) than QA analysis I've worked with before from major companies, and I've been doing this for over a decade. You're absolutely spot on about the colours, and this will drive improvements to information clarity. I would absolutely love to run future builds past you again”
+        </blockquote>
+
+        <p class="testimonial-author">
+          — Kenny, KennyMakesGames
+        </p>
+      </div>
+
+      <div class="cta-row project-cta">
+        <a
+          class="cta-btn"
+          href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/cult-of-pin.html"
+          aria-label="View Cult of PiN case study"
+        >
+          View Case Study
+        </a>
+      </div>
+    </div>
+  </article>
+
 </section>
 
 <hr>
