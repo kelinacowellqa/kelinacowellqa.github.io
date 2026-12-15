@@ -434,6 +434,51 @@
       justify-content:center;
     }
   }
+
+  .work-samples-grid{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:14px;
+    margin-top:18px;
+  }
+  .work-sample-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  .work-sample-card h3{
+    margin:0 0 5px;
+    font-size:1.05rem;
+  }
+  .work-sample-card p{
+    margin:0 0 12px;
+    font-size:.94rem;
+  }
+  .work-sample-project{
+    color:var(--muted);
+    font-weight:600;
+  }
+  .work-sample-card .cta-btn{
+    margin-top:auto;
+    padding:10px 12px;
+    font-size:.88rem;
+    line-height:1.3;
+    text-align:center;
+    overflow-wrap:anywhere;
+  }
+  .work-sample-card .cta-btn:focus-visible{
+    outline:2px solid var(--teal-soft);
+    outline-offset:3px;
+  }
+  @media (max-width:1100px){
+    .work-samples-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:760px){
+    .work-samples-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:520px){
+    .work-samples-grid{grid-template-columns:1fr;}
+  }
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -505,6 +550,50 @@
   </div>
 
 </section>
+
+<section class="section" id="qa-work-samples" aria-labelledby="qa-work-samples-title">
+  <h2 id="qa-work-samples-title">QA Work Samples</h2>
+  <p>Quick access to selected examples of my QA documentation and evidence from self-directed testing projects.</p>
+
+  <div class="work-samples-grid">
+    <article class="service-card work-sample-card">
+      <h3>QA Report</h3>
+      <p class="work-sample-project">Echoes of Delivery · PC</p>
+      <p>Structured findings, testing scope, risks and recommendations.</p>
+      <a class="cta-btn" href="/assets/echoes-of-delivery-qa-report.html" target="_blank" rel="noopener noreferrer" aria-label="View Echoes of Delivery QA report in a new tab">View QA Report</a>
+    </article>
+
+    <article class="service-card work-sample-card">
+      <h3>Bug Log</h3>
+      <p class="work-sample-project">Echoes of Delivery · PC</p>
+      <p>Reproduction steps, expected and actual results, severity and evidence.</p>
+      <a class="cta-btn" href="/assets/img/echoes-of-delivery-bug-log.png" target="_blank" rel="noopener noreferrer" aria-label="View Echoes of Delivery bug log image in a new tab">View Bug Log</a>
+    </article>
+
+    <article class="service-card work-sample-card">
+      <h3>Test Cases</h3>
+      <p class="work-sample-project">Battletoads · PC</p>
+      <p>Functional test cases with preconditions, test steps and expected results.</p>
+      <a class="cta-btn" href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/bug_reports/Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf#page=4" target="_blank" rel="noopener noreferrer" aria-label="View Battletoads test cases on page four of the PDF in a new tab">View Test Cases (PDF)</a>
+    </article>
+
+    <article class="service-card work-sample-card">
+      <h3>Regression Matrix</h3>
+      <p class="work-sample-project">Sworn · PC</p>
+      <p>Change-driven checks, side-effect coverage, results and linked evidence.</p>
+      <a class="cta-btn" href="/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Sworn_QA_Regression_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf#page=4" target="_blank" rel="noopener noreferrer" aria-label="View Sworn regression matrix on page four of the PDF in a new tab">View Regression Matrix (PDF)</a>
+    </article>
+
+    <article class="service-card work-sample-card">
+      <h3>Video Evidence</h3>
+      <p class="work-sample-project">Battletoads · PC</p>
+      <p>Reproduction of a keyboard/controller input failure in the Join In flow.</p>
+      <a class="cta-btn" href="https://www.youtube.com/watch?v=CXFI2a6DEpM" target="_blank" rel="noopener noreferrer" aria-label="Watch Battletoads input defect evidence on YouTube in a new tab">Watch Bug Evidence</a>
+    </article>
+  </div>
+</section>
+
+<hr>
 
 <!-- RELEASED GAMES -->
 
