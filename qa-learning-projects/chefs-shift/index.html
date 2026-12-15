@@ -4,7 +4,8 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="91dd4980-fd90-49a2-bfd4-85a7a6778b60"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Chef's Shift - Early Build QA Case Study</title>
+  <title>The Chef’s Shift Core Loop &amp; Accessibility QA Case Study | Kelina Cowell</title>
+  <meta name="description" content="The Chef’s Shift early-build Game QA case study by Kelina Cowell: eight sessions, nine test matrix entries, two defects, typing-based core loop and APX-informed accessibility testing.">
 
   <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
 
@@ -202,6 +203,35 @@
     border:0;
   }
 
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
+
+  .site-nav.cta-row{margin:10px auto 0!important}
+  @media(max-width:640px){.hero{height:auto}.hero img{height:auto;object-fit:contain}}
+  @media(prefers-reduced-motion:reduce){.hero::after,.hero img{animation:none!important}}
   /* helper text */
   .method-note{
     margin:-6px 0 10px;
@@ -232,24 +262,46 @@
       <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/chefs-shift/chefs-shift-banner.png" alt="The Chef's Shift Banner">
     </header>
 
-    <p class="cta-row" style="text-align:center;">
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to QA Learning Projects Hub</a>
-    </p>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
+    </nav>
+    <h1>The Chef’s Shift – Early Build QA &amp; Core Loop Testing (PC)</h1>
+    <p class="meta">Independent QA learning project · Tested 16–17 Apr 2026 · PC build v0.1.2a</p>
+    <p>I conducted a focused, two-day early build QA pass on a typing-based cooking game to investigate core loop stability, system interactions and recovery. I applied my Accessible Player Experiences (APX) Practitioner training to examine where input, readability and multitasking pressure create barriers without confusing genuine gameplay difficulty with defects.</p>
 
-    <h1>🍽️ The Chef's Shift - Early Build QA - Core Loop & System Interaction Case Study (PC)</h1>
-    <p class="meta">Tested: 16 Apr–17 Apr 2026</p>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>8</strong><span>Logged sessions</span></div>
+        <div><strong>9</strong><span>Test matrix entries</span></div>
+        <div><strong>1</strong><span>High-severity defect</span></div>
+        <div><strong>1</strong><span>Medium-severity defect</span></div>
+      </div>
+      <p>The original test matrix records seven passes, one failed readability check and one blocked repeat-loop check. CHEF-1 reproduced 3/3 and blocked repeat-loop progression; CHEF-2 repeatedly affected oven prompt visibility under pressure. Both were documented with video evidence and Jira tickets.</p>
+    </section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#test-matrix">Test matrix</a>
+      <a href="#accessibility-training">APX application</a>
+      <a href="#bugs">Bug reports &amp; videos</a>
+      <a href="#jira-bug">Jira evidence</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Detailed findings</a>
+    </nav>
 
-    <section aria-labelledby="about-this-work">
-      <h2 id="about-this-work">🧾 About this work</h2>
-      <ul>
-        <li><strong>Author:</strong> Kelina Cowell - Junior QA Tester (Games)</li>
-        <li><strong>Context:</strong> Self-directed Game QA portfolio project</li>
-        <li><strong>Timebox:</strong> 2-day focused pass</li>
-        <li><strong>Platform:</strong> PC</li>
-        <li><strong>Build:</strong> v0.1.2a</li>
-        <li><strong>Scope:</strong> Core loop, input handling, serving flow, recovery, and accessibility under pressure</li>
-        <li><strong>Focus:</strong> Early build QA, system interaction, input behaviour, and accessibility risk surfaces</li>
-      </ul>
+    <section aria-labelledby="test-matrix">
+      <h2 id="test-matrix">Core Loop &amp; Accessibility Test Matrix</h2>
+      <p>The original matrix shows all nine checks, their priorities, test steps, results, notes and evidence references. It distinguishes scripted core loop checks from exploratory accessibility checks.</p>
+      <a class="evidence-sample" href="/assets/img/chefs-shift-test-matrix.png" target="_blank" rel="noopener">
+        <img src="/assets/img/chefs-shift-test-matrix.png" alt="The Chef’s Shift test matrix showing nine core-loop and accessibility checks, priorities, outcomes, evidence and bug IDs" loading="lazy">
+      </a>
+      <p><a class="cta-btn" href="/assets/img/chefs-shift-test-matrix.png" target="_blank" rel="noopener">View Test Matrix (PNG)</a></p>
     </section>
 
 <script type="application/ld+json">
@@ -322,139 +374,24 @@
   ]
 }
 </script>
-<h2>Introduction</h2>
-
-<p>
-  This case study is part of my <a href="https://kelinacowellqa.github.io/qa-learning-projects/">game QA portfolio</a>.
-</p>
-
-<p>
-  This project is a focused early build QA pass on <em>The Chef’s Shift</em> (PC, v0.1.2a), tested across 16–17 April 2026.
-  The project targeted core loop stability, system interaction, input handling, recovery behaviour, and accessibility-related
-  pressure points from a first-time player perspective.
-</p>
-
-<p>
-  Testing was charter-driven and risk-based rather than exhaustive. The goal was not full content coverage or full regression,
-  but to identify the issues most likely to disrupt progression, create player confusion, or expose accessibility barriers in a
-  typing-based gameplay loop.
-</p>
-
-<p>
-  Alongside core QA, I applied an accessibility lens informed by my APX Practitioner training to examine how typed input,
-  readability, multitasking, and UI clarity affected player performance under pressure. This strengthened the analysis of
-  player-facing friction without turning the project into a full accessibility audit.
-</p>
-
-    <ul>
-      <li>
-        <strong>Scope:</strong> Short, self-directed QA pass on <em>The Chef’s Shift</em> (PC, v0.1.2a), covering the core loop
-        (prepare → tray → serve → collect → repeat), input handling, serving flow, recovery/progression, and accessibility-related
-        pressure points. No claim of studio coverage or full regression.
-      </li>
-
-      <li>
-        <strong>Approach:</strong> Risk-based charter testing executed through a Test Matrix and Session Log. Core tests validated
-        the main loop, invalid actions, recovery, and input behaviour, followed by accessibility-focused passes examining typing
-        under pressure, readability, action chain complexity, and order association clarity.
-      </li>
-
-      <li>
-        <strong>Outcome:</strong> 8 logged sessions (S1 to S8) produced 2 tracked issues. The main findings were a core loop
-        blocking payment inconsistency (CHEF-1) and a UI visibility/readability issue affecting oven interaction under pressure
-        (CHEF-2).
-      </li>
-
-      <li>
-        <strong>Evidence:</strong> Workbook tabs (Test Matrix, Session Log, Bug Log, STAR summaries) supported by video evidence
-        per session and per issue. Jira tickets were also created to mirror real-world workflow and strengthen traceability from
-        test execution to logged defect.
-      </li>
-    </ul>
-
-    <table>
-  <thead>
-    <tr><th>Studio</th><th>Platform</th><th>Scope</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Panitia Game Dev</td>
-      <td>PC, build v0.1.2a</td>
-      <td>
-       Charter-driven early build QA focused on core loop stability, input handling, system interaction,
-            recovery/progression, and accessibility-related pressure points.
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-    <div class="grid-3">
-      <section class="card">
-        <h3>🎯 Goal</h3>
-        <p>
-          Show how I run a realistic short early build QA pass on <em>The Chef’s Shift</em>, using structured charters to
-          validate core loop stability, input behaviour, system interaction, recovery, and player-facing friction under pressure.
-        </p>
-      </section>
-
-      <section class="card">
-        <h3>🧭 Focus Areas</h3>
-        <ul>
-          <li>Core gameplay loop stability and repeatability</li>
-          <li>Input handling: typing, correction, and retargeting</li>
-          <li>System interaction: serving, payment, retry, and continue flow</li>
-          <li>Failure and recovery behaviour</li>
-          <li>Readability, visibility, and multitasking under pressure</li>
-          <li>Accessibility-related risks in a typing-based game loop</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h3>📄 Deliverables</h3>
-        <ul>
-          <li>Session Log with 8 structured sessions and linked evidence</li>
-          <li>Test Matrix showing planned coverage, outcomes, and linked bugs</li>
-          <li>Bug Log with severity, reproducibility, and evidence links</li>
-          <li>Jira tickets demonstrating structured bug workflow</li>
-        </ul>
-      </section>
-    </div>
-
     <hr>
-    <h2 id="metrics">📊 Metrics</h2>
-    <table>
-      <thead>
-        <tr><th>Metric</th><th>Value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Total Bugs Logged</td><td>2</td></tr>
-        <tr><td>Critical</td><td>0</td></tr>
-        <tr><td>High</td><td>1</td></tr>
-        <tr><td>Medium</td><td>1</td></tr>
-        <tr><td>Low</td><td>0</td></tr>
-        <tr><td>Sessions Logged</td><td>8</td></tr>
-        <tr><td>Tests Completed</td><td>9</td></tr>
-        <tr><td>Repro Rate</td><td><strong>CHEF-1 = 3/3</strong>, <strong>CHEF-2 = observed repeatedly under pressure</strong></td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-    <h2 id="star-summary">⭐ STAR SUMMARY - The Chef’s Shift - Early Build QA - Core Loop & System Interaction (PC)</h2>
-
-    <p><strong>Situation:</strong> Short, self-directed QA portfolio project on <strong>The Chef’s Shift</strong> (PC, build <strong>v0.1.2a</strong>). Testing focused on a typing-based core loop where input handling, flow stability, and prompt visibility could quickly affect progression.</p>
-
-    <p><strong>Task:</strong> Run a realistic early build QA pass focused on core loop stability, input reliability, system interaction, recovery/progression, and accessibility-related pressure points from a first-time player perspective.</p>
-
-    <p><strong>Action:</strong> Created a charter-driven Test Matrix, then executed <strong>8</strong> structured sessions (S1 to S8) with linked video evidence. Covered baseline loop flow, repetition, invalid serving, recovery, input correction, complexity under pressure, readability, and order association clarity. Logged issues in a structured Bug Log and mirrored key defects in Jira with reproducible steps and evidence.</p>
-
-    <p><strong>Result:</strong> Logged <strong>2</strong> gameplay-impacting issues: a core loop blocking payment inconsistency (CHEF-1) and a UI visibility/readability issue affecting oven interaction under pressure (CHEF-2). Also validated that invalid serving, recovery/progression, input correction, and order association remained stable outside failure scenarios. Testing showed that performance shifted from input accuracy at low complexity to cognitive load and task management at higher complexity.</p>
-
+    <section aria-labelledby="about-this-work" id="star-summary">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> PC, local build v0.1.2a, solo test session, keyboard input.</li>
+        <li><strong>Core loop:</strong> prepare → tray → serve → collect payment → repeat; input correction and retargeting, invalid serving, Retry/Continue recovery and order-to-customer association.</li>
+        <li><strong>APX-informed coverage:</strong> typing accuracy and pace, word recognition, input correction, oven prompt visibility, concurrent tasks and cognitive load as complexity increased.</li>
+        <li><strong>Approach:</strong> eight structured sessions using a mix of scripted and exploratory checks, recorded in a Test Matrix and Session Log.</li>
+        <li><strong>Documentation:</strong> test matrix, session log, bug log, STAR summaries, session and defect videos, and Jira tickets.</li>
+      </ul>
+      <p><strong>Game studio:</strong> Panitia Game Dev. This was an independent project, not full regression, content coverage, a full accessibility audit or commissioned studio QA.</p>
+    </section>
     <hr>
 
-    <h2 id="accessibility-training">📚 Accessibility Training &amp; Application</h2>
+    <h2 id="accessibility-training">APX Practitioner – Accessibility in Practice</h2>
 
     <p class="method-note">
-      For this project, I applied learning from the <strong>Accessible Player Experiences (APX) Practitioner</strong> certification
+      For this project, I applied learning from the <strong>Accessible Player Experiences (APX) Practitioner</strong> certification (earned February 2026)
       to add an accessibility-focused lens to a core loop and system interaction QA pass.
     </p>
 
@@ -484,12 +421,13 @@
     </p>
 
     <p class="cta-row">
-      <!-- Replace with your actual APX verification link if you have one -->
-      <a class="cta-btn" href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/jira_training/screenshots/apx-certificate.jpg" target="_blank" rel="noopener">Verify APX Practitioner</a>
+
+      <a class="cta-btn" href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/jira_training/screenshots/apx-certificate.jpg" target="_blank" rel="noopener">View APX Practitioner Certificate</a>
     </p>
 
     <hr>
-    <h2>📷 Evidence &amp; Media</h2>
+    <h2 id="evidence">QA Documentation &amp; Evidence</h2>
+<h3 id="workbook">Complete QA Workbook</h3>
 
     <p class="method-note">These links are the <strong>complete artefacts</strong> for this project. They contain:</p>
     <ul class="method-note">
@@ -499,38 +437,26 @@
       <li>STAR summaries</li>
     </ul>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>Type</th><th>File / Link</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td><a href="https://docs.google.com/spreadsheets/d/16t0szfu3XiuARN_xF7VFF9zra1JOvzoJ/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true">Open Workbook</a></td>
+          <td><a href="https://docs.google.com/spreadsheets/d/16t0szfu3XiuARN_xF7VFF9zra1JOvzoJ/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">Open Complete Workbook</a></td>
         </tr>
         <tr>
           <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/chefs-shift/Chef's_Shift_QA_Core%20Loop%20_System_Interaction_Workbook_PC_Kelina_Cowell_PORTFOLIO.pdf">Open PDF</a></td>
+          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/chefs-shift/Chef's_Shift_QA_Core%20Loop%20_System_Interaction_Workbook_PC_Kelina_Cowell_PORTFOLIO.pdf" target="_blank" rel="noopener">Open Complete Workbook (PDF)</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
-    <h2 id="core-findings">📌 Core Project Findings - Sessions and Bugs</h2>
-
-    <p class="method-note">
-      This project was a charter-driven early build QA pass on <em>The Chef’s Shift</em> (PC, v0.1.2a). Across 8 logged sessions
-      (S1 to S8), I focused on core loop stability, system interaction, input correction, recovery/progression, and accessibility-related
-      pressure points including readability, prompt visibility, and task management under higher complexity.
-    </p>
-
-    <p class="method-note">
-      Across the project I logged 2 issues in the Bug Log. The highest-impact finding was a core loop blocking payment inconsistency
-      (CHEF-1), followed by a UI visibility/readability issue affecting oven interaction under pressure (CHEF-2). Outside those defects,
-      the project also validated several stable behaviours, including invalid serve rejection, input correction, Retry/Continue state reset,
-      and order association clarity.
-    </p>
+    <h2 id="core-findings">Jira Board &amp; Bug Reports</h2>
+<p>The two findings are different in nature: CHEF-1 blocked the repeated core loop, while CHEF-2 affected recognition of a required action even when the underlying interaction system still worked. Both were logged with reproduction details and supporting evidence.</p>
 
     <h3 id="jira-bug">🗂️ Jira - Bug Tickets</h3>
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <tr>
         <td>
           <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/chefs-shift/Jira%20Bug1%20CHEF-1.png" target="_blank" rel="noopener">
@@ -547,13 +473,13 @@
           </a>
         </td>
       </tr>
-    </table>
+    </table></div>
     <p class="method-note" style="margin-top:8px;">Click any thumbnail to view the full-size image.</p>
 
     <div style="clear:both; padding-top:8px;"></div>
 
-    <h3>🐞 Bugs – Summary + Screenshots/Videos</h3>
-    <table>
+    <h3 id="bugs">Bug Reports &amp; Video Evidence</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead>
         <tr>
           <th>ID</th>
@@ -598,25 +524,13 @@
         </tr>
 
       </tbody>
-    </table>
+    </table></div>
 
     <div style="clear:both; padding-top:8px;"></div>
 
-    <h2 id="results">📈 Results</h2>
+    <h2 id="results">Detailed Results &amp; Player Risks</h2>
 
     <ul>
-      <li>
-        Completed a focused, charter-driven early build QA pass on <em>The Chef’s Shift</em> (PC, v0.1.2a), across 8 logged sessions (S1 to S8).
-      </li>
-
-      <li>
-        Logged <strong>2 issues in total</strong> in the Bug Log: <strong>1 high</strong> and <strong>1 medium</strong>.
-      </li>
-
-      <li>
-        Repro evidence was recorded per issue, including a <strong>3/3</strong> blocking defect (CHEF-1) and a repeated under-pressure UI visibility issue (CHEF-2).
-      </li>
-
       <li>
         <strong>Primary blocker: payment progression.</strong> Repeated loop testing exposed a payment inconsistency that blocked core loop progression and prevented repeat-loop validation (CHEF-1).
       </li>
@@ -635,21 +549,13 @@
     </ul>
 
     <p class="method-note">
-      See Metrics above for the full table of runs and references.
+      See the <a href="#test-matrix">test matrix</a> and <a href="#workbook">complete workbook</a> for the full check and session records.
     </p>
 
     <hr>
-    <h3>🏁 Result and takeaway</h3>
-
-    <p>
-      <strong>Result:</strong> Across a focused early build QA pass on <em>The Chef’s Shift</em> (PC, v0.1.2a), I completed 8 logged sessions and recorded 2 gameplay-impacting issues in the Bug Log, each supported by evidence and traceable through the Test Matrix, Session Log, Bug Log, and Jira.
-    </p>
-
-    <p>
-      <strong>Takeaway:</strong> The highest-impact risks were a core loop blocker in payment handling and a visibility/readability issue affecting interaction prompts under pressure. The project also showed that not all difficulty comes from system failure: under higher complexity, player performance shifted from typing accuracy to cognitive load and multitasking pressure. This made the accessibility lens valuable for separating <strong>broken systems</strong> from <strong>player-facing friction</strong>.
-    </p>
-
-    <hr>
+    <h3 id="conclusion">Result &amp; Takeaway</h3>
+<p>The payment defect is a system failure. The oven prompt defect is a player-facing visibility risk. At higher complexity, slower typing reduced input errors but could cause missed concurrent events; that trade-off demonstrates why cognitive load and situational awareness must be evaluated separately from functional defects.</p>
+<hr>
 
     <h2 id="what-i-learned">🧠 What I learned</h2>
 
@@ -687,37 +593,37 @@
 
     <hr>
 
-    <h2 id="conclusion">🔚 Conclusion</h2>
+    <section aria-labelledby="author">
+  <h2 id="author">Author</h2>
+  <p><strong>Kelina Cowell</strong> – Freelance Game QA Tester and APX Practitioner. Focused on core gameplay systems, evidence-led defect investigation and practical accessibility testing.</p>
+  <p><a href="/education/">Education &amp; professional development</a> · <a href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</section>
 
-    <p>
-      Focused early build QA pass completed on <em>The Chef’s Shift</em> (PC, v0.1.2a), tested across 16–17 April 2026. The project was tightly scoped to core loop and system interaction risks, using structured charters rather than broad, unbounded exploration.
-    </p>
+<hr>
+<section class="section faq-accordion" aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details><summary>What was the goal of this project?</summary><div class="faq-answer"><p>To validate the core typing-based cooking loop, input behaviour, system interactions and recovery, while investigating accessibility-related player barriers under pressure.</p></div></details>
+  <details><summary>How many tests and sessions did you complete?</summary><div class="faq-answer"><p>Eight sessions covered nine test matrix entries. Seven checks passed, one failed and one was blocked by the payment inconsistency.</p></div></details>
+  <details><summary>What were the main findings?</summary><div class="faq-answer"><p>CHEF-1 was a high-severity payment inconsistency that blocked repeated core loop validation (3/3). CHEF-2 was a medium-severity oven prompt visibility issue observed repeatedly under pressure.</p></div></details>
+  <details><summary>How did you apply the APX framework?</summary><div class="faq-answer"><p>I used six APX patterns to assess text entry, readability, visual differentiation, action complexity, pace and recovery. These informed the testing and analysis rather than replacing the core functional checks.</p></div></details>
+  <details><summary>Did you conduct a full accessibility audit?</summary><div class="faq-answer"><p>No. This was a two-day independent early-build QA pass with an APX-informed accessibility lens, not full accessibility compliance or content coverage.</p></div></details>
+  <details><summary>What would you test next?</summary><div class="faq-answer"><p>On a later build, I would retest the payment and oven prompt issues, then expand repeat-loop coverage and check related serving, transaction and recovery behaviour for side effects.</p></div></details>
+</section>
 
-    <ul>
-      <li>
-        <strong>Coverage delivered:</strong>
-        baseline and repeated core loop checks, input correction, invalid action handling, Retry/Continue progression, pressure and complexity analysis, readability under pressure, and order association clarity.
-      </li>
+<hr>
+<section aria-labelledby="related">
+  <h2 id="related">Related</h2>
+  <ul>
+    <li><a href="/qa-learning-projects/shadow-point/">Shadow Point – VR Accessibility &amp; Comfort Testing</a></li>
+    <li><a href="/education/">Accessibility qualifications &amp; professional development</a></li>
+  </ul>
+</section>
 
-      <li>
-        <strong>Highest-impact findings:</strong>
-        a gameplay-blocking payment inconsistency (CHEF-1) and a UI visibility/readability issue affecting oven interaction under pressure (CHEF-2). Together, these show both a true system failure and a player-facing clarity risk.
-      </li>
-
-      <li>
-        <strong>Evidence maturity:</strong>
-        Coverage and outcomes are traceable through the Test Matrix and Session Log, with 2 logged issues recorded in the Bug Log and mirrored in Jira. Each issue includes severity, reproducibility, and linked evidence, providing a clear audit trail from test execution to conclusion.
-      </li>
-    </ul>
-
-    <p>
-  <strong>Up next:</strong> a controller parity QA case study on <em>Recompile</em> (PC), focused on input feel, mapping accuracy, and behaviour consistency across multiple Xbox-style controllers. The project will cover latency, dead zones, prompt clarity, and hot-swap handling to evaluate how reliably the game supports different input scenarios.
-</p>
-    
+<hr>
     <p class="cta-row" style="text-align:center;">
       <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
       <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to Manual Portfolio hub</a>
+      <a class="cta-btn" href="/qa-learning-projects/">Back to QA Learning Projects</a>
       <a class="cta-btn" href="https://kelinacowellqa.github.io/freelance-game-qa-services.html">QA Services</a>
     </p>
 
