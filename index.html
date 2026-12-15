@@ -484,6 +484,49 @@
       filter:none !important;
     }
   }
+
+  .home-testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    margin:18px 0 32px;
+  }
+  .home-testimonial{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:22px;
+    border:1px solid rgba(0,255,240,.16);
+    border-left:4px solid var(--teal);
+    border-radius:14px;
+    background:rgba(255,255,255,.03);
+  }
+  .home-testimonial blockquote{
+    margin:0 0 18px;
+    font-size:1.05rem;
+    font-style:italic;
+    line-height:1.65;
+    flex:1;
+  }
+  .home-testimonial .home-testimonial-author{
+    color:var(--muted);
+    font-size:.95rem;
+    margin:0 0 16px;
+  }
+  .home-testimonial-author strong{
+    color:var(--teal-soft);
+    font-size:1.03rem;
+  }
+  .home-testimonial .cta-btn{
+    align-self:flex-start;
+    padding:10px 14px;
+    text-align:center;
+    font-size:.92rem;
+  }
+  @media(max-width:760px){
+    .home-testimonial-grid{grid-template-columns:1fr;}
+    .home-testimonial{padding:18px;}
+  }
 </style>
 
  <script type="application/ld+json">
@@ -588,6 +631,25 @@
         <li>Save/load, system interactions and player-facing risks</li>
       </ul>
       <a class="cta-btn" href="/Game-QA-Portfolio/Nothing-Strange-Here.html" aria-label="View Nothing Strange Here case study">View Case Study</a>
+    </article>
+  </div>
+</section>
+
+<section class="featured-project" aria-labelledby="developer-testimonials">
+  <h2 id="developer-testimonials">Developer Testimonials</h2>
+  <p>Feedback from indie developers I have supported through development and release.</p>
+
+  <div class="home-testimonial-grid">
+    <article class="home-testimonial">
+      <blockquote>“She is immaculate, professional, and fiercely reliable, helping us ship games on timelines that would be impossible for a solo dev.”</blockquote>
+      <p class="home-testimonial-author"><strong>Emily Ray</strong><br>Founder &amp; Lead Dev, Loom &amp; Lore Interactive Games</p>
+      <a class="cta-btn" href="/Game-QA-Portfolio/dungeon-raiders.html#developer-feedback">View Dungeon Raiders Case Study</a>
+    </article>
+
+    <article class="home-testimonial">
+      <blockquote>“She requires very little supervision and is more than capable of working independently. Her work was always delivered promptly and included excellent breakdowns and documentation.”</blockquote>
+      <p class="home-testimonial-author"><strong>Glenn Osborne</strong><br>Founder, GDO Games</p>
+      <a class="cta-btn" href="/Game-QA-Portfolio/grove-bound.html#developer-feedback">View Grove Bound Case Study</a>
     </article>
   </div>
 </section>
