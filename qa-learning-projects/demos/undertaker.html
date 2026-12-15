@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>Undertaker - QA Pass: Enemy AI, Combat State & Save/Reload Flow (PC)</title>
-  <meta name="description" content="Short dev-facing QA mini-pass on Undertaker demo v1.0.103, focused on enemy AI detection, combat-state transitions, environmental readability, and save/reload flow." />
+  <title>Undertaker Enemy AI &amp; Save/Reload Game QA Case Study | Kelina Cowell</title>
+  <meta name="description" content="Independent Undertaker Game QA case study: enemy AI detection, combat-state investigation with control comparison, environmental readability and save/reload testing on PC." />
 
   <meta property="og:title" content="Undertaker - QA Mini-Pass (PC)" />
   <meta property="og:description" content="Focused QA mini-pass on Undertaker demo v1.0.103 covering enemy AI detection, combat-state transitions, environmental readability, and save/reload flow." />
@@ -183,6 +183,38 @@
   .service-card.hero-copy .lead{
     margin-bottom:20px;
   }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
+
+    .site-nav.cta-row{margin:10px auto 0!important}
+    .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+    .comparison-grid .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .comparison-grid h3{margin:0 0 10px}
+    @media(max-width:640px){.comparison-grid{grid-template-columns:1fr}.hero{height:auto}.hero img{height:auto;object-fit:contain}}
+    @media(prefers-reduced-motion:reduce){.hero::after,.hero img{animation:none!important}}
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
@@ -196,23 +228,39 @@
       <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/undertaker-banner.png" alt="Undertaker QA Mini-Pass Banner">
     </header>
 
-  <nav style="text-align:center;margin-bottom:20px;">
-      <a class="cta-btn" href="https://kelinacowellqa.github.io/Game-QA-Portfolio.html">Back to Portfolio Hub</a>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
     </nav>
+    <h1>Undertaker – Enemy AI &amp; Save/Reload QA Pass (PC)</h1>
+    <p class="meta">Independent demo QA project · Tested 8 May 2026 · Steam demo v1.0.103</p>
+    <p>I conducted a focused, risk-based QA pass on the public <a href="https://store.steampowered.com/app/3018070/Undertaker/" target="_blank" rel="noopener">Undertaker</a> demo, investigating enemy AI, combat-state transitions, environmental readability and save/reload behaviour. Public Dev Update #4 guided my test priorities. This was independent exploratory testing, not commissioned studio QA or confirmation of developer fixes.</p>
 
-    <h1>Undertaker - Enemy AI & Save/Reload QA Pass (PC)</h1>
-    <p class="meta">Tested: 08 May 2026 • Build: Demo v1.0.103</p>
-
-    <section aria-labelledby="about-this-work">
-      <h2 id="about-this-work">🧾 Test Overview</h2>
-
-      <ul>
-        <li><strong>Platform:</strong> PC (Windows 11), keyboard and mouse</li>
-        <li><strong>Build:</strong> Demo v1.0.103, tested from the Steam demo build</li>
-        <li><strong>Focus Areas:</strong> Enemy AI detection, combat-state transitions, environmental readability, and save/reload flow</li>
-        <li><strong>Purpose:</strong> Validate recently updated systems from Dev Update #4, with emphasis on enemy behaviour fixes, readability changes, and save-system reliability</li>
-      </ul>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>3</strong><span>Logged sessions</span></div>
+        <div><strong>4</strong><span>Issues documented</span></div>
+        <div><strong>1</strong><span>High-severity issue</span></div>
+        <div><strong>3</strong><span>Medium-severity issues</span></div>
+      </div>
+      <p>Two tested risk areas had no issues logged: enemy pathfinding around geometry and environmental interaction readability. The strongest defect was an enemy combat-state failure reproduced in two targeted attempts, with a comparison run without the trigger.</p>
     </section>
+
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#core-findings">Controlled comparison</a>
+      <a href="#risk-assessment">Risk assessment</a>
+      <a href="#bugs-logged">Bug reports &amp; video evidence</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Results</a>
+      <a href="#conclusion">Recommendations</a>
+    </nav>
 
 <script type="application/ld+json">
 {
@@ -262,261 +310,41 @@
     { "@type": "PropertyValue", "name": "Timebox", "value": "Short focused QA mini-pass" },
     { "@type": "PropertyValue", "name": "Tested date", "value": "2026-05-08" },
     { "@type": "PropertyValue", "name": "Scope", "value": "Enemy AI detection, combat-state transitions, environmental readability, and save/reload flow" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Charter-driven QA mini-pass focused on regression validation and player-facing gameplay reliability" },
+    { "@type": "PropertyValue", "name": "Testing approach", "value": "Independent charter-driven QA pass informed by public dev update notes, focused on player-facing gameplay reliability" },
     { "@type": "PropertyValue", "name": "Evidence approach", "value": "QA workbook, session notes, bug log, risk matrix, one-line summary, and short video evidence" },
     { "@type": "PropertyValue", "name": "Issues logged", "value": "4 issues logged" }
   ]
 }
 </script>
 
-    <h2>Introduction</h2>
-
-    <p>
-      This is a focused QA pass on <a href="https://store.steampowered.com/app/3018070/Undertaker/" target="_blank" rel="noopener"><em>Undertaker</em></a>, tested on PC using Demo v1.0.103.
-    </p>
-
-    <p>
-      The goal was to validate recent devlog changes around enemy AI behaviour, combat-state reliability, environmental readability, and save/load flow. The pass was scoped around recently modified systems rather than full-game coverage.
-    </p>
-
-    <p>
-      Testing focused on:
-    </p>
-
-    <ul>
-      <li>Enemy detection and patrol-state behaviour</li>
-      <li>Combat-state transitions after explosive interactions</li>
-      <li>Enemy reacquisition after line-of-sight interruption</li>
-      <li>Environmental readability for explosive barrels, loot, and interactables</li>
-      <li>Save and reload behaviour after progression through the first gameplay area</li>
-    </ul>
-
-    <p>
-      Findings are based on short targeted sessions and are supported with a QA workbook, session notes, reproducible bug information, and gameplay evidence.
-    </p>
-
-    <table>
-      <thead>
-        <tr><th>Game</th><th>Platform</th><th>Scope</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Undertaker</td>
-          <td>PC, Steam demo build</td>
-          <td>
-            QA mini-pass focused on enemy AI detection, combat-state transitions, environmental readability validation, and save/reload flow after recent demo updates.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="grid-3">
-      <section class="card">
-        <h3>🎯 Goal</h3>
-        <p>
-          Validate whether recently fixed or reworked systems behave reliably during normal exploration, combat, and reload flow.
-        </p>
-      </section>
-
-      <section class="card">
-        <h3>🧭 Focus Areas</h3>
-        <ul>
-          <li>Enemy AI detection</li>
-          <li>Combat-state transitions</li>
-          <li>Patrol and aggro recovery</li>
-          <li>Environmental readability</li>
-          <li>Save and reload flow</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h3>📄 Deliverables</h3>
-        <ul>
-          <li>QA workbook with README, charters, session notes, bug log, risk matrix, and one-line summary</li>
-          <li>Bug log with reproducible steps and evidence links</li>
-          <li>Short video evidence for each logged issue</li>
-          <li>Developer-facing summary of validated systems and risk areas</li>
-        </ul>
-      </section>
-    </div>
+    <section aria-labelledby="about-this-work">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> PC, Windows 11, keyboard and mouse, Steam demo v1.0.103.</li>
+        <li><strong>Approach:</strong> three targeted exploratory sessions, prioritised using the public Dev Update #4 and documented in a risk matrix.</li>
+        <li><strong>Coverage:</strong> enemy detection and patrol behaviour, combat-state transitions, enemy reacquisition after interrupted line of sight, environmental readability and persistence/reload after the first gameplay area.</li>
+        <li><strong>Documentation:</strong> QA workbook with charters, session notes, risk matrix, bug log, one-line summary and linked gameplay evidence.</li>
+      </ul>
+    </section>
 
     <hr>
 
-    <h2 id="metrics">📊 Metrics</h2>
-    <table>
-      <thead>
-        <tr><th>Metric</th><th>Value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Total Sessions Logged</td><td>3</td></tr>
-        <tr><td>Total Bugs Logged</td><td>4</td></tr>
-        <tr><td>Critical</td><td>0</td></tr>
-        <tr><td>High</td><td>1</td></tr>
-        <tr><td>Medium</td><td>3</td></tr>
-        <tr><td>Low</td><td>0</td></tr>
-        <tr><td>Systems Validated Without Issues</td><td>2</td></tr>
-        <tr><td>Primary Risk Area</td><td>Enemy AI detection and combat-state transitions</td></tr>
-        <tr><td>Repro Rate</td><td>Mixed: one issue reproduced 2/2 with control comparison; other issues observed 1/1 during targeted testing</td></tr>
-      </tbody>
-    </table>
-
+    <section aria-labelledby="core-findings" id="controlled-comparison">
+      <h2 id="core-findings">Key Investigation: Controlled Combat-State Comparison</h2>
+      <p>During the tutorial encounter, an enemy became non-responsive after a Fire Explosive interaction. It stood stationary, did not react to attacks normally, and its health reset before depletion. I varied the trigger to investigate whether this behaviour was tied to the explosive interaction rather than ordinary combat.</p>
+      <div class="comparison-grid">
+        <div class="card"><h3>With Fire Explosive · 2/2</h3><p>The non-responsive state and resetting health behaviour occurred in both targeted attempts.</p></div>
+        <div class="card"><h3>Without Fire Explosive · 0/1</h3><p>The comparison run produced normal enemy behaviour and successful enemy death.</p></div>
+      </div>
+      <p><strong>Finding:</strong> the observations suggest a trigger-specific combat-state issue, not a confirmed root cause. The small sample should be expanded in follow-up testing.</p>
+      <p><a class="cta-btn" href="https://youtu.be/kfz_ZSQwhmk" target="_blank" rel="noopener">Watch C01-01 evidence</a></p>
+    </section>
     <hr>
 
-    <h2>📷 Evidence</h2>
+    <h2 id="risk-assessment">Risk Assessment Matrix &amp; System Coverage</h2>
+<p>Recent public update notes informed the risk levels and coverage. The matrix records the specific tested areas, depth and observed outcomes.</p>
 
-    <p>
-      Supporting evidence is included to show each issue clearly and make it easy to review.
-    </p>
-
-    <ul>
-      <li>Short gameplay clips showing the relevant trigger, state transition, and player-facing outcome</li>
-      <li>Structured bug notes with repro steps, expected vs actual behaviour, and linked evidence</li>
-      <li>Session notes covering enemy AI, readability validation, and save/reload flow observations</li>
-    </ul>
-
-    <table>
-      <thead>
-        <tr><th>Type</th><th>File / Link</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td>
-          <a href="https://docs.google.com/spreadsheets/d/1t_oMl-RuHoKbrDZq7MOiWUH21cuXo6Wo/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">
-  Open Workbook
-</a>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>QA Workbook (PDF Export)</strong></td>
-       <td>
-  <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Undertaker_QA_Mini-Pass_Enemy-AI_Save-Reload_v1.0.103.pdf" target="_blank" rel="noopener">
-    Open PDF
-  </a>
-</td>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2 id="core-findings">📌 Key Findings</h2>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Area</th>
-          <th>Finding</th>
-          <th>Evidence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Enemy AI / Combat State</td>
-          <td>Fire Explosive interaction consistently triggered a non-responsive enemy state with resetting health behaviour during the tutorial encounter.</td>
-          <td><a href="#bugs-logged">Bug Log: C01-01</a></td>
-        </tr>
-        <tr>
-          <td>Enemy AI / Detection</td>
-          <td>Patrolling enemy failed to detect the player during open visibility until physical path obstruction interrupted patrol movement.</td>
-          <td><a href="#bugs-logged">Bug Log: C01-02</a></td>
-        </tr>
-        <tr>
-          <td>Enemy AI / Aggro Recovery</td>
-          <td>Enemy failed to reacquire the player at melee range after returning from combat to patrol behaviour following brief line-of-sight interruption.</td>
-          <td><a href="#bugs-logged">Bug Log: C01-03</a></td>
-        </tr>
-        <tr>
-          <td>Save System / Reload Flow</td>
-          <td>Continue reload behaviour returned the player to the lobby/shop area instead of the previous gameplay location, creating navigation friction despite correct progression persistence.</td>
-          <td><a href="#bugs-logged">Bug Log: C03-01</a></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2 id="bugs-logged">🐞 Bugs Logged</h2>
-
-    <table class="table-compare">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Severity</th>
-          <th>Repro</th>
-          <th>Evidence Clip/Screenshot</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>C01-01</td>
-          <td>[PC][Combat][Enemy AI] Enemy enters non-responsive state after Fire Explosive interaction</td>
-          <td>High</td>
-          <td>2/2 with Fire Explosive interaction; 0/1 without explosive</td>
-     <td>
-  <a href="https://youtu.be/kfz_ZSQwhmk" target="_blank" rel="noopener">
-    Watch Clip - Fire Explosive Enemy State Failure
-  </a>
-</td>
-          </td>
-        </tr>
-        <tr>
-          <td>C01-02</td>
-          <td>[PC][Enemy AI][Detection] Patrolling enemy fails to detect player until physical path obstruction occurs</td>
-          <td>Medium</td>
-          <td>1/1 observed</td>
-     <td>
-  <a href="https://youtu.be/EGMZC75XbQ0" target="_blank" rel="noopener">
-    Watch Clip - Patrolling Enemy Ignores Visible Player
-  </a>
-</td>
-          </td>
-        </tr>
-        <tr>
-          <td>C01-03</td>
-          <td>[PC][Enemy AI][Detection] Enemy fails to reacquire player at melee range after returning to patrol state</td>
-          <td>Medium</td>
-          <td>1/1 observed</td>
-     <td>
-  <a href="https://youtu.be/MZvedKbVmHs" target="_blank" rel="noopener">
-    Watch Clip - Enemy Fails to Reacquire Player
-  </a>
-</td>
-          </td>
-        </tr>
-        <tr>
-          <td>C03-01</td>
-          <td>[PC][Save System][UX] Save and Quit flow does not communicate respawn location after reload</td>
-          <td>Medium</td>
-          <td>1/1 observed</td>
-     <td>
-  <a href="https://youtu.be/SgVEiXC67l4" target="_blank" rel="noopener">
-    Watch Clip - Continue Reloads Player to Lobby
-  </a>
-</td>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-   <p class="method-note bug-log-note">
-  Full bug log with repro steps, expected vs actual, and evidence:
-  <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Bug-Log_Undertaker_QA_Mini-Pass_Enemy-AI_Save-Reload_v1.0.103.pdf" target="_blank" rel="noopener">
-    Download Bug Log (PDF)
-  </a>
-</p>
-    
-  <p class="method-note">
-  The highest-impact issue identified in this pass was C01-01, where Fire Explosive interaction consistently caused one enemy to enter a non-responsive state with resetting health behaviour. Control testing without the explosive resulted in normal enemy behaviour and successful enemy death.
-</p>
-
-    <hr>
-
-    <h2 id="risk-assessment">🧠 Risk Assessment & System Coverage</h2>
-
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead>
         <tr>
           <th>System Area</th>
@@ -545,7 +373,7 @@
           <td>Yes</td>
           <td>Heavy</td>
           <td>Yes</td>
-          <td>Fire Explosive interaction consistently triggered a non-responsive enemy state with resetting health behaviour during tutorial combat.</td>
+          <td>Fire Explosive interaction triggered in 2/2 attempts a non-responsive enemy state with resetting health behaviour during tutorial combat.</td>
         </tr>
         <tr>
           <td>Enemy Pathfinding Around Geometry</td>
@@ -575,68 +403,133 @@
           <td>Save/load persistence functioned correctly for progression, enemy deaths, and collected items. Main issue observed involved reload-flow communication and navigation friction caused by returning the player to the lobby/shop area instead of the previous gameplay location.</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
 
-    <h2 id="results">📈 Results</h2>
+    <h2 id="workbook">QA Documentation &amp; Evidence</h2>
+
+    <p>
+      Supporting evidence is included to show each issue clearly and make it easy to review.
+    </p>
 
     <ul>
-      <li>Completed 3 focused QA sessions on <em>Undertaker</em>.</li>
-      <li>Logged 4 issues across enemy AI behaviour, combat-state transitions, detection reacquisition, and save/reload UX.</li>
-      <li>Confirmed environmental readability improvements were effective during normal exploration and combat scenarios.</li>
-      <li>Validated that save/load persistence retained enemy deaths, collected items, and progression states correctly.</li>
-      <li>Identified enemy AI detection and combat-state transitions as the main risk areas from this pass.</li>
+      <li>Short gameplay clips showing the relevant trigger, state transition, and player-facing outcome</li>
+      <li>Structured bug notes with repro steps, expected vs actual behaviour, and linked evidence</li>
+      <li>Session notes covering enemy AI, readability validation, and save/reload flow observations</li>
     </ul>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <thead>
+        <tr><th>Type</th><th>File / Link</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>QA Workbook (Google Sheets)</strong></td>
+          <td>
+          <a href="https://docs.google.com/spreadsheets/d/1t_oMl-RuHoKbrDZq7MOiWUH21cuXo6Wo/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">
+  Open Complete Workbook
+</a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>QA Workbook (PDF Export)</strong></td>
+       <td>
+  <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Undertaker_QA_Mini-Pass_Enemy-AI_Save-Reload_v1.0.103.pdf" target="_blank" rel="noopener">
+    Open Complete Workbook (PDF)
+  </a>
+</td>
+        </tr>
+      </tbody>
+    </table></div>
 
     <hr>
 
-    <h2 id="key-points">🔍 Key Points for the Developer</h2>
+    <h2 id="bugs-logged">Bug Reports &amp; Video Evidence</h2>
+<p>One high-severity AI issue was reproduced with a trigger comparison; the other two AI findings and the save/reload communication issue were each observed once.</p>
 
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-compare">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Severity</th>
+          <th>Repro</th>
+          <th>Evidence Clip/Screenshot</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>C01-01</td>
+          <td>[PC][Combat][Enemy AI] Enemy enters non-responsive state after Fire Explosive interaction</td>
+          <td>High</td>
+          <td>2/2 with Fire Explosive interaction; 0/1 without explosive</td>
+     <td>
+  <a href="https://youtu.be/kfz_ZSQwhmk" target="_blank" rel="noopener">
+    Watch Clip - Fire Explosive Enemy State Failure
+  </a>
+</td>
+        </tr>
+        <tr>
+          <td>C01-02</td>
+          <td>[PC][Enemy AI][Detection] Patrolling enemy fails to detect player until physical path obstruction occurs</td>
+          <td>Medium</td>
+          <td>1/1 observed</td>
+     <td>
+  <a href="https://youtu.be/EGMZC75XbQ0" target="_blank" rel="noopener">
+    Watch Clip - Patrolling Enemy Ignores Visible Player
+  </a>
+</td>
+        </tr>
+        <tr>
+          <td>C01-03</td>
+          <td>[PC][Enemy AI][Detection] Enemy fails to reacquire player at melee range after returning to patrol state</td>
+          <td>Medium</td>
+          <td>1/1 observed</td>
+     <td>
+  <a href="https://youtu.be/MZvedKbVmHs" target="_blank" rel="noopener">
+    Watch Clip - Enemy Fails to Reacquire Player
+  </a>
+</td>
+        </tr>
+        <tr>
+          <td>C03-01</td>
+          <td>[PC][Save System][UX] Save and Quit flow does not communicate respawn location after reload</td>
+          <td>Medium</td>
+          <td>1/1 observed</td>
+     <td>
+  <a href="https://youtu.be/SgVEiXC67l4" target="_blank" rel="noopener">
+    Watch Clip - Continue Reloads Player to Lobby
+  </a>
+</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+   <p class="method-note bug-log-note">
+  Full bug log with repro steps, expected vs actual, and evidence:
+  <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Bug-Log_Undertaker_QA_Mini-Pass_Enemy-AI_Save-Reload_v1.0.103.pdf" target="_blank" rel="noopener">
+    Download Bug Log (PDF)
+  </a>
+</p>
+    
+  <p class="method-note">
+  The three 1/1 observations are documented with the conditions and evidence available; more testing would be needed to establish broader reproducibility.
+</p>
+
+    <hr>
+
+    <div id="key-points"></div>
+    <h2 id="results">Detailed Results &amp; Player Risks</h2>
     <ul>
-      <li>
-        <strong>Fire Explosive interaction appears to create an invalid enemy combat state.</strong>
-        In the tutorial encounter, one enemy consistently became non-responsive after explosive use. The enemy health bar decreased when attacked but reset before depletion, preventing normal death behaviour.
-      </li>
-
-      <li>
-        <strong>Enemy detection during patrol behaviour was inconsistent.</strong>
-        One patrolling enemy repeatedly ignored the player in open visibility and only activated after the player physically blocked its patrol path.
-      </li>
-
-      <li>
-        <strong>Aggro reacquisition after patrol reset needs review.</strong>
-        In the Cathedral Ruins area, an enemy returned to patrol after brief line-of-sight interruption and then failed to reacquire the stationary player at melee range in open line of sight.
-      </li>
-
-      <li>
-        <strong>Environmental readability appears to be working well.</strong>
-        Red explosive barrels were clearly distinguishable from the environment, and loot/interactable objects were readable through placement and green overlay indicators.
-      </li>
-
-      <li>
-        <strong>Save persistence worked, but reload-flow communication created friction.</strong>
-        Continue returned the player to the lobby/shop area while preserving progression and cleared enemy states. Without a map or waypoint system, returning to the previous gameplay location created avoidable navigation friction.
-      </li>
+      <li><strong>Enemy AI:</strong> C01-01 was reproduced in two tests with the explosive interaction. C01-02 and C01-03 were single observations, involving detection during patrol and reacquisition after line-of-sight interruption respectively.</li>
+      <li><strong>Environmental readability:</strong> red explosive barrels, loot and interactables were distinguishable during the tested exploration and combat scenarios. No severe pathfinding or geometry-stuck failures were observed during this pass.</li>
+      <li><strong>Save and reload:</strong> progression, enemy deaths and collected items persisted correctly. Continue returned the player to the lobby/shop area without communicating the reload location, requiring navigation back to the previous area. This was a usability concern, not a save-data loss defect.</li>
     </ul>
-
     <hr>
 
-    <h2 id="conclusion">🔚 QA Summary & Next Steps</h2>
-
-    <p>
-      The strongest risk area from this pass is enemy AI state reliability. Enemy behaviour was not consistently failing across the board, but several targeted scenarios exposed issues around explosive interactions, patrol detection, and reacquisition after line-of-sight interruption.
-    </p>
-
-    <p>
-      Environmental readability was a positive finding. Explosive barrels stood out clearly due to strong red contrast, and loot/interactable objects were readable during normal movement and combat. This suggests the recent readability work is functioning as intended in the tested areas.
-    </p>
-
-    <p>
-      The save/load system also retained progression correctly, including enemy deaths and collected items. The main concern is not persistence failure, but reload-flow clarity: the game returns the player to the lobby/shop area after Continue without communicating that the previous gameplay location will not be restored.
-    </p>
-
-    <p>
+        <h2 id="conclusion">Recommended Follow-Up Testing</h2>
+        <p>
       Recommended next steps:
     </p>
 
@@ -650,6 +543,17 @@
       <li>Keep the current explosive barrel and loot readability direction, as these were clear during testing.</li>
     </ul>
 
+    <hr>
+
+    <section class="section faq-accordion" aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <details><summary>What was the purpose of this QA pass?</summary><div class="faq-answer"><p>To investigate enemy AI, combat-state transitions, environmental readability and save/reload on the public demo, using a recent dev update to prioritise risk areas.</p></div></details>
+      <details><summary>How did you investigate the main enemy AI issue?</summary><div class="faq-answer"><p>The enemy became non-responsive after the Fire Explosive interaction in two of two attempts. I then tested combat without that interaction, where the enemy behaved normally and died. This suggests a trigger-specific issue, but does not establish the root cause.</p></div></details>
+      <details><summary>How many findings did you document?</summary><div class="faq-answer"><p>Four issues across three sessions: one high-severity combat-state defect, two medium-severity enemy detection findings and one medium-severity reload-flow clarity issue.</p></div></details>
+      <details><summary>Was there a save corruption or data loss issue?</summary><div class="faq-answer"><p>No. Progression, enemy deaths and collected items persisted as expected in the tested scenario. The concern was that the reload location was not clearly communicated.</p></div></details>
+      <details><summary>Did you verify the developer’s fixes?</summary><div class="faq-answer"><p>No. Public dev update notes informed the checks, but this was independent testing of the public demo build and not a commissioned fix-verification assignment.</p></div></details>
+      <details><summary>What would you check next?</summary><div class="faq-answer"><p>Expand reproduction attempts around the explosive trigger, patrol detection and enemy reacquisition; then retest affected combat states and clarify the save/reload flow on a later build.</p></div></details>
+    </section>
     <hr>
 
     <section class="section" aria-labelledby="contact">
@@ -681,8 +585,6 @@
 
   </div>
 </section>
-
-</div>
 
     <hr>
 
