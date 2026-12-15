@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>Stamperor - QA Pass: End-of-Cycle Input, State Change Clarity & Regression Risk (PC)</title>
-  <meta name="description" content="Short dev-facing QA mini-pass on Stamperor Demo Hotfix v0.0.5, focused on end-of-cycle input handling, system clarity after state changes, decision outcome clarity, and regression risk." />
+  <title>Stamperor State Transition &amp; Strategy Game QA Case Study | Kelina Cowell</title>
+  <meta name="description" content="Independent Stamperor strategy game QA case study: end-of-cycle input failure, follow-up soft-lock investigation, population feedback and decision-outcome clarity on PC." />
 
   <meta property="og:title" content="Stamperor - QA Mini-Pass (PC)" />
   <meta property="og:description" content="Focused QA mini-pass on Stamperor Demo Hotfix v0.0.5 covering menu input stability, destruction feedback, decision outcome clarity, and regression behaviour." />
@@ -183,6 +183,39 @@
   .service-card.hero-copy .lead{
     margin-bottom:20px;
   }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
+
+    .site-nav.cta-row{margin:10px auto 0!important}
+    .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+    .comparison-grid .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .comparison-grid h3{margin:0 0 10px}
+    @media(max-width:640px){.comparison-grid{grid-template-columns:1fr}.hero{height:auto}.hero img{height:auto;object-fit:contain}}
+    @media(prefers-reduced-motion:reduce){.hero::after,.hero img{animation:none!important}}
+
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
@@ -196,28 +229,37 @@
       <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Stamperor-banner.png" alt="Stamperor QA Mini-Pass Banner">
     </header>
 
-    <nav style="text-align:center;margin-bottom:20px;">
-      <a class="cta-btn" href="https://kelinacowellqa.github.io/Game-QA-Portfolio.html">Back to Portfolio Hub</a>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
     </nav>
-
-   <h1>Stamperor - QA Pass: End-of-Cycle Input, State Change Clarity & Regression Risk (PC)</h1>
-<p class="meta">Tested: 30 Apr 2026 • Build: Demo Hotfix v0.0.5</p>
-
-<section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 Test Overview</h2>
-
-  <ul>
-    <li><strong>Platform:</strong> PC (Windows 11)</li>
-
-    <li><strong>Focus Areas:</strong>
-      End-of-cycle input handling, destruction feedback, population and building value clarity, decision outcome clarity, and stability after state changes
-    </li>
-
-    <li><strong>Purpose:</strong>
-      Check input reliability and whether game state and decision outcomes are clearly communicated to the player after the update
-    </li>
-  </ul>
-</section>
+    <h1>Stamperor – State Transitions, Input &amp; Strategy Game QA (PC)</h1>
+    <p class="meta">Independent demo QA project · Tested 30 Apr 2026 · Demo Hotfix v0.0.5</p>
+    <p>I conducted a focused QA pass on the public <a href="https://store.steampowered.com/app/4551150/Stamperor_The_Jesters_Decree/" target="_blank" rel="noopener">Stamperor!</a> demo after a hotfix, investigating end-of-cycle transitions, input handling and communication of population and building changes. This was independent testing of the public build, not commissioned studio QA.</p>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>4</strong><span>Logged sessions</span></div>
+        <div><strong>2</strong><span>Functional defects</span></div>
+        <div><strong>2</strong><span>High-severity defects</span></div>
+        <div><strong>2</strong><span>Additional UX findings</span></div>
+      </div>
+      <p>Both functional defects were observed once (1/1 in their respective scenarios). Revisiting the end-of-cycle screen exposed a separate high-severity soft lock. I also documented two player-experience findings involving population and decision feedback.</p>
+    </section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#core-findings">Transition investigation</a>
+      <a href="#bugs-logged">Bug reports &amp; video evidence</a>
+      <a href="#player-experience">Player experience observations</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Detailed results</a>
+      <a href="#conclusion">Recommendations</a>
+    </nav>
 
 <script type="application/ld+json">
 {
@@ -266,110 +308,43 @@
     { "@type": "PropertyValue", "name": "Timebox", "value": "Short focused QA pass" },
     { "@type": "PropertyValue", "name": "Tested date", "value": "2026-04-30" },
     { "@type": "PropertyValue", "name": "Scope", "value": "End-of-cycle input handling, destruction feedback, population and building state clarity, decision outcome clarity, and regression risk" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Charter-driven QA mini-pass focused on system consistency, input stability, player-facing feedback, and regression behaviour after a hotfix" },
+    { "@type": "PropertyValue", "name": "Testing approach", "value": "Independent charter-driven QA pass focused on system consistency, input stability, player-facing feedback and regression risk after a hotfix" },
     { "@type": "PropertyValue", "name": "Evidence approach", "value": "QA workbook, session notes, bug log, risk matrix, one-line summary, player experience notes, screenshots, and video evidence" },
     { "@type": "PropertyValue", "name": "Issues logged", "value": "2 bugs and 2 player experience findings" }
   ]
 }
 </script>
 
-  <h2>Introduction</h2>
+    <section aria-labelledby="about-this-work">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> PC, Windows 11, Demo Hotfix v0.0.5.</li>
+        <li><strong>Coverage:</strong> end-of-cycle input handling and menu transitions, destruction events, population and building value feedback, and decision outcomes.</li>
+        <li><strong>Approach:</strong> four focused exploratory sessions with a follow-up check of input instability. The hotfix informed the test priorities; this was not verification of a developer-provided fix.</li>
+        <li><strong>Documentation:</strong> charter workbook, session notes, bug log, risk matrix, player experience notes, screenshots, and video evidence.</li>
+      </ul>
+    </section>
+    <hr>
 
-<p>
-This is a focused QA pass on 
-<a href="https://store.steampowered.com/app/4551150/Stamperor_The_Jesters_Decree/" target="_blank" rel="noopener">
-  <em>Stamperor!</em>
-</a>, tested on PC using Demo Hotfix v0.0.5.
-</p>
-
-<p>
-The goal was to check how stable the game is after the recent update, with a focus on input handling, state transitions, and whether decision outcomes are clearly communicated to the player.
-</p>
-
-<p>
-Testing focused on:
-</p>
-
-<ul>
-  <li>End-of-cycle input handling</li>
-  <li>State changes after destruction events</li>
-  <li>Population and building value clarity</li>
-  <li>Decision outcome clarity</li>
-  <li>Stability of previously observed input issues</li>
-</ul>
-
-<p>
-Findings are based on direct testing and are supported with reproducible behaviour and evidence.
-</p>
-    
-    <table>
-      <thead>
-        <tr><th>Game</th><th>Platform</th><th>Scope</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Stamperor</td>
-          <td>PC, Demo Hotfix v0.0.5</td>
-          <td>
-            QA mini-pass focused on menu input stability, end-of-cycle screen behaviour, destruction feedback, bracket value clarity, decision outcome clarity, and regression risk.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="grid-3">
-      <section class="card">
-        <h3>🎯 Goal</h3>
-        <p>
-          Check whether core player-facing systems remain understandable and stable after state changes, especially around end-of-cycle transitions and decision outcomes.
-        </p>
-      </section>
-
-      <section class="card">
-        <h3>🧭 Focus Areas</h3>
-        <ul>
-          <li>End-of-cycle input handling</li>
-          <li>Menu and state transition stability</li>
-          <li>Destruction feedback and bracket values</li>
-          <li>Population and building value clarity</li>
-          <li>Decision outcome cause and effect</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h3>📄 Deliverables</h3>
-        <ul>
-          <li>QA workbook with README, charters, session notes, bug log, risk matrix, and player experience notes</li>
-          <li>One-line findings summary for quick review</li>
-          <li>Bug log with reproducible steps and evidence links</li>
-          <li>Short video and screenshot evidence for key findings</li>
-        </ul>
-      </section>
+   <section aria-labelledby="core-findings">
+  <h2 id="core-findings">Key Investigation: End-of-Cycle Input Failure</h2>
+  <div class="comparison-grid">
+    <div class="card">
+      <h3>Initial finding · C01-01</h3>
+      <p>The end-of-cycle screen instructed the player to click anywhere to continue, but input was unresponsive or delayed. The game later returned to the main menu instead of continuing. Observed 1/1 in session S002.</p>
+      <p><a class="cta-btn" href="https://youtu.be/6tG0PDwV4AI" target="_blank" rel="noopener">Watch initial input issue</a></p>
     </div>
-
-    <hr>
-
-    <h2 id="metrics">📊 Metrics</h2>
-    <table>
-      <thead>
-        <tr><th>Metric</th><th>Value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Total Sessions Logged</td><td>4</td></tr>
-        <tr><td>Total Bugs Logged</td><td>2</td></tr>
-        <tr><td>Critical</td><td>1</td></tr>
-        <tr><td>High</td><td>1</td></tr>
-        <tr><td>Medium</td><td>0</td></tr>
-        <tr><td>Low</td><td>0</td></tr>
-        <tr><td>Player Experience Findings</td><td>2</td></tr>
-        <tr><td>Primary Risk Area</td><td>End-of-cycle input handling and system feedback clarity</td></tr>
-        <tr><td>Repro Rate</td><td>Both logged bugs observed 1/1 during targeted runs, with related instability confirmed during regression check</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-   <h2>📷 Evidence</h2>
+    <div class="card">
+      <h3>Follow-up finding · C01-02</h3>
+      <p>Revisiting the problem area exposed a separate state failure: an unintended language menu opened and the game soft-locked, requiring external closure. Observed 1/1 in session S004 during charter C04.</p>
+      <p><a class="cta-btn" href="https://youtu.be/hT1gGNmj-Ds" target="_blank" rel="noopener">Watch soft-lock evidence</a></p>
+    </div>
+  </div>
+  <p><strong>Finding:</strong> Both observations point to end-of-cycle input and UI state changes as a high-risk area. They are separate defects, not a claim that one necessarily causes the other; both need broader reproduction testing.</p>
+</section>
+<hr>
+    
+    <h2 id="workbook">QA Documentation &amp; Evidence</h2>
 
 <p>
 Supporting evidence is included to show the issues clearly and make them easy to reproduce.
@@ -381,7 +356,7 @@ Supporting evidence is included to show the issues clearly and make them easy to
   <li>Structured bug notes with steps, expected vs actual behaviour, and linked evidence</li>
 </ul>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead>
         <tr><th>Type</th><th>File / Link</th></tr>
       </thead>
@@ -390,7 +365,7 @@ Supporting evidence is included to show the issues clearly and make them easy to
           <td><strong>QA Workbook (Google Sheets)</strong></td>
           <td>
             <a href="https://docs.google.com/spreadsheets/d/1XnMQ1DZ1uxBvOIynYSleOGmfjyZHGm6F/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">
-              Open Workbook
+              Open Complete Workbook
             </a>
           </td>
         </tr>
@@ -398,60 +373,18 @@ Supporting evidence is included to show the issues clearly and make them easy to
           <td><strong>QA Workbook (PDF Export)</strong></td>
           <td>
             <a href="/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/STAMPEROR_QA_MiniPass_Hotfix_v0.0.5_KelinaCowell.pdf" target="_blank" rel="noopener">
-              Open PDF
+              Open Complete Workbook (PDF)
             </a>
           </td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
 
-  <h2 id="core-findings">📌 Key Findings</h2>
+  <h2 id="bugs-logged">Bug Reports &amp; Video Evidence</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Area</th>
-      <th>Finding</th>
-      <th>Evidence</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Menu Navigation &amp; Input Handling</td>
-      <td>End-of-cycle screen input is unreliable and can return the player to the menu instead of continuing.</td>
-      <td><a href="#bugs-logged">See Bugs Logged</a></td>
-    </tr>
-    <tr>
-      <td>Menu Navigation &amp; Input Handling (Regression)</td>
-      <td>Re-testing shows input instability can trigger an unintended language menu and soft lock the game.</td>
-      <td><a href="#bugs-logged">See Bugs Logged</a></td>
-    </tr>
-    <tr>
-      <td>Population &amp; Building System Clarity</td>
-      <td>Bracket values (+/-) appear after destruction but are not explained, forcing player guesswork.</td>
-      <td>
-        <a href="https://drive.google.com/file/d/1VaPyP27bqR3N7Ubuw6rih6he6EL6TvX9/view?usp=drive_link" target="_blank" rel="noopener">View Before State</a> /
-        <a href="https://drive.google.com/file/d/1xNnoBcXJ3-iQwE9qkqOVStyomniBq7qY/view?usp=drive_link" target="_blank" rel="noopener">View After State</a>
-      </td>
-    </tr>
-    <tr>
-      <td>Decision Outcome Clarity</td>
-      <td>Decision values, such as -15 population, do not clearly align with visible system values.</td>
-      <td>
-        <a href="https://drive.google.com/file/d/1UAK95D39Xc6_q69wEegHuYjmTeQlnjOB/view?usp=drive_link" target="_blank" rel="noopener">View Before Decision</a> /
-        <a href="https://drive.google.com/file/d/18py-3iO9Gm-36XbzXqmzOZhGsmgPpVu0/view?usp=drive_link" target="_blank" rel="noopener">View After Decision</a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-    <hr>
-
-    <h2 id="bugs-logged">🐞 Bugs Logged</h2>
-
-    <table class="table-compare">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-compare">
       <thead>
         <tr>
           <th>ID</th>
@@ -474,9 +407,9 @@ Supporting evidence is included to show the issues clearly and make them easy to
           </td>
         </tr>
         <tr>
-          <td>C04-01</td>
+          <td>C01-02</td>
           <td>End-of-cycle screen can trigger unintended language menu and cause soft lock</td>
-          <td>Critical</td>
+          <td>High</td>
           <td>1/1</td>
           <td>
             <a href="https://youtu.be/hT1gGNmj-Ds" target="_blank" rel="noopener">
@@ -485,7 +418,7 @@ Supporting evidence is included to show the issues clearly and make them easy to
           </td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <p class="method-note bug-log-note">
       Full bug log with repro steps, expected vs actual, and evidence:
@@ -495,14 +428,15 @@ Supporting evidence is included to show the issues clearly and make them easy to
     </p>
 
     <p class="method-note">
-      The strongest functional issue was C04-01, where the end-of-cycle screen could trigger an unrelated language menu and then soft lock the game. C01-01 established the related input handling risk by showing unreliable end-of-cycle input and an incorrect transition back to the main menu.
+      The recorded reproduction rate for each defect is 1/1, a single observed run. The follow-up revealed related instability but does not establish how often either defect occurs. Both are High severity in the original bug log.
     </p>
 
     <hr>
 
-    <h2 id="player-experience">🧠 Player Experience Notes</h2>
+    <h2 id="player-experience">Additional Player Experience Observations</h2>
+<p>The following two observations concern communication of game state and decision outcomes, rather than two additional functional defects.</p>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead>
         <tr>
           <th>Moment</th>
@@ -517,94 +451,35 @@ Supporting evidence is included to show the issues clearly and make them easy to
         <tr>
           <td>Post-destruction system update (after earthquake event)</td>
           <td>Clear understanding of what changed to population and buildings, including whether losses, damage, or gains occurred.</td>
-          <td>Population and building values display bracketed numbers (e.g. +4, -14) with no explanation, requiring the player to guess whether these represent damage, temporary states, or incoming changes.</td>
+          <td>Population and building values display bracketed numbers (e.g. +4, -14) with no explanation, requiring the player to infer whether these represent damage, temporary states, or incoming changes. <br><a href="https://drive.google.com/file/d/1VaPyP27bqR3N7Ubuw6rih6he6EL6TvX9/view?usp=drive_link" target="_blank" rel="noopener">Before state</a> / <a href="https://drive.google.com/file/d/1xNnoBcXJ3-iQwE9qkqOVStyomniBq7qY/view?usp=drive_link" target="_blank" rel="noopener">After state</a></td>
           <td>System Clarity / Feedback Communication</td>
           <td>Player cannot confidently interpret core system state after a major event, leading to hesitation and guesswork in decision-making.</td>
           <td>Medium-High</td>
         </tr>
-        <tr>
-          <td>End-of-cycle screen input (before next cycle begins)</td>
-          <td>Clear and immediate response when attempting to continue or exit using standard inputs, such as mouse or ESC.</td>
-          <td>ESC key has no effect; mouse input is unresponsive or delayed despite instruction “Click anywhere to continue”; after repeated input, game returns to main menu instead of continuing.</td>
-          <td>Input Handling / UI Responsiveness</td>
-          <td>Player may become stuck or lose progress, with confusion caused by unresponsive inputs and incorrect outcome.</td>
-          <td>High</td>
-        </tr>
+        
         <tr>
           <td>Decision outcome affecting population (player choice)</td>
-          <td>Decision outcome should clearly reflect the stated change, such as -15 population, and align with visible values.</td>
-          <td>Decision indicates -15 population, but visible values (5 (+7) → 5 (-8)) do not clearly match the expected result, making the outcome difficult to interpret.</td>
+          <td>Decision outcomes should clearly communicate the stated change, such as −15 population, and how it relates to displayed base values and modifiers.</td>
+          <td>Decision indicates −15 population; the displayed modifier changes from +7 to −8 while the base value remains 5 (a difference of 15 in the modifier). The presentation does not clarify how the modifier relates to the visible population. This is a communication concern, not a confirmed arithmetic error. <br><a href="https://drive.google.com/file/d/1UAK95D39Xc6_q69wEegHuYjmTeQlnjOB/view?usp=drive_link" target="_blank" rel="noopener">Before decision</a> / <a href="https://drive.google.com/file/d/18py-3iO9Gm-36XbzXqmzOZhGsmgPpVu0/view?usp=drive_link" target="_blank" rel="noopener">After decision</a></td>
           <td>System Clarity / Cause to Effect Breakdown</td>
           <td>Player cannot confidently understand how decisions affect core systems, reducing trust and making future decisions feel unreliable.</td>
           <td>High</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
 
-    <h2 id="results">📈 Results</h2>
-
+    <div id="key-points"></div>
+    <h2 id="results">Detailed Results &amp; Player Risks</h2>
     <ul>
-      <li>Completed 4 focused QA sessions on <em>Stamperor</em>.</li>
-      <li>Logged 2 bugs covering end-of-cycle input failure, incorrect state transition, unintended UI triggering, and soft lock behaviour.</li>
-      <li>Recorded 2 additional player experience findings covering bracket value clarity and decision outcome interpretation.</li>
-      <li>Confirmed that end-of-cycle input handling is a high-risk area after the hotfix.</li>
-      <li>Identified that core system values can be visible but still unclear due to undefined bracket notation.</li>
-      <li>Identified that decision outcomes can be difficult to reconcile with visible population values.</li>
+      <li><strong>Transition reliability:</strong> The end-of-cycle screen is the main functional risk. Both documented failures could interrupt progression or prevent the player from continuing.</li>
+      <li><strong>System feedback:</strong> bracketed population and building values were visible, but their meaning was not explained after destruction events.</li>
+      <li><strong>Decision clarity:</strong> players need to understand the relationship between the base population value, modifiers and the stated effect of decisions. The observed modifier changed by the expected amount, but was not clearly communicated.</li>
     </ul>
-
     <hr>
 
- <h2 id="key-points">🔍 Key Points for the Developer</h2>
-
-<ul>
-  <li>
-    <strong>Visible values are not always understandable.</strong>
-    Population and building values were shown, but modifiers were unclear, making it difficult to understand the actual game state.
-  </li>
-
-  <li>
-    <strong>End-of-cycle screens are high-risk for breakage.</strong>
-    This screen exposed input issues, incorrect transitions, unintended UI behaviour, and soft lock risk.
-  </li>
-
-  <li>
-    <strong>Decision outcomes do not clearly match what is shown.</strong>
-    The result of choices does not align cleanly with visible values, forcing the player to guess how outcomes are calculated.
-  </li>
-
-  <li>
-    <strong>Input handling is not stable during transitions.</strong>
-    Actions taken at the end of a cycle can trigger unintended behaviour, suggesting underlying instability.
-  </li>
-
-  <li>
-    <strong>This area needs priority testing after updates.</strong>
-    Issues observed here are not isolated and should be rechecked after any related changes.
-  </li>
-</ul>
-
-    <hr>
-
-<h2 id="conclusion">🔚 QA Summary & Next Steps</h2>
-
-<p>
-The highest-risk area in this build is the end-of-cycle screen. Input handling here is inconsistent, and repeated input can trigger unintended behaviour.
-</p>
-
-<p>
-The most serious issue found is an unstable state where repeated input opens the language menu and causes a soft lock, requiring the game to be closed externally.
-</p>
-
-<p>
-System clarity is also a player-facing problem. Values and decision outcomes do not clearly match what is shown, making it difficult to understand what actually happened after a choice.
-</p>
-
-<p>
-Recommended next steps:
-</p>
-
+<h2 id="conclusion">Recommended Follow-Up Testing</h2>
 <ul>
   <li>Stabilise input handling on the end-of-cycle screen.</li>
   <li>Fix the language menu trigger and prevent soft lock conditions.</li>
@@ -614,7 +489,18 @@ Recommended next steps:
 
     <hr>
 
-  <section class="section" aria-labelledby="contact">
+  <section class="section faq-accordion" aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <details><summary>What was the focus of this QA pass?</summary><div class="faq-answer"><p>End-of-cycle input reliability, state transitions and player understanding of population, building and decision feedback on the public demo hotfix.</p></div></details>
+      <details><summary>What happened during the follow-up check?</summary><div class="faq-answer"><p>The initial check exposed unresponsive input and an incorrect return to the main menu. Revisiting the same problem area revealed an unintended language menu and soft lock. Both were logged separately.</p></div></details>
+      <details><summary>How consistently did the defects reproduce?</summary><div class="faq-answer"><p>Each was observed in one targeted run (1/1). The related instability was observed during the follow-up check, but more attempts are needed to establish wider reproduction rates.</p></div></details>
+      <details><summary>Were the population calculations incorrect?</summary><div class="faq-answer"><p>No arithmetic error was established. The modifier changed from +7 to −8, a difference of 15, matching the stated change numerically. The issue was the unclear presentation of modifiers and the resulting population state.</p></div></details>
+      <details><summary>How did you document the findings?</summary><div class="faq-answer"><p>Four focused sessions, a structured workbook, bug log, risk matrix, player-experience notes and supporting videos and screenshots.</p></div></details>
+      <details><summary>What would you test next?</summary><div class="faq-answer"><p>Repeat end-of-cycle transition tests on a newer build, check click and Escape behaviour, investigate unintended UI activation, and assess how decisions and destruction events communicate changes to population and buildings.</p></div></details>
+    </section>
+    <hr>
+
+    <section class="section" aria-labelledby="contact">
   <div class="service-card hero-copy">
 
     <h2 id="contact">Need Someone to Test Your Game?</h2>
@@ -643,8 +529,6 @@ Recommended next steps:
 
   </div>
 </section>
-
-</div>
 
     <hr>
 
