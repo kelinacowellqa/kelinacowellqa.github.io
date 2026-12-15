@@ -225,6 +225,72 @@
     margin-top:10px;
   }
 
+
+  .featured-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+
+  .featured-grid .project-highlight{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:20px;
+  }
+
+  .featured-grid .project-logo{
+    width:100%;
+    height:150px;
+    object-fit:contain;
+    margin:0 0 16px;
+  }
+
+  .featured-grid h3{
+    font-size:1.18rem;
+    margin:0 0 6px;
+  }
+
+  .featured-grid .featured-meta{
+    color:var(--muted);
+    font-size:.94rem;
+    margin:0 0 8px;
+  }
+
+  .featured-grid .featured-status{
+    color:var(--teal-soft);
+    font-size:.92rem;
+    font-weight:600;
+    margin:0 0 12px;
+  }
+
+  .featured-grid ul{
+    padding-left:20px;
+    margin:0 0 18px;
+  }
+
+  .featured-grid li{
+    margin-bottom:6px;
+  }
+
+  .featured-grid .cta-btn{
+    align-self:flex-start;
+    margin-top:auto;
+  }
+
+  @media (max-width:900px){
+    .featured-grid{
+      grid-template-columns:1fr;
+    }
+
+    .featured-grid .project-logo{
+      width:100%;
+      max-width:320px;
+      height:150px;
+      align-self:center;
+    }
+  }
+
   .home-links{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -396,6 +462,8 @@
     }
   }
 
+}
+
   @media (prefers-reduced-motion:reduce){
 
     .hero img,
@@ -449,7 +517,7 @@
     <section aria-labelledby="site-summary">
       <h2 id="site-summary">Game QA Testing for Indie Games</h2>
 
-<section class="intro" aria-labelledby="site-sections">
+<div class="intro">
 
 <p>
   I’m a UK-based Game QA Tester providing structured QA support for indie games in active development.
@@ -466,6 +534,55 @@
 <p>
   I’m currently open to remote freelance, contract, and longer-term QA opportunities.
 </p>
+
+<section class="featured-project" aria-labelledby="featured-projects">
+  <h2 id="featured-projects">Featured Game QA Projects</h2>
+  <p>Selected examples of my credited QA work across active development, public demos and released games.</p>
+
+  <div class="featured-grid">
+    <article class="project-highlight">
+      <img src="/assets/img/grove-bound-logo.png" alt="Grove Bound logo" class="project-logo" decoding="async">
+      <h3>Grove Bound</h3>
+      <p class="featured-meta">GDO Games · QA Lead · PC / Steam</p>
+      <p class="featured-status">Steam demo released · In active development</p>
+      <p>Ongoing development QA for a cozy incremental RPG, from early builds through its public Steam demo release.</p>
+      <ul>
+        <li>Quest progression and interconnected gameplay systems</li>
+        <li>Farming, crafting and feature validation</li>
+        <li>Regression, fix verification and Steam demo readiness</li>
+      </ul>
+      <a class="cta-btn" href="/Game-QA-Portfolio/grove-bound.html" aria-label="View Grove Bound case study">View Case Study</a>
+    </article>
+
+    <article class="project-highlight">
+      <img src="/assets/img/Dungeon-Raiders-Logo.png" alt="Dungeon Raiders logo" class="project-logo" decoding="async">
+      <h3>Dungeon Raiders</h3>
+      <p class="featured-meta">Loom &amp; Lore Interactive Games · Head of QA · Android</p>
+      <p class="featured-status">Released · Ongoing QA support</p>
+      <p>Credited Head of QA for a released mobile puzzle roguelike, supporting development and live updates.</p>
+      <ul>
+        <li>Combat, abilities, progression and economy</li>
+        <li>Save/resume and mobile usability testing</li>
+        <li>Patch-driven regression and hotfix verification</li>
+      </ul>
+      <a class="cta-btn" href="/Game-QA-Portfolio/dungeon-raiders.html" aria-label="View Dungeon Raiders case study">View Case Study</a>
+    </article>
+
+    <article class="project-highlight">
+      <img src="/assets/img/nothing-strange-here-logo.png" alt="Nothing Strange Here logo" class="project-logo" decoding="async">
+      <h3>Nothing Strange Here</h3>
+      <p class="featured-meta">Dandelion Developers · Development QA · PC / Steam</p>
+      <p class="featured-status">Released · Steam Next Fest demo QA</p>
+      <p>Credited development QA for a cozy investigative adventure, supporting its Steam Next Fest demo.</p>
+      <ul>
+        <li>Exploratory and demo-readiness testing</li>
+        <li>Quest guidance, Journal/Map and Time Skip</li>
+        <li>Save/load, system interactions and player-facing risks</li>
+      </ul>
+      <a class="cta-btn" href="/Game-QA-Portfolio/Nothing-Strange-Here.html" aria-label="View Nothing Strange Here case study">View Case Study</a>
+    </article>
+  </div>
+</section>
 
 <section class="recognition-strip" aria-labelledby="recognition">
   <h2 id="recognition">Industry Recognition</h2>
@@ -527,49 +644,6 @@
   </div>
 </section>
 
- <h2>Latest Released Demo</h2>
-
-    <div class="project-highlight">
-
-      <div class="project-media">
-        <img
-          src="assets/img/grove-bound-logo.png"
-          alt="Grove Bound logo"
-          class="project-logo"
-        />
-      </div>
-
-      <div class="project-content">
-
-        <p class="project-title">
-          <strong>Grove Bound</strong><br>
-          GDO Games • QA Lead • Steam Demo Released • In Active Development
-        </p>
-
-        <p>
-          Ongoing QA Lead support for a cozy incremental RPG, from early development through its public Steam demo release. Testing covers functional and exploratory QA, new features, quest progression, regression testing, and player-facing usability.
-        </p>
-
-        <ul>
-          <li>Onboarding, first-time-player experience, and progression guidance</li>
-          <li>Quest progression, alternative objective sequencing, and quest-state persistence</li>
-          <li>Feature validation across crafting, cooking, inventory, resources, and farming systems</li>
-          <li>Regression testing, fix verification, and targeted testing using developer-provided QA saves</li>
-          <li>Steam demo activation, installation, launch, and release readiness testing</li>
-          <li>Structured QA reporting with evidence, risk assessments, and practical recommendations</li>
-        </ul>
-
-        <div class="cta-row">
-          <a class="cta-btn"
-             href="https://kelinacowellqa.github.io/Game-QA-Portfolio/grove-bound.html">
-            View Project
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  
 <div class="home-links">
 
   <a class="home-card primary-card" href="/Game-QA-Portfolio.html">
@@ -592,6 +666,7 @@
         <h2>📎 Disclaimer</h2>
         <p><em>This is a personal freelance QA and portfolio website. I’m not affiliated with or endorsed by any game studios or publishers unless explicitly stated. All trademarks, logos, and game assets are the property of their respective owners. Any screenshots or short clips are included solely to document testing outcomes. If anything here needs to be removed or credited differently, please contact me and I’ll update it promptly.</em></p>
       </section>
+    </div>
     </section>
   </main>
 
