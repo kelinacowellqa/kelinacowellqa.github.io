@@ -7,11 +7,11 @@
 
 <title>Game QA Learning Projects | PC, Android &amp; VR Case Studies | Kelina Cowell</title>
 
-<meta name="description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
+<meta name="description" content="Explore Kelina Cowell’s independent Game QA projects and indie demo QA passes: functional, exploratory, regression and accessibility testing on PC, Android and Quest 3." />
 
-<meta property="og:description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
+<meta property="og:description" content="Explore Kelina Cowell’s independent Game QA projects and indie demo QA passes: functional, exploratory, regression and accessibility testing on PC, Android and Quest 3." />
 
-<meta name="twitter:description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
+<meta name="twitter:description" content="Explore Kelina Cowell’s independent Game QA projects and indie demo QA passes: functional, exploratory, regression and accessibility testing on PC, Android and Quest 3." />
 <meta property="og:title" content="Game QA Learning Projects | PC, Android &amp; VR Case Studies | Kelina Cowell" />
 <meta property="og:url" content="https://kelinacowellqa.github.io/qa-learning-projects/" />
 <meta property="og:type" content="website" />
@@ -466,7 +466,25 @@
   .intro .headshot{align-self:center;}
   .cta-row .cta-btn{margin:4px 0;}
 }
-  </style>
+  
+    /* Compact independent demo QA cards */
+    .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:22px 0 28px}
+    .demo-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+    .demo-banner{width:100%;height:145px;object-fit:contain;display:block;background:#0b0f14;border-bottom:1px solid var(--line);border-radius:0}
+    .demo-copy{display:flex;flex-direction:column;flex:1;padding:16px 18px;min-width:0}
+    .demo-copy h3{margin:0 0 6px}
+    .demo-copy .project-meta{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+    .demo-copy .demo-outcome{margin:0 0 8px;color:var(--teal)}
+    .demo-copy p{margin:0 0 12px}
+    .demo-copy .demo-cta{margin-top:auto;margin-bottom:0}
+    .demo-copy .cta-btn{display:block;text-align:center}
+    .demo-card:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+    @media(max-width:1000px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.demo-grid{grid-template-columns:1fr}.demo-banner{height:auto;max-height:200px}}
+    .metrics-look{overflow-x:auto;max-width:100%}
+    @media(max-width:760px){.metrics-look table{min-width:620px}}
+
+</style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://kelinacowellqa.github.io/qa-learning-projects/">
@@ -544,7 +562,7 @@
       "@id": "https://kelinacowellqa.github.io/qa-learning-projects/#early-qa-projects",
       "url": "https://kelinacowellqa.github.io/qa-learning-projects/",
       "name": "Game QA Learning Projects – Kelina Cowell",
-      "description": "Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3.",
+      "description": "Explore Kelina Cowell’s independent Game QA projects and indie demo QA passes: functional, exploratory, regression and accessibility testing on PC, Android and Quest 3.",
       "isPartOf": {
         "@id": "https://kelinacowellqa.github.io/#website"
       },
@@ -571,6 +589,36 @@
         {
           "@type": "WebPage",
           "url": "https://kelinacowellqa.github.io/qa-learning-projects/chefs-shift/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/undertaker.html",
+          "name": "Undertaker – Independent Demo QA Pass"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/stamperor.html",
+          "name": "Stamperor – Independent Demo QA Pass"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/infinitavern.html",
+          "name": "Infinitavern – Independent Demo QA Pass"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/runic-tower.html",
+          "name": "Runic Tower – Independent Demo QA Pass"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/gravitys-edge.html",
+          "name": "Gravity’s Edge – Independent Demo QA Pass"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/mind-match.html",
+          "name": "Mind Match – Independent Demo QA Pass"
         }
       ]
     }
@@ -638,15 +686,16 @@
           />
 
 <div>
-  <p>These are the independent testing projects that helped shape the QA approach I now use with indie developers and studios. Each case study has a defined scope, documented coverage and evidence that shows how I investigate gameplay issues and communicate findings.</p>
+  <p>These are the independent testing projects that helped shape the QA approach I now use with indie developers and studios. Each case study has a defined scope, documented coverage and evidence that shows how I investigate gameplay issues and communicate findings. Longer learning projects and selected short demo QA passes are grouped separately below.</p>
   <p>The projects are not commissioned studio work. They demonstrate my methodology on real games, from functional and exploratory testing to regression, gameplay systems and accessibility.</p>
   <p><a class="cta-btn" href="/Game-QA-Portfolio.html">View my development QA portfolio →</a></p>
+  <p><a href="#projects">Extended case studies</a> · <a href="#independent-demo-qa">Independent demo QA projects</a></p>
 </div>
 </div>
 </section>
 
 <section class="section" aria-labelledby="projects">
-  <h2 id="projects">Completed Game QA Case Studies</h2>
+  <h2 id="projects">Extended Game QA Case Studies</h2>
   <p class="hint">Explore the testing approach, key findings and evidence from each project.</p>
   <article class="project-block with-thumb" aria-labelledby="project-battletoads">
   <div class="project-copy">
@@ -676,7 +725,7 @@
   <div class="project-copy">
     <h3 id="project-sworn">Sworn</h3>
     <p class="project-meta">PC · Regression testing</p>
-    <p><strong>Key outcome:</strong> Tracked six defects, including four known onboarding accessibility issues and a post-death flow defect. The regression matrix recorded eight passes and one fail.</p>
+    <p><strong>Key outcome:</strong> Tracked six defects, including four known onboarding accessibility issues and a post-death flow defect. The regression matrix recorded nine passes and one fail.</p>
     <p><strong>Scope:</strong> Risk-based baseline and patch-note-driven checks on PC Game Pass: save/load, settings, audio, input hand-over and death flow. Steam patch notes guided checks without assuming platform parity.</p>
     <p><strong>Evidence:</strong> Regression matrix, session log, bug log and linked evidence clips.</p>
     <p class="cta"><a class="cta-btn" href="/qa-learning-projects/sworn/">Read the Sworn case study →</a></p>
@@ -707,6 +756,73 @@
   </div>
   <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/the-chefs-shift-qa-case-study.png" alt="The Chef’s Shift case study thumbnail for early build QA focused on core gameplay loop, order handling, input reliability, and system interaction under pressure." loading="lazy" decoding="async">
 </article>
+</section>
+
+<section class="section" aria-labelledby="independent-demo-qa">
+  <h2 id="independent-demo-qa">Independent Demo QA Projects</h2>
+  <p>Short, self-directed QA passes on publicly available indie game builds. These are independent work samples, not commissioned projects or embedded studio QA. I chose focused charters to investigate specific player-facing risks and shared the findings with the developers.</p>
+  <div class="demo-grid">
+    <article class="demo-card" aria-labelledby="demo-undertaker">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/undertaker-banner.png" alt="Undertaker QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-undertaker">Undertaker</h3>
+        <p class="project-meta">PC · Enemy AI &amp; combat-state testing</p>
+        <p class="demo-outcome"><strong>3 sessions · 4 issues</strong></p>
+        <p>Investigated enemy detection, combat-state transitions and save/reload behaviour. A non-responsive enemy state reproduced 2/2 after an explosive interaction and did not occur in one control run without it.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/undertaker.html">Read Undertaker QA pass →</a></p>
+      </div>
+    </article>
+    <article class="demo-card" aria-labelledby="demo-stamperor">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Stamperor-banner.png" alt="Stamperor QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-stamperor">Stamperor</h3>
+        <p class="project-meta">PC · Strategy / state-transition testing</p>
+        <p class="demo-outcome"><strong>4 sessions · 2 issues</strong></p>
+        <p>Found an end-of-cycle input issue and a critical soft lock involving an unintended language menu. Both were observed once during targeted runs; additional feedback concerns involved population and decision values.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/stamperor.html">Read Stamperor QA pass →</a></p>
+      </div>
+    </article>
+    <article class="demo-card" aria-labelledby="demo-infinitavern">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/Infinitavern-banner.png" alt="Infinitavern QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-infinitavern">Infinitavern</h3>
+        <p class="project-meta">PC · Idle systems / onboarding testing</p>
+        <p class="demo-outcome"><strong>3 sessions · 2 issues</strong></p>
+        <p>Identified missing first-launch idle income initialisation and delayed or missed inputs during rapid interaction. The initialisation issue was observed once and could not be re-tested locally.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/infinitavern.html">Read Infinitavern QA pass →</a></p>
+      </div>
+    </article>
+    <article class="demo-card" aria-labelledby="demo-runic-tower">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/runic-tower-banner.avif" alt="Runic Tower QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-runic-tower">Runic Tower</h3>
+        <p class="project-meta">PC · Ability and combat-system testing</p>
+        <p class="demo-outcome"><strong>2 sessions · 4 issues</strong></p>
+        <p>Examined ability mapping and feedback during combat. Observed selected-versus-loaded Aspect mismatches and inconsistent ability assignment to the player or tower, with further reproduction needed.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/runic-tower.html">Read Runic Tower QA pass →</a></p>
+      </div>
+    </article>
+    <article class="demo-card" aria-labelledby="demo-gravitys-edge">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/gravitys-edge-banner.png" alt="Gravity’s Edge QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-gravitys-edge">Gravity’s Edge</h3>
+        <p class="project-meta">PC · Action / survival-mode testing</p>
+        <p class="demo-outcome"><strong>5 sessions · No bugs logged</strong></p>
+        <p>Validated gravity transitions, movement, combat, camera visibility and death/restart recovery under pressure. No crashes, soft locks or control loss were observed within the tested scope.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/gravitys-edge.html">Read Gravity’s Edge QA pass →</a></p>
+      </div>
+    </article>
+    <article class="demo-card" aria-labelledby="demo-mind-match">
+      <img class="demo-banner" src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/mind-match-header.png" alt="Mind Match QA project banner" loading="lazy" decoding="async">
+      <div class="demo-copy">
+        <h3 id="demo-mind-match">Mind Match</h3>
+        <p class="project-meta">PC · Cognitive accessibility / player understanding</p>
+        <p class="demo-outcome"><strong>3 sessions · 9 player-experience findings</strong></p>
+        <p>Examined menu affordances, tutorial feedback and probability-system communication. Documented nine clarity and decision-making barriers, separately from functional defects; none were logged.</p>
+        <p class="demo-cta"><a class="cta-btn" href="/qa-learning-projects/demos/mind-match.html">Read Mind Match QA pass →</a></p>
+      </div>
+    </article>
+  </div>
 </section>
 
 <h2>Coverage Map</h2>
@@ -784,7 +900,13 @@
         <td>Complete</td>
       </tr>
 
-    </tbody>
+          <tr><td><a href="/qa-learning-projects/demos/undertaker.html">Undertaker</a></td><td>Exploratory / targeted regression</td><td>PC</td><td>Enemy AI · Combat state · Save/reload</td><td>Complete – independent pass</td></tr>
+      <tr><td><a href="/qa-learning-projects/demos/stamperor.html">Stamperor</a></td><td>Exploratory / regression risk</td><td>PC</td><td>End-of-cycle inputs · State transitions · Decision feedback</td><td>Complete – independent pass</td></tr>
+      <tr><td><a href="/qa-learning-projects/demos/infinitavern.html">Infinitavern</a></td><td>Exploratory / first-launch testing</td><td>PC</td><td>Idle income · Onboarding · Rapid input</td><td>Complete – independent pass</td></tr>
+      <tr><td><a href="/qa-learning-projects/demos/runic-tower.html">Runic Tower</a></td><td>Exploratory / systems testing</td><td>PC</td><td>Ability assignment · Build selection · Combat feedback</td><td>Complete – independent pass</td></tr>
+      <tr><td><a href="/qa-learning-projects/demos/gravitys-edge.html">Gravity’s Edge</a></td><td>Exploratory / stability testing</td><td>PC</td><td>Gravity · Movement · Combat · Recovery</td><td>Complete – independent pass</td></tr>
+      <tr><td><a href="/qa-learning-projects/demos/mind-match.html">Mind Match</a></td><td>Exploratory / UX review</td><td>PC</td><td>Tutorial · Cognitive accessibility · Decision feedback</td><td>Complete – independent pass</td></tr>
+</tbody>
   </table>
 </div>
       
