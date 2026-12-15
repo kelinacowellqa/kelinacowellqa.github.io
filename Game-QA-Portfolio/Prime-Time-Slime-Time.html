@@ -278,7 +278,21 @@
         text-align:left;
       }
     }
-  </style>
+  
+  .outcome-summary{
+    margin:24px 0 30px;
+    padding:18px 22px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal,#00fff0);
+    border-radius:14px;
+  }
+  .outcome-summary h2{margin:0 0 12px !important;}
+  .outcome-summary ul{margin:0;padding-left:1.25rem;}
+  .outcome-summary li{margin:0 0 9px;}
+  .outcome-summary li:last-child{margin-bottom:0;}
+  @media(max-width:560px){.outcome-summary{padding:16px;}}
+</style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -303,7 +317,16 @@
 
     <!-- PROJECT OVERVIEW -->
 
-   <section aria-labelledby="overview">
+   <section class="outcome-summary" aria-labelledby="key-outcomes">
+  <h2 id="key-outcomes">Key Contributions &amp; Outcomes</h2>
+  <ul>
+    <li><strong>Input fix verification:</strong> The severe joystick snapping identified in early Android testing was no longer reproduced after subsequent fixes.</li>
+    <li><strong>Performance investigation:</strong> Tracked sustained late-run FPS degradation across successive builds; a later build completed a full 30-minute run under sustained load, with remaining performance concerns documented.</li>
+    <li><strong>Coverage transparency:</strong> Separated verified fixes and passed checks from blocked or incomplete tests when performance affected reliable testing.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="overview">
   <h2 id="overview">🧾 Project Overview</h2>
 
   <div class="project-overview-grid">

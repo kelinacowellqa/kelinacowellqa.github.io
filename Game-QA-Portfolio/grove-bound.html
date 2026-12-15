@@ -375,6 +375,20 @@
       text-align:left;
     }
   }
+
+  .outcome-summary{
+    margin:24px 0 30px;
+    padding:18px 22px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal,#00fff0);
+    border-radius:14px;
+  }
+  .outcome-summary h2{margin:0 0 12px !important;}
+  .outcome-summary ul{margin:0;padding-left:1.25rem;}
+  .outcome-summary li{margin:0 0 9px;}
+  .outcome-summary li:last-child{margin-bottom:0;}
+  @media(max-width:560px){.outcome-summary{padding:16px;}}
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
@@ -394,7 +408,17 @@
 
     <h1>Grove Bound - Ongoing QA Case Study</h1>
     
-  <section aria-labelledby="overview">
+  <section class="outcome-summary" aria-labelledby="key-outcomes">
+  <h2 id="key-outcomes">Key Contributions &amp; Outcomes</h2>
+  <ul>
+    <li><strong>Steam demo readiness:</strong> Verified activation, installation, launch, menu functionality and relaunch on Steam. Automatic updates and cross-build save compatibility remained pending in the recorded pass.</li>
+    <li><strong>Feature investigation:</strong> Tested all available crop types during the farming pass and compared watered and unwatered crops under controlled conditions.</li>
+    <li><strong>QA judgement:</strong> Reclassified an apparent functional issue as player-experience feedback after investigation and developer clarification.</li>
+    <li><strong>Ongoing contribution:</strong> Credited QA Lead; supported progression, feature validation and regression testing during development through the public Steam demo.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="overview">
   <h2 id="overview">🧾 Project Overview</h2>
 
   <div class="project-overview-grid">
@@ -1020,7 +1044,7 @@
   </table>
 
   <p>
-    All nine initial verification checks passed with no issues identified.
+    All seven completed verification checks shown in the table passed with no issues identified. The two pending checks are not yet verified.
     Further testing is planned to validate automatic Steam update delivery,
     post-update launch behaviour, and existing save compatibility once an
     updated build becomes available.

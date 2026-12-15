@@ -282,7 +282,21 @@
     text-align:left;
   }
 }
-    </style>
+    
+  .outcome-summary{
+    margin:24px 0 30px;
+    padding:18px 22px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal,#00fff0);
+    border-radius:14px;
+  }
+  .outcome-summary h2{margin:0 0 12px !important;}
+  .outcome-summary ul{margin:0;padding-left:1.25rem;}
+  .outcome-summary li{margin:0 0 9px;}
+  .outcome-summary li:last-child{margin-bottom:0;}
+  @media(max-width:560px){.outcome-summary{padding:16px;}}
+</style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -300,6 +314,15 @@
     </nav>
 
 <h1>RESIDUUM - Pre-Release QA Case Study</h1>
+
+<section class="outcome-summary" aria-labelledby="key-outcomes">
+  <h2 id="key-outcomes">Key Contributions &amp; Outcomes</h2>
+  <ul>
+    <li><strong>Playtest feedback triage:</strong> Grouped recurring community reports, identified duplicates, prioritised player-facing risks and prepared focused reproduction priorities.</li>
+    <li><strong>Independent QA pass:</strong> Found that the closed-build onboarding generally worked while highlighting risks around recovery, navigation, information retention and readability.</li>
+    <li><strong>Developer handover:</strong> Delivered a structured QA summary, bug log, evidence and recommendations for debug tools to improve testing efficiency.</li>
+  </ul>
+</section>
 
 <section aria-labelledby="overview">
   <h2 id="overview">🧾 Project Overview</h2>
