@@ -4,31 +4,11 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="91dd4980-fd90-49a2-bfd4-85a7a6778b60"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sworn - Regression Testing Case Study</title>
+  <title>Sworn Regression Game QA Case Study | Kelina Cowell</title>
 
-  <!-- global styles -->
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
-
-  <!-- page-scoped spacing fix (goes AFTER site.css) -->
-  <style>
-    body h2{ margin:32px 0 12px !important; }
-    body hr{ margin:28px 0 !important; }
-    body p{ line-height:1.7 !important; margin:0 0 14px !important; }
-    body ul, body ol{ margin:12px 0 20px !important; padding-left:1.3rem !important; }
-    body li{ line-height:1.7 !important; margin:8px 0 !important; }
-    details + *{ margin-top:16px !important; }
-    .embed{ margin:12px 0 18px !important; }
-  </style>
+  <meta name="description" content="Sworn regression Game QA case study by Kelina Cowell: risk-based PC Game Pass testing, 12 matrix entries, nine passes, six documented defects and regression evidence.">
   <link rel="canonical" href="https://kelinacowellqa.github.io/qa-learning-projects/sworn/">
-</head>
-<body>
-  <main class="wrap">
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sworn - Regression Testing Case Study</title>
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=4">
+  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
 
   <!-- Page-scoped helpers for this case study only -->
   <style>
@@ -65,9 +45,35 @@
     .embed{position:relative;padding-top:56.25%;margin:12px 0}
     .embed>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
     /* small helper */
     .method-note{ margin:-6px 0 10px; font-size:.95rem; color:#a9b3bd; opacity:.9; }
     .cta-row .cta-btn { margin: 6px 8px; }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+
     @media (max-width:560px){ .cta-row .cta-btn{display:block;margin:8px auto;width:fit-content} }
   </style>
 
@@ -93,24 +99,48 @@
   <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/sworn_header.jpg" alt="Sworn Banner">
 </header>
     
-       <p class="cta-row" style="text-align:center;">
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to QA Learning Projects Hub</a>
-    </p>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
+    </nav>
+    <h1>Sworn – Regression Testing (PC Game Pass)</h1>
+    <p class="meta">Independent QA learning project · Tested 22 Nov–3 Dec 2025 · Windows 11</p>
+    <p>I built a risk-based regression matrix for the PC Game Pass build of Sworn, using public Steam patch notes as a guide for targeted checks and prioritising systems that must remain stable. This was an independent study, not commissioned studio QA or a developer fix-verification assignment.</p>
 
- <h1>🎮 Sworn - Regression Testing Case Study (PC Game Pass Edition)</h1>
-    <p class="meta">Tested: 22 Nov–03 Dec 2025</p>
-    
-    <section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 About this work</h2>
-  <ul>
-    <li><strong>Author:</strong> Kelina Cowell - Junior QA Tester (Games)</li>
-    <li><strong>Context:</strong> Self-directed Game QA portfolio project</li>
-    <li><strong>Timebox:</strong> 1 week</li>
-    <li><strong>Platform:</strong> PC (Xbox Game Pass) • Windows</li>
-    <li><strong>Build:</strong> PC Game Pass Build: 1.01.0.1039</li>
-    <li><strong>Focus:</strong> Change-driven, risk-based regression testing (golden-path stability, save/load integrity, core menus, and high-risk UI overlays)</li>
-  </ul>
-</section>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>12</strong><span>Regression matrix entries</span></div>
+        <div><strong>9</strong><span>Passed</span></div>
+        <div><strong>1</strong><span>Failed</span></div>
+        <div><strong>6</strong><span>Defects documented</span></div>
+      </div>
+      <p>The matrix also contains one not-applicable check and one previously identified accessibility cluster (four defects, not re-tested because no newer build was available). The regression sessions identified a medium-severity post-death flow defect and a separate medium-severity Blessing prompt readability issue. The complete bug log records five medium-severity and one low-severity finding, each reproduced 3/3 when originally investigated.</p>
+    </section>
+
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#regression-matrix">Regression matrix</a>
+      <a href="#bugs">Bug reports</a>
+      <a href="#core-findings">Jira evidence</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Detailed findings</a>
+      <a href="#applied-insight">Applied insight</a>
+    </nav>
+
+    <section aria-labelledby="regression-matrix">
+      <h2 id="regression-matrix">Regression Matrix</h2>
+      <p>Each entry links a baseline risk or Steam patch-note reference to a direct check, a side-effect check, status, result and evidence. The full-size sample shows the complete matrix with all 12 entries.</p>
+      <a class="evidence-sample" href="/assets/img/sworn-regression-matrix.png" target="_blank" rel="noopener">
+        <img src="/assets/img/sworn-regression-matrix.png" alt="Sworn regression matrix showing 12 entries with risks, direct and side-effect checks, status, results, evidence and bug IDs" loading="lazy">
+      </a>
+      <p><a class="cta-btn" href="/assets/img/sworn-regression-matrix.png" target="_blank" rel="noopener">View Regression Matrix (PNG)</a></p>
+    </section>
 
 <script type="application/ld+json">
 {
@@ -188,192 +218,24 @@
 }
 </script>
 
-<!-- Intro -->
-<h2>Introduction</h2>
-
-<p>
-  This case study is part of my <a href="https://kelinacowellqa.github.io/qa-learning-projects/">game QA portfolio</a>.
-</p>
-
-<p>
-  One-week, change-driven regression pass on <em>Sworn</em> (PC Game Pass, Windows, build 1.01.0.1039) focused on golden-path
-  stability (launch → play → quit → relaunch), save/load integrity, core menus, audio sanity, input handover, and areas
-  plausibly touched by the latest public Steam patch notes. This was a solo, portfolio-only project using SteamDB patch notes
-  as an external oracle, without claiming parity with the Steam build.
-</p>
-
-<ul>
-  <li>
-    <strong>Scope:</strong> Change-driven, risk-based regression on the current PC Game Pass build. Coverage focused on
-    golden-path stability (launch → play → quit → relaunch), save/load integrity, core menus, audio continuity, input
-    handover, and any areas plausibly touched by the latest public patch notes. SteamDB notes were treated purely as an
-    external oracle for context, not as a source of parity requirements.
-  </li>
-
-  <li>
-    <strong>Approach:</strong> One-week solo pass executed through a Regression Matrix and a time-boxed Session Log.
-    Each check was mapped to either a patch-note reference or a baseline risk area. Sessions documented clear anchors and
-    expected outcomes, with targeted rechecks only where additional clarification was needed. Accessibility findings from
-    Day 0 (SWOR-1 to SWOR-4) were consolidated into a single A11y cluster in the Matrix because no newer build existed to
-    re-test them.
-  </li>
-
-  <li>
-    <strong>Outcome:</strong> The Regression Matrix produced a balanced view of this build’s stability: 8 passes, 1 fail,
-    1 not applicable, and 1 known A11y cluster. Six total defects were logged: four onboarding accessibility-prompt issues
-    (SWOR-1 to SWOR-4), one post-death flow defect where the Defeat overlay blocks Stats and <em>Continue</em> begins a new
-    run (SWOR-6), and one low-contrast Blessing choice prompt (SWOR-15). Together they outline the key flow and A11y risks
-    on the current build.
-  </li>
-
-  <li>
-    <strong>Evidence:</strong> Google Sheets workbook (README, 1-liner summary, Regression Matrix, Session Log, Bug Log,
-    STAR Summary, Glossary) plus OBS/Xbox Game Bar recordings uploaded privately to YouTube. Evidence is grouped by area
-    (baseline flow, settings, save/load, death flow, audio, Enhancements, power-ups, Alt+Tab, input handover, economy),
-    with the Matrix and Session Log cross-linked so reviewers can jump directly to the exact clip or log entry.
-  </li>
-</ul>
-
-<table>
-  <thead>
-    <tr><th>Studio</th><th>Platform</th><th>Scope</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Windwalk Games/Team17</td>
-      <td>PC Game Pass (Windows)</td>
-      <td>
-        One-week, change-driven regression: golden-path stability • autosave <em>Continue</em> &amp; save/load integrity •
-        settings navigation &amp; persistence • death → Stats → hub flow • audio continuity/settings •
-        Enhancements/Codex readability • power-up next-room behaviour • pause/Alt+Tab • controller ↔ KBM handover &amp; hot plug •
-        onboarding A11y prompt cluster tracked as known issues (SWOR-1–4).
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- Three-up feature grid -->
-<div class="grid-3">
-  <section class="card">
-    <h3>🎯 Goal</h3>
-    <p>
-      Show how I run a realistic one-week, change-driven regression pass: using SteamDB patch notes to target checks,
-      validating high-risk systems on the PC Game Pass build, keeping the golden path stable, and documenting six bugs
-      (including an onboarding A11y prompt cluster and a death-flow defect) with concise repro steps, STAR summaries,
-      and clear evidence.
-    </p>
-  </section>
-
-  <section class="card">
-  <h3>🧭 Focus Areas</h3>
-  <ul>
-    <li>Golden-path flow (launch → play → quit → relaunch)</li>
-    <li>Autosave <em>Continue</em> and basic save/load integrity</li>
-    <li>Settings navigation and persistence</li>
-    <li>Audio checks and music continuity</li>
-    <li>Death → Stats → hub behaviour (defect <strong>SWOR-6</strong>)</li>
-    <li>Enhancements &amp; Codex readability and behaviour</li>
-    <li>Power-ups and next-room effects</li>
-    <li>Pause menu, Alt+Tab sanity, windowed/fullscreen</li>
-    <li>Controller ↔ mouse/keyboard handover and one hot plug</li>
-    <li>Onboarding A11y prompt cluster (<strong>SWOR-1–4</strong>) tracked as known issues on this build (no new build to re-test)</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h3>📄 Deliverables</h3>
-  <ul>
-    <li>Regression workbook (README, 1-liner summary, Regression Matrix, Session Log, Bug Log, STAR Summary, Glossary)</li>
-    <li>Bug log and STAR summaries for six defects (SWOR-1–SWOR-4, SWOR-6, SWOR-15)</li>
-    <li>Evidence videos grouped by area (YouTube playlist)</li>
-    <li>Jira-style defect summaries matched to workbook IDs</li>
-    <li>Clear traceability linking each check to SteamDB patch notes and risk areas</li>
-  </ul>
-</section>
-</div>
-    <!-- /grid -->
-<hr>
-<h2 id="metrics">📊 Metrics</h2>
-<table>
-  <thead>
-    <tr><th>Metric</th><th>Value</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Total Bugs Logged</td><td>6</td></tr>
-    <tr><td>Critical</td><td>0</td></tr>
-    <tr><td>High</td><td>0</td></tr>
-    <tr><td>Medium</td><td>5</td></tr>
-    <tr><td>Low</td><td>1</td></tr>
-    <tr><td>Repro Consistency</td><td><strong>100%</strong></td></tr>
-  </tbody>
-</table>
+    <hr>
+    <section aria-labelledby="about-this-work" id="star-summary">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> PC Xbox Game Pass, Windows 11, tested build 1.01.0.1039; controller and keyboard/mouse.</li>
+        <li><strong>Coverage:</strong> launch → play → quit → relaunch, autosave Continue, settings navigation and persistence, death → Stats → hub, audio continuity, Enhancements/Codex readability, power-up next-room effects, pause and Alt+Tab, input handover and one controller hot plug, and Enhancement purchase persistence.</li>
+        <li><strong>Execution:</strong> focused regression matrix checks and timeboxed sessions with explicit direct and side-effect checks, result status and evidence. Four Day 0 accessibility findings were carried forward as one known cluster.</li>
+        <li><strong>Patch-note context:</strong> SteamDB notes for the Steam build v1.0.3.1111 informed risk selection; the Game Pass build was tested independently. No Steam/Game Pass parity or developer fix verification is claimed.</li>
+        <li><strong>Documentation:</strong> a regression matrix, cross-linked session and bug logs, STAR summaries, Jira evidence and OBS/Xbox Game Bar recordings.</li>
+      </ul>
+      <p><strong>Game studio / publisher:</strong> Windwalk Games / Team17.</p>
+    </section>
 
     <hr>
-<h2 id="star-summary">⭐ STAR SUMMARY – Sworn Regression QA (PC Game Pass)</h2>
 
-<p><strong>Situation:</strong> One-week, change-driven regression pass on <strong>Sworn</strong> (PC Game Pass, Windows, build 1.01.0.1039). The SteamDB patch notes for v1.0.3.1111 were used as an external oracle to guide what areas might reasonably need rechecking, without claiming parity between platforms.</p>
-
-<p><strong>Task:</strong> Validate that key systems on the PC Game Pass build behaved correctly after upstream changes - golden-path stability, save/load, settings persistence, audio, death-flow logic, Enhancements/Codex behaviour, power-ups, Alt+Tab, and input handover – and keep previously identified onboarding accessibility issues visible as a known risk cluster on this build.</p>
-
-<p><strong>Action:</strong> Built a Regression Matrix mapped to patch-note items and baseline risks, then executed targeted sessions across the week. Each check was time-boxed with clear anchors and expected outcomes, and marked as Pass, Fail, Not applicable or Known issue. All evidence was captured using OBS/Xbox Game Bar and logged into a structured Google Sheets workbook with a Bug Log (six defects: SWOR-1–SWOR-4, SWOR-6, SWOR-15), STAR Summary and fully linked Session Log.</p>
-
-<p><strong>Result:</strong> The Regression Matrix outcome was <strong>8 passes, 1 fail, 1 not applicable and 1 known A11y cluster</strong>. Most areas passed as expected, including launch→play→quit→relaunch, autosave <em>Continue</em>, settings navigation/persistence, audio continuity, Enhancements/Codex behaviour, power-up behaviour, Alt+Tab, and controller↔KBM handover with one hot plug. One regression-relevant defect was confirmed: <strong>SWOR-6</strong> (Defeat overlay remains foregrounded, blocking Stats, and <em>Continue</em> starts a new run). A small visual-readability issue in the Blessing choice screen (<strong>SWOR-15</strong>) was also documented. Onboarding accessibility prompt issues (<strong>SWOR-1</strong> to <strong>SWOR-4</strong>) are tracked in the bug log as a single A11y cluster on this build, but were not re-run in new sessions because no newer build was available.</p>
-
-    <hr>
-<h2 id="applied-insight">🤝 Networking & Applied Insight</h2>
-
-<p class="method-note">
-  During this project I didn’t guess the scope in isolation. I shaped the regression plan around targeted guidance
-  from senior QA professionals, treating this as a miniature live-ops assignment instead of a theoretical exercise.
-</p>
-
-<p class="method-note">
-  <strong>Conrad Bettmann</strong> (QA Manager at Rovio Entertainment) emphasised four principles for realistic regression work:
-</p>
-
-<ol class="method-note">
-  <li>
-    <strong>Map regression to where the game actually changed</strong> using multiple oracles such as patch notes,
-    changelogs, community reports and, where useful, historical behaviour from earlier builds or fandom wikis.
-  </li>
-
-  <li>
-    <strong>Prioritise must-not-break systems</strong> such as save/load, session flow, input ownership and menu stability.
-  </li>
-
-  <li>
-    <strong>Match the test approach to the surface:</strong>
-    scripted test cases for critical flows, exploratory charters for large or complex spaces, and lightweight matrices
-    for broad variable sets that don't need deep test-case detail.
-  </li>
-
-  <li>
-    <strong>Keep the suite maintainable</strong> so each check traces directly back to either a patch-note change or a
-    genuine risk area instead of becoming a full re-test of the entire game.
-  </li>
-</ol>
-
-<p class="method-note">
-  I applied this by redesigning my Regression Matrix so that every entry ties to a specific change, a stability
-  requirement or a coverage slice. For Sworn, historical-oracle references were not required because the SteamDB patch
-  notes already provided sufficient clarity on what had changed.
-</p>
-
-<p class="method-note">
-  <strong>Steph McStea</strong> (QA Lead at Double Eleven) reinforced the importance of focusing on the golden path and 
-  known “repeat offender” areas when time is limited. Instead of touching every system in Sworn, I centred the 
-  regression on what most players hit every session and gave extra attention to clusters already known to be fragile 
-  from earlier testing. This kept the plan achievable for a one-week solo regression while still mirroring how real 
-  studios prioritise player-impacting surfaces.
-</p>
-
-<p class="method-note">
-  Their combined insight directly shaped how I scoped the project, the way I structured my Regression Matrix, how I 
-  prioritised checks like death-flow logic and UI readability, and how I presented evidence. It ensured the final case
-  study reads like a focused, change-driven regression effort rather than a wide, undefined testing sweep.
-</p>
-
-<table class="table-insight">
+<h2 id="applied-insight">Networking &amp; Applied Insight</h2>
+<p>I shaped the matrix around guidance from Conrad Bettmann (QA Manager at Rovio Entertainment) and Steph McStea (QA Lead at Double Eleven), prioritising change-driven coverage, must-not-break systems and known problem areas. Their advice helped me keep the regression pass focused, maintainable and traceable.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-insight">
   <thead>
     <tr>
       <th>Source</th>
@@ -455,70 +317,60 @@
     </tr>
 
   </tbody>
-</table>
+</table></div>
     
     <hr>
-<h2>📷 Evidence &amp; Media</h2>
+<h2 id="evidence">QA Documentation &amp; Evidence</h2>
+<h3 id="workbook">Complete Regression Workbook</h3>
 
 <p class="method-note">These links are the <strong>complete artefacts</strong> for this project. They contain:</p>
 <ul class="method-note">
   <li>Overview and scope</li>
-  <li>Charters and session notes</li>
+  <li>Regression matrix and session log</li>
   <li>Bug log and STAR summary</li>
-  <li>Daily smoke runs and outcomes</li>
-  <li>Device and network matrix</li>
+  <li>Baseline and targeted regression results</li>
+  <li>Direct and side-effect checks with linked evidence</li>
   <li>Glossary and methodology notes</li>
 </ul>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>Type</th><th>File / Link</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td><a href="https://docs.google.com/spreadsheets/d/10MZVmp1La_H8JjmV73j5XbCRKWTvkZW1/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true">Open Workbook</a></td>
+          <td><a href="https://docs.google.com/spreadsheets/d/10MZVmp1La_H8JjmV73j5XbCRKWTvkZW1/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">Open Complete Workbook</a></td>
         </tr>
         <tr>
           <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Sworn_QA_Regression_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf">Open PDF</a></td>
+          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Sworn_QA_Regression_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf" target="_blank" rel="noopener">Open Complete Workbook (PDF)</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
-<h2 id="core-findings">📌 Core Project Findings - Sessions and Bugs</h2>
+<h2 id="core-findings">Jira Board &amp; Bug Reports</h2>
+<p>Six defects are documented in the bug log. SWOR-1 to SWOR-4 were Day 0 onboarding findings, tracked as one known cluster. SWOR-6 and SWOR-15 were identified during the regression project. Their original reproduction attempts are recorded below.</p>
 
-<p class="method-note">
-  All planned regression checks were completed on the PC Game Pass build with no crashes or instability across the golden
-  path. Most systems behaved as expected, including launch→play→quit→relaunch, autosave <em>Continue</em>, settings
-  persistence, audio, Enhancements/Codex, power-up behaviour, Alt+Tab, and controller↔KBM handover. Across the project I
-  logged six issues in the bug log: four onboarding accessibility prompt problems (<strong>SWOR-1</strong>–<strong>SWOR-4</strong>),
-  one medium-severity defect in the death-flow sequence (<strong>SWOR-6</strong>, where the Defeat overlay remains
-  foregrounded and blocks full Stats access while <em>Continue</em> starts a new run), and one low-severity issue in the
-  Blessing choice screen (<strong>SWOR-15</strong>) for small, low-contrast key prompts. The onboarding A11y bugs were
-  originally found on Day 0 and are tracked here as a known cluster on this build; they were not re-run in new sessions
-  because there was no newer build to verify against.
-</p>
-    
    <h3>📁 Jira Board Screenshot - Overview</h3>
 <p>
   <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Jira-Board1.png" target="_blank" rel="noopener">
     <img
       src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Jira-Board1.png"
-      alt="Rebel Racing QA board overview — To Do, Blocked, In Progress, Verified"
+      alt="Sworn QA board overview — To Do, Blocked, In Progress, Verified"
       loading="lazy"
       style="max-width:100%; width:900px; height:auto; border-radius:8px;">
   </a>
 </p>
 
-<!-- make sure the previous block is closed -->
-</p>
+
 
 <!-- hard break to avoid any float/overlap -->
 <div style="clear:both;"></div>
 
 <!-- force a visible, teal-styled heading -->
-<h3 id="jira-verified">🗂️ Jira Board - Verified Screenshots (thumbnails)</h3>
-<table>
+<h3 id="jira-verified">Jira Board – Verified Screenshots</h3>
+<p>Verified refers to documented reproduction in the tested build, not confirmation that a developer fix has been applied.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Jira-Board2.png" target="_blank" rel="noopener">
@@ -549,11 +401,11 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 <p class="method-note" style="margin-top:8px;">Click any thumbnail to view the full-size image.</p>
 
 <h3 id="jira-bug">🗂️ Jira - Bug Ticket Layout</h3>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/sworn/media/Bug-Ticket1.png" target="_blank" rel="noopener">
@@ -570,15 +422,16 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 
 <p class="method-note" style="margin-top:8px;">Click thumbnail to view the full-size image.</p>
 
 <!-- safety: break any float/margin-collapsing before next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h3>🐞 Bugs – Summary + Screenshots</h3>
-<table>
+<h3 id="bugs">Bug Reports &amp; Screenshots</h3>
+<p>All six findings reproduced 3/3 during their original investigation. The four known onboarding findings were not re-tested on a later build.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <thead>
     <tr>
       <th>ID</th>
@@ -694,12 +547,12 @@
     </tr>
 
   </tbody>
-</table>
+</table></div>
 
 <!-- break margin-collapsing + clear any floats before the next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h2 id="results">📈 Results</h2>
+<h2 id="results">Detailed Results &amp; Player Risks</h2>
 
 <ul>
   <li>
@@ -708,23 +561,14 @@
   </li>
 
   <li>
-    Logged <strong>six defects in total</strong>:
-    four onboarding A11y prompt issues (<strong>SWOR-1</strong>–<strong>SWOR-4</strong>),
-    one medium-severity death-flow defect (<strong>SWOR-6</strong>),
-    and one medium-severity Blessing choice readability issue (<strong>SWOR-15</strong>).
-    All six reproduced consistently (3/3) and are documented with screenshots or video.
-  </li>
-
-  <li>
     Confirmed core systems behaved as expected: autosave <em>Continue</em>, settings navigation and
     persistence, audio continuity, Enhancements and Codex behaviour, power-up effects, pause menu,
-    Alt+Tab, and controller↔KBM handover with one hot plug.
+    Alt+Tab, controller↔KBM handover with one hot plug, and Enhancement ownership persistence after relaunch.
   </li>
 
   <li>
     <strong>Death-flow defect (SWOR-6):</strong> the Defeat overlay remains foregrounded after death, blocking
-    the Stats panel. Pressing <em>Continue</em> immediately starts a new run. Reproduced reliably
-    and captured on video.
+    the Stats panel. Pressing <em>Continue</em> immediately starts a new run. Found incidentally in session S2, reproduced 3/3, reconfirmed in S6 and captured on video.
   </li>
 
   <li>
@@ -734,7 +578,7 @@
 
   <li>
     <strong>Onboarding A11y prompt cluster (SWOR-1 → SWOR-4):</strong>
-    small, low-cue, and easy-to-miss tutorial prompts were still present. These were originally
+    small, low-cue, and easy-to-miss tutorial prompts were recorded. These were originally
     identified on Day 0 and are treated as a known cluster on this build because no newer build
     was available for re-testing.
   </li>
@@ -745,23 +589,18 @@
   </li>
 
   <li>
-    <strong>General stability:</strong> no stutters, hitches or progression blockers occurred during any run.
-    All sessions cleanly returned to main menu and relaunched without issue.
+    <strong>General stability:</strong> no crashes or sustained stability problems were observed during the baseline checks. The death-flow exception is documented above.
   </li>
 </ul>
 
 <p class="method-note">
-  See Metrics above for the full table of runs and references.
+  See the <a href="#regression-matrix">regression matrix</a> and <a href="#workbook">complete workbook</a> for each check and evidence reference.
 </p>
 
  <hr>
-<p><h3>🏁 Result and takeaway</h3></p>
-
-<p><strong>Result:</strong> The PC Game Pass build of <em>Sworn</em> remained stable across all golden-path and targeted regression checks. Six defects were logged in total: four onboarding accessibility prompt issues (SWOR-1–SWOR-4), one medium-severity death-flow defect (SWOR-6), and one medium-severity Blessing choice readability issue (SWOR-15). All reproduced consistently and are fully documented with evidence.</p>
-
-<p><strong>Takeaway:</strong> Sworn’s core systems are generally robust, but UI readability and onboarding prompt visibility need attention, especially for accessibility. The death-flow defect (SWOR-6) is the highest-impact issue and should be prioritised, while the A11y cluster highlights the need for clearer tutorial cueing in early game moments.</p>
-
-    <hr>
+<h3 id="conclusion">Result &amp; Takeaway</h3>
+<p>The core tested flows remained stable. The highest-impact finding was SWOR-6, which prevents players from reviewing their Stats after defeat. The onboarding and Blessing prompt issues demonstrate why readability and accessibility risks belong in regression coverage.</p>
+<hr>
 
 <h2 id="what-i-learned">🧠 What I learned</h2>
 
@@ -804,53 +643,40 @@
 
     <hr>
 
-<h2 id="conclusion">🔚 Conclusion</h2>
+<section aria-labelledby="author">
+  <h2 id="author">Author</h2>
+  <p><strong>Kelina Cowell</strong> – Freelance Game QA Tester. Focused on risk-based testing, reproducible defect reporting and evidence-led regression coverage.</p>
+  <p><a href="/education/">Education &amp; professional development</a> · <a href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</section>
 
-<p>
-  One-week, change-driven regression pass completed on <em>Sworn</em> (PC Game Pass). The project remained tightly scoped to
-  patch-note-driven checks and baseline stability on the current build. All regression sessions were completed without
-  crashes, and the core golden path remained stable throughout the week.
-</p>
+<hr>
 
-<ul>
-  <li>
-    <strong>Coverage delivered:</strong>
-    launch → play → quit → relaunch golden path, autosave <em>Continue</em> behaviour, settings navigation and persistence,
-    audio continuity, Enhancements and Codex readability, power-up behaviour, death-flow logic, pause and Alt+Tab checks,
-    and controller ↔ keyboard/mouse handover including one hot plug. Four onboarding accessibility prompt issues
-    (<strong>SWOR-1</strong>–<strong>SWOR-4</strong>) were tracked as a known A11y cluster on this build because no updates
-    were available to verify fixes.
-  </li>
+<section class="section faq-accordion" aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details><summary>What was the goal of this regression project?</summary><div class="faq-answer"><p>To demonstrate a focused, risk-based regression pass covering core gameplay and stability, using public patch notes and baseline risks to prioritise checks.</p></div></details>
+  <details><summary>How did you select the regression checks?</summary><div class="faq-answer"><p>I mapped checks to patch-note references or known baseline risks, including save/load, settings, session flow, audio, input handover and UI behaviour. I recorded direct checks and side-effect checks separately.</p></div></details>
+  <details><summary>Did you verify the Steam patch fixes on Game Pass?</summary><div class="faq-answer"><p>No. Steam patch notes informed the selection of checks. I tested the Game Pass build independently and did not assume feature or fix parity between platforms.</p></div></details>
+  <details><summary>What did the regression matrix show?</summary><div class="faq-answer"><p>Of 12 entries, nine passed, one failed, one was not applicable and one represented a known onboarding accessibility cluster awaiting a newer build.</p></div></details>
+  <details><summary>Why are there six bugs but only one failed matrix entry?</summary><div class="faq-answer"><p>Four bugs came from the Day 0 onboarding accessibility baseline, grouped under one known-issue matrix entry. SWOR-6 caused the failed death-flow check. SWOR-15 was documented as a separate readability observation while the input-handover check passed.</p></div></details>
+  <details><summary>What would you test next?</summary><div class="faq-answer"><p>On a newer build, I would retest the documented issues and run targeted checks of affected flows, including post-death Stats, run transitions and onboarding prompt readability.</p></div></details>
+</section>
 
-  <li>
-    <strong>Highest-impact findings:</strong>
-    <em>SWOR-6</em> - Defeat overlay remains foregrounded after death, blocking the Stats breakdown and causing
-    <em>Continue</em> to start a new run.  
-    <em>SWOR-15</em> - Blessing choice key prompts are very small and low-contrast, creating an accessibility risk.
-    Together with the onboarding A11y cluster, these findings highlight that readability and prompt visibility are the
-    main UX concerns on this build.
-  </li>
+<hr>
 
-  <li>
-    <strong>Evidence maturity:</strong>
-    Every check is backed by a Regression Matrix entry, Session Log, short focused video or screenshot evidence, and clear
-    Jira-style bug and STAR summaries. The workbook forms a single, fully traceable source of truth for the entire
-    regression week, showing how each conclusion was reached.
-  </li>
-</ul>
+<section aria-labelledby="related">
+  <h2 id="related">Related</h2>
+  <ul>
+    <li><a href="/game-qa-articles/game-qa-regression-testing.html">Game QA regression testing article</a></li>
+    <li><a href="/qa-learning-projects/shadow-point/">Shadow Point – VR Comfort &amp; Accessibility case study</a></li>
+  </ul>
+</section>
 
-<p>
-  <strong>Up next:</strong> I am moving on to my dedicated VR Comfort & Accessibility case study on
-  <em>Shadow Point</em> (Quest 3). This project focuses on micro-judder and comfort checks, tracking stability,
-  guardian/boundary behaviour, text and UI readability in VR, and how comfortable it feels to play on a standalone
-  Quest 3 over longer sessions. I’ll be using a simple comfort/test matrix and Quest capture to document comfort
-  ratings, accessibility risks, and any interaction or readability issues that only show up in-headset.
-</p>
+<hr>
 
     <p class="cta-row" style="text-align:center;">
       <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
       <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to Manual Portfolio hub</a>
+      <a class="cta-btn" href="/qa-learning-projects/">Back to QA Learning Projects</a>
       <a class="cta-btn" href="https://kelinacowellqa.github.io/freelance-game-qa-services.html">QA Services</a>
     </p>
 
@@ -859,6 +685,7 @@
     <h2>📎 Disclaimer</h2>
     <p><em>This is a personal, non-commercial portfolio for educational and recruitment purposes. I’m not affiliated with or endorsed by any game studios or publishers. All trademarks, logos, and game assets are the property of their respective owners. Any screenshots or short clips are included solely to document testing outcomes. If anything here needs to be removed or credited differently, please contact me and I’ll update it promptly.</em></p>
   
+</main>
 <footer>
   <!-- keep your existing footer content here; or if you already have a <footer> earlier, remove this block -->
   <div class="wrap">© <script>document.write(new Date().getFullYear())</script> Kelina Cowell • QA Portfolio</div>
