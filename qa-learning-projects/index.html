@@ -5,13 +5,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<title>Early QA Projects | QA Learning Portfolio, Test Cases & Bug Reports</title>
+<title>Game QA Learning Projects | PC, Android &amp; VR Case Studies | Kelina Cowell</title>
 
-<meta name="description" content="Early QA projects showcasing foundational learning, including test cases, bug reports, and exploratory testing across PC and mobile. Demonstrates QA fundamentals and skill development." />
+<meta name="description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
 
-<meta property="og:description" content="Early QA projects showcasing foundational learning, including test cases, bug reports, and exploratory testing across PC and mobile. Demonstrates QA fundamentals and skill development." />
+<meta property="og:description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
 
-<meta name="twitter:description" content="Early QA projects showcasing foundational learning, including test cases, bug reports, and exploratory testing across PC and mobile. Demonstrates QA fundamentals and skill development." />
+<meta name="twitter:description" content="Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3." />
+<meta property="og:title" content="Game QA Learning Projects | PC, Android &amp; VR Case Studies | Kelina Cowell" />
+<meta property="og:url" content="https://kelinacowellqa.github.io/qa-learning-projects/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://kelinacowellqa.github.io/assets/img/linkedinbanner.png" />
   <!-- Jekyll / GitHub Pages stylesheet -->
   
 
@@ -442,6 +446,26 @@
 .site-nav .cta-btn[aria-current="page"]:hover{
   color:var(--bg);
 }
+  
+/* Compact, consistent project summaries; no masked or cropped project art. */
+.project-block.with-thumb{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,190px);gap:20px;align-items:center;padding:18px;min-height:0;}
+.project-block .thumb{position:static;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;box-sizing:border-box;}
+.project-copy{min-width:0;}
+.project-copy h3{margin:0 0 3px;font-size:1.35rem;}
+.project-copy .project-meta{color:var(--muted);font-weight:600;margin:3px 0 14px;}
+.project-copy p{margin:8px 0;}
+.project-copy .cta{margin:15px 0 0;}
+.project-copy .cta-btn{padding:9px 13px;}
+.intro{align-items:center;}
+.metrics-look{overflow-x:auto;}
+.metrics-look table{min-width:620px;}
+@media(max-width:680px){
+  .wrap{padding:0 16px;}
+  .project-block.with-thumb{grid-template-columns:1fr;}
+  .project-block .thumb{max-width:200px;justify-self:center;}
+  .intro .headshot{align-self:center;}
+  .cta-row .cta-btn{margin:4px 0;}
+}
   </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -476,7 +500,7 @@
 <section class="section" aria-labelledby="about-title">
   <h1 id="about-title">Game QA Learning Projects</h1>
   <p class="hero-intro">
-    Foundational Game QA projects showing early practice with test cases, bug reports, exploratory testing, and evidence-based documentation.
+    Five completed, self-directed Game QA case studies across PC, Android and Meta Quest 3, with structured testing, reproducible defects and supporting evidence.
   </p>
 
   <script type="application/ld+json">
@@ -487,7 +511,7 @@
       "@type": "Person",
       "@id": "https://kelinacowellqa.github.io/#kelina",
       "name": "Kelina Cowell",
-      "jobTitle": "Junior QA Tester (Games)",
+      "jobTitle": "Game QA Tester",
       "url": "https://kelinacowellqa.github.io/",
       "sameAs": [
         "https://www.linkedin.com/in/kelina-cowell-qa-tester/"
@@ -511,16 +535,44 @@
       "url": "https://kelinacowellqa.github.io/",
       "name": "Kelina Cowell - Game QA Portfolio",
       "inLanguage": "en-GB",
-      "publisher": { "@id": "https://kelinacowellqa.github.io/#kelina" }
+      "publisher": {
+        "@id": "https://kelinacowellqa.github.io/#kelina"
+      }
     },
     {
       "@type": "CollectionPage",
       "@id": "https://kelinacowellqa.github.io/qa-learning-projects/#early-qa-projects",
       "url": "https://kelinacowellqa.github.io/qa-learning-projects/",
-      "name": "Early QA Projects - Kelina Cowell",
-      "description": "Foundational Game QA projects showing early practice with test cases, bug reports, exploratory testing, and evidence-based documentation.",
-      "isPartOf": { "@id": "https://kelinacowellqa.github.io/#website" },
-      "about": { "@id": "https://kelinacowellqa.github.io/#kelina" }
+      "name": "Game QA Learning Projects – Kelina Cowell",
+      "description": "Explore Kelina Cowell’s self-directed Game QA case studies covering functional, exploratory, regression and accessibility testing on PC, Android and Meta Quest 3.",
+      "isPartOf": {
+        "@id": "https://kelinacowellqa.github.io/#website"
+      },
+      "about": {
+        "@id": "https://kelinacowellqa.github.io/#kelina"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/sworn/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/shadow-point/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kelinacowellqa.github.io/qa-learning-projects/chefs-shift/"
+        }
+      ]
     }
   ]
 }
@@ -533,66 +585,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What do these early QA projects include?",
+      "name": "Are these studio projects or independent QA case studies?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "These early QA projects include foundational QA practice such as bug reports, structured test cases, exploratory testing sessions, and basic regression checks across PC and mobile games."
+        "text": "These are completed, self-directed projects using real games and playable builds. They demonstrate how I developed my QA methodology, rather than claiming employment by the studios or full production coverage."
       }
     },
     {
       "@type": "Question",
-      "name": "What QA skills are demonstrated?",
+      "name": "What Game QA methods do these projects demonstrate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The projects demonstrate core QA fundamentals including functional testing, exploratory testing, basic regression testing, test case writing, and clear bug reporting with reproducible steps."
+        "text": "They cover functional testing, charter-based exploratory testing, smoke and regression testing, risk-based test design, gameplay systems, input handling, evidence capture and defect investigation."
       }
     },
     {
       "@type": "Question",
-      "name": "Are these real QA projects or training work?",
+      "name": "How are findings documented?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "These are self-directed learning projects created during QA training. They use real games and builds, but the focus is foundational skill development rather than production-level QA coverage."
+        "text": "Each case study includes the relevant test documentation and defect log. Where available, findings are supported by reproduction steps, expected and actual results, severity, screenshots and video evidence."
       }
     },
     {
       "@type": "Question",
-      "name": "How are bugs documented in these projects?",
+      "name": "Does this portfolio include VR and accessibility testing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bugs are documented with clear reproduction steps, expected vs actual results, basic severity assessment, and supporting screenshots or video evidence where available."
+        "text": "Yes. Shadow Point covers VR comfort, seated usability, subtitle readability and non-audio cues on Meta Quest 3. The Chef’s Shift demonstrates how I applied learning from my APX Practitioner certification to accessibility-related gameplay risks."
       }
     },
     {
       "@type": "Question",
-      "name": "How was testing approached in these projects?",
+      "name": "Where can I see your current Game QA work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Testing was guided by structured learning goals, focusing on understanding core systems, identifying issues, and practising documentation rather than full production coverage."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this section include accessibility testing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Some projects may touch on accessibility considerations, but dedicated accessibility-focused QA is more fully demonstrated in the main QA Portfolio."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Who is this Early QA Projects section for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "This section is for recruiters, hiring managers, or developers who want to see early QA learning work and the foundation behind later production-style QA projects."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where should I start if I want to see current QA work?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For current production-style QA work, start with the main QA Portfolio. This Early QA Projects section is best viewed as background showing how foundational QA skills were developed."
+        "text": "Visit my main Game QA portfolio for development QA case studies, shipped titles, work samples and developer feedback."
       }
     }
   ]
@@ -610,286 +638,81 @@
           />
 
 <div>
-  <p>
-    This section showcases early QA projects focused on foundational skills such as bug reporting with clear reproduction steps, structured test cases, and both structured and exploratory testing across multiple platforms.
-  </p>
-
-  <p class="card-intro">
-    These projects are small, timeboxed QA exercises with defined scope, supported by basic workbooks (test cases, session notes, and bug tracking) and occasional evidence clips.
-  </p>
-
-  <p class="card-intro">
-    The focus is on developing QA judgement: learning how to identify issues, understand system behaviour, prioritise findings, and communicate them clearly in a structured way.
-  </p>
+  <p>These are the independent testing projects that helped shape the QA approach I now use with indie developers and studios. Each case study has a defined scope, documented coverage and evidence that shows how I investigate gameplay issues and communicate findings.</p>
+  <p>The projects are not commissioned studio work. They demonstrate my methodology on real games, from functional and exploratory testing to regression, gameplay systems and accessibility.</p>
+  <p><a class="cta-btn" href="/Game-QA-Portfolio.html">View my development QA portfolio →</a></p>
 </div>
 </div>
 </section>
 
-<div class="portfolio-summary">
+<section class="section" aria-labelledby="projects">
+  <h2 id="projects">Completed Game QA Case Studies</h2>
+  <p class="hint">Explore the testing approach, key findings and evidence from each project.</p>
+  <article class="project-block with-thumb" aria-labelledby="project-battletoads">
+  <div class="project-copy">
+    <h3 id="project-battletoads">Battletoads</h3>
+    <p class="project-meta">PC · Functional testing</p>
+    <p><strong>Key outcome:</strong> Four high-severity input ownership defects, all consistently reproducible across 18 test runs.</p>
+    <p><strong>Scope:</strong> Keyboard/controller hand-off, pause and resume, join-in flows, UI navigation and core gameplay.</p>
+    <p><strong>Evidence:</strong> Test cases, test runs, Jira tickets and video evidence.</p>
+    <p class="cta"><a class="cta-btn" href="/qa-learning-projects/battletoads/">Read the Battletoads case study →</a></p>
+  </div>
+  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/battletoads-pc-functional-testing-case-study.webp" alt="Battletoads case study thumbnail showing the PC functional testing project focused on core flows and input hand-off." loading="lazy" decoding="async">
+</article>
 
-  <section>
-    <h2>QA Skills Developed</h2>
-    <ul>
-      <li>Basic bug reporting with clear reproduction steps</li>
-      <li>Structured test case creation and simple QA workbooks</li>
-      <li>Exploratory testing using guided charters</li>
-      <li>Introduction to regression testing and verification</li>
-      <li>Awareness of accessibility considerations (APX patterns)</li>
-      <li>Testing across different platforms (PC, mobile, VR)</li>
-    </ul>
-  </section>
+<article class="project-block with-thumb" aria-labelledby="project-rebel-racing">
+  <div class="project-copy">
+    <h3 id="project-rebel-racing">Rebel Racing</h3>
+    <p class="project-meta">Android · Exploratory and edge-case testing</p>
+    <p><strong>Key outcome:</strong> Identified a post-race rewards soft lock after an alarm and app closure, plus a separate low-severity audio issue.</p>
+    <p><strong>Scope:</strong> One-week charter-based pass on Moto g54 5G: interruptions, recovery, mobile UI, responsiveness and Wi-Fi/LTE behaviour.</p>
+    <p><strong>Evidence:</strong> Charter workbook, session notes, daily smoke runs, bug log and video evidence.</p>
+    <p class="cta"><a class="cta-btn" href="/qa-learning-projects/rebel-racing/">Read the Rebel Racing case study →</a></p>
+  </div>
+  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/rebel-racing-mobile-exploratory-testing-case-study.webp" alt="Rebel Racing case study thumbnail for mobile charter-based exploratory testing focused on interruptions, recovery, and network surfaces." loading="lazy" decoding="async">
+</article>
 
-<section class="recruiter-hook">
-  <h2>Example Findings from Early QA Projects</h2>
+<article class="project-block with-thumb" aria-labelledby="project-sworn">
+  <div class="project-copy">
+    <h3 id="project-sworn">Sworn</h3>
+    <p class="project-meta">PC · Regression testing</p>
+    <p><strong>Key outcome:</strong> Tracked six defects, including four known onboarding accessibility issues and a post-death flow defect. The regression matrix recorded eight passes and one fail.</p>
+    <p><strong>Scope:</strong> Risk-based baseline and patch-note-driven checks on PC Game Pass: save/load, settings, audio, input hand-over and death flow. Steam patch notes guided checks without assuming platform parity.</p>
+    <p><strong>Evidence:</strong> Regression matrix, session log, bug log and linked evidence clips.</p>
+    <p class="cta"><a class="cta-btn" href="/qa-learning-projects/sworn/">Read the Sworn case study →</a></p>
+  </div>
+  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/sworn-pc-regression-testing-case-study.webp" alt="Sworn case study thumbnail for patch-driven regression testing focused on save/load, core flows, and UI readability checks." loading="lazy" decoding="async">
+</article>
 
-  <ul class="hook-list">
+<article class="project-block with-thumb" aria-labelledby="project-shadow-point">
+  <div class="project-copy">
+    <h3 id="project-shadow-point">Shadow Point</h3>
+    <p class="project-meta">Meta Quest 3 · VR comfort and accessibility</p>
+    <p><strong>Key outcome:</strong> Logged 11 issues across 20 sessions, including subtitle occlusion, seated interaction barriers and non-audio confirmation gaps.</p>
+    <p><strong>Scope:</strong> One-week seated VR pass: locomotion, camera stability, early onboarding, reach, subtitle readability and visual/haptic cues with audio removed.</p>
+    <p><strong>Evidence:</strong> Charter matrix, session and bug logs, applied XR accessibility guidance, screenshots and videos.</p>
+    <p class="cta"><a class="cta-btn" href="/qa-learning-projects/shadow-point/">Read the Shadow Point case study →</a></p>
+  </div>
+  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/shadow-point-quest3-vr-comfort-accessibility-case-study.webp" alt="Shadow Point case study thumbnail for Quest 3 VR comfort and accessibility testing focused on locomotion comfort and subtitle legibility." loading="lazy" decoding="async">
+</article>
 
-    <li>
-      <a href="https://kelinacowellqa.github.io/qa-learning-projects/chefs-shift/">
-        <strong>Payment Failure Breaks Core Game Loop <span class="hook-meta">(The Chef’s Shift, PC)</span></strong>
-      </a>
-      <p>Identified an issue where payment input is accepted but applies inconsistently across customers, blocking progression. Consistently reproducible during testing.</p>
-    </li>
-
-    <li>
-      <a href="https://kelinacowellqa.github.io/qa-learning-projects/battletoads/">
-        <strong>Controller Input Break After Keyboard Interaction <span class="hook-meta">(Battletoads, PC)</span></strong>
-      </a>
-      <p>Observed a control flow issue where triggering Join from Pause via keyboard disables controller input, highlighting input ownership inconsistencies.</p>
-    </li>
-
-    <li>
-      <a href="https://kelinacowellqa.github.io/qa-learning-projects/shadow-point/">
-        <strong>Subtitle Occlusion Blocks Dialogue <span class="hook-meta">(Shadow Point, VR)</span></strong>
-      </a>
-      <p>Identified a UI overlap issue where a backpack popup covers subtitles, impacting readability and player understanding.</p>
-    </li>
-
-  </ul>
-</section>
-       
-</div>
-
-      <hr>
-
-<h2 id="projects">Early QA Projects Lineup</h2>
-
-    <!-- 1: Battletoads (LIVE) -->
-<section class="project-block with-thumb">
-  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/battletoads-pc-functional-testing-case-study.webp" alt="Battletoads case study thumbnail showing the PC functional testing project focused on core flows and input hand-off.">
-
-  <h3>1: Functional Testing - <em>Battletoads (PC)</em></h3>
-
-  <p class="card-intro">
-    Functional test pass on Battletoads (PC Game Pass) to validate the core loop and surface repeatable bugs,
-    with extra attention on keyboard to controller hand-off.
-  </p>
-
-  <ul class="card-bullets">
-    <li>
-      <strong>Goal:</strong> Practise structured functional QA by checking core gameplay, menus and local co-op,
-      and catching clear, reproducible defects.
-    </li>
-
-    <li>
-      <strong>Focus:</strong> Pause / Join-In / Resume flows, controller ownership and hand-off, local co-op edge cases,
-      menu navigation, on-screen prompts, and basic audio/performance sanity.
-    </li>
-
-    <li>
-      <strong>Interesting result:</strong> Overall build felt stable but surfaced four high-impact input and hand-off
-      defects, all 100% reproducible with clear steps and video.
-    </li>
-
-    <li>
-      <strong>Evidence:</strong> Google Sheets QA workbook (cases, notes and PDF export), Jira issue tracking,
-      and Xbox Game Bar plus OBS repro clips uploaded to YouTube.
-    </li>
-
-    <li>
-      <strong>Why this game?</strong> A fast, recognisable brawler with drop-in local co-op, perfect for testing
-      input ownership, pause behaviour and join-in flows under pressure.
-    </li>
-  </ul>
-
-  <p class="cta">
-    <a class="cta-btn"
-       href="https://kelinacowellqa.github.io/qa-learning-projects/battletoads/">
-      Read the Battletoads functional testing case study →
-    </a>
-  </p>
+<article class="project-block with-thumb" aria-labelledby="project-chefs-shift">
+  <div class="project-copy">
+    <h3 id="project-chefs-shift">The Chef’s Shift</h3>
+    <p class="project-meta">PC · Early build QA and gameplay systems</p>
+    <p><strong>Key outcome:</strong> Logged two issues across eight sessions: a payment progression blocker (3/3 repro) and an oven-prompt readability issue.</p>
+    <p><strong>Scope:</strong> Risk-based checks of the restaurant core loop, typing input, recovery, system interactions and accessibility under pressure, informed by APX training.</p>
+    <p><strong>Evidence:</strong> Completed test matrix, session log, bug log, Jira tickets, linked videos and STAR summaries.</p>
+    <p class="cta"><a class="cta-btn" href="/qa-learning-projects/chefs-shift/">Read the The Chef’s Shift case study →</a></p>
+  </div>
+  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/the-chefs-shift-qa-case-study.png" alt="The Chef’s Shift case study thumbnail for early build QA focused on core gameplay loop, order handling, input reliability, and system interaction under pressure." loading="lazy" decoding="async">
+</article>
 </section>
 
-    <!-- 2: Rebel Racing (COMING SOON) -->
-<section class="project-block with-thumb">
-  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/rebel-racing-mobile-exploratory-testing-case-study.webp" alt="Rebel Racing case study thumbnail for mobile charter-based exploratory testing focused on interruptions, recovery, and network surfaces.">
-
-  <h3>2: Charter-based Exploratory &amp; Edge-Case Testing - <em>Rebel Racing (Mobile)</em></h3>
-
-  <p class="card-intro">
-    One-week exploratory / edge-case pass on a live F2P mobile racer, scoped to a single Android device.
-  </p>
-
-  <ul class="card-bullets">
-    <li>
-      <strong>Goal:</strong> Practise charter-based mobile QA with daily golden-path smoke tests plus targeted edge-case sessions.
-    </li>
-    <li>
-      <strong>Focus:</strong> Interruptions and recovery, LTE vs Wi-Fi, UI scaling and readability, input responsiveness,
-      performance and device feel, and basic network / live surfaces (Store and Events).
-    </li>
-    <li>
-      <strong>Interesting result:</strong> Found a post-race rewards soft lock after an OS alarm plus app close, plus smaller
-      risks around LTE load delays and HUD readability.
-    </li>
-    <li>
-      <strong>Evidence:</strong> Moto g54 recordings (scrcpy/OBS) and a Google Sheets workbook with charters, bug log
-      and STAR summary.
-    </li>
-    <li>
-      <strong>Why this game?</strong> A busy, live-service mobile racer with timers, pop-ups and network calls, ideal
-      for practising interruption handling and real-world device edge cases.
-    </li>
-  </ul>
-
-  <p class="cta">
-    <a class="cta-btn"
-       href="https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/">
-      Read the Rebel Racing exploratory testing case study →
-    </a>
-  </p>
-</section>
-
-    <!-- 3: Sworn (COMING SOON) -->
-<section class="project-block with-thumb">
-  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/sworn-pc-regression-testing-case-study.webp" alt="Sworn case study thumbnail for patch-driven regression testing focused on save/load, core flows, and UI readability checks.">
-
-  <h3>3: Regression Testing - <em>Sworn (PC Game Pass)</em></h3>
-
-  <p class="card-intro">
-    One-week change-driven regression pass on a recent Sworn patch, scoped to golden-path stability and patch-note fixes.
-  </p>
-
-  <ul class="card-bullets">
-    <li>
-      <strong>Goal:</strong> Practise disciplined regression work by validating fixes, checking must-not-break systems,
-      and catching side effects early.
-    </li>
-
-    <li>
-      <strong>Focus:</strong> Save and load integrity, session start and quit flows, stamina and quest behaviour after fixes,
-      and UI readability around low-health and stats.
-    </li>
-
-    <li>
-      <strong>Interesting result:</strong> Confirmed a key fix held, resurfaced a persistent death-flow issue,
-      and found minor UI feedback risks during core gameplay loops.
-    </li>
-
-    <li>
-      <strong>Evidence:</strong> Regression matrix, Jira bug log, OBS recordings for before and after checks,
-      and a STAR summary for key defects.
-    </li>
-
-    <li>
-      <strong>Why this game?</strong> Sworn is patched often and has many interconnected systems, making it ideal
-      for practising real change-driven regression instead of static case execution.
-    </li>
-  </ul>
-
-  <p class="cta">
-    <a class="cta-btn"
-       href="https://kelinacowellqa.github.io/qa-learning-projects/sworn/">
-      Read the Sworn regression testing case study →
-    </a>
-  </p>
-</section>
-
-    <!-- 4: Shadow Point (COMING SOON) -->
-<section class="project-block with-thumb">
-  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/shadow-point-quest3-vr-comfort-accessibility-case-study.webp" alt="Shadow Point case study thumbnail for Quest 3 VR comfort and accessibility testing focused on locomotion comfort and subtitle legibility.">
-
-  <h3>4: VR Comfort and Accessibility - <em>Shadow Point (Quest 3)</em></h3>
-
-<p class="card-intro">
-  One-week, charter-driven VR comfort and accessibility pass on Shadow Point (Quest 3 standalone, build 1.4), scoped to seated play in the tutorial and early chapters.
-</p>
-
-<ul class="card-bullets">
-  <li>
-    <strong>Goal:</strong> Practise structured VR comfort and accessibility testing using established XR guidance, and document issues with clear evidence and traceability.
-  </li>
-
-  <li>
-    <strong>Focus:</strong> Camera behaviour and horizon stability, locomotion and turning comfort, seated reach and motor strain risk, subtitle legibility and occlusion, non-audio cue redundancy at volume 0, and early-room cognitive barriers.
-  </li>
-
-  <li>
-    <strong>Interesting result:</strong> Most issues clustered around subtitle occlusion and behaviour, plus confirmation gaps when audio cues were removed, showing how quickly comprehension can break in headset.
-  </li>
-
-  <li>
-    <strong>Evidence:</strong> Charter Matrix, Session Log (S-001 to S-020), Bug Log (11 issues), STAR summary, glossary, and linked media evidence.
-  </li>
-
-  <li>
-    <strong>Why this game?</strong> A slow paced VR puzzler where comfort surfaces, text distance, and interaction clarity show up clearly without fast combat noise.
-  </li>
-</ul>
-
-<p class="cta">
-  <a class="cta-btn"
-     href="https://kelinacowellqa.github.io/qa-learning-projects/shadow-point/">
-    Read the Shadow Point VR comfort and accessibility case study →
-  </a>
-</p>
-</section>
-
-
-       <!-- 5: Early Build QA (COMING SOON) -->
-<section class="project-block with-thumb">
-  <img class="thumb" src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/the-chefs-shift-qa-case-study.png" alt="The Chef’s Shift case study thumbnail for early build QA focused on core gameplay loop, order handling, input reliability, and system interaction under pressure.">
-
-  <h3>5: Early Build QA - Core Loop &amp; System Interaction - <em>The Chef’s Shift (PC)</em></h3>
-
-  <p class="card-intro">
-  Early build QA case study on The Chef’s Shift (Refined Taste v0.1.2a), focused on validating core loop stability, input reliability, and system interaction under time pressure in a fast-paced restaurant simulation environment.
-</p>
-
-  <ul class="card-bullets">
-    <li>
-      <strong>Goal:</strong> Evaluate whether the core gameplay loop (prepare → queue → serve → collect payment → repeat) remains stable and consistent under pressure, with attention on reproducible defects affecting order handling, interruptions, and player input.
-    </li>
-
-    <li>
-      <strong>Focus:</strong> Order fulfilment accuracy and timing, typing input reliability under pressure, tray capacity and dish management, transitions between cooking, serving, cashier, and interruption states (e.g. competitor encounters), and UI vs actual system state.
-    </li>
-
-    <li>
-  <strong>Interesting result:</strong> Core loop instability under pressure, with payment behaviour becoming inconsistent across multiple customers. Issues were not limited to input failure but revealed state inconsistency during concurrent interactions, showing how system behaviour degrades under load.
-</li>
-
-    <li>
-      <strong>Planned deliverables:</strong> Charter-based session notes, bug log with clear reproduction steps, short video evidence of core loop and transition failures, and a STAR-style summary of key defects and risks.
-    </li>
-
-    <li>
-      <strong>Why this game?</strong> The Chef’s Shift combines rapid input, multi-step task execution, and overlapping systems (orders, preparation, interruptions, and payment) within short, repeatable sessions, making it well suited for testing core loop integrity and system interaction in an early-stage build.
-    </li>
-  </ul> 
-
- <p class="cta">
-  <a class="cta-btn"
-     href="https://kelinacowellqa.github.io/qa-learning-projects/chefs-shift/">
-    Read the The Chef's Shift Core Loop and System Interaction case study →
-  </a>
-</p>
-</section>
- 
 <h2>Coverage Map</h2>
 
 <p class="hint">
-  Overview of early QA projects, showing platforms, QA approaches, and areas explored during foundational testing work.
+  Coverage across platforms, testing methods and key areas investigated.
 </p>
 
 <div class="metrics-look">
@@ -907,7 +730,7 @@
 
       <tr>
         <td><a href="https://kelinacowellqa.github.io/qa-learning-projects/battletoads/">Battletoads</a></td>
-        <td>Functional Testing Practice</td>
+        <td>Functional testing</td>
         <td>PC (Game Pass)</td>
         <td>Core flows · Input ownership · UI/menus</td>
         <td>Complete</td>
@@ -919,8 +742,8 @@
             Rebel Racing
           </a>
         </td>
-        <td>Exploratory &amp; Edge-Case Practice</td>
-        <td>Mobile</td>
+        <td>Exploratory &amp; edge-case testing</td>
+        <td>Android</td>
         <td>Scaling · Touch · Interruptions · Network</td>
         <td>Complete</td>
       </tr>
@@ -931,7 +754,7 @@
             Sworn
           </a>
         </td>
-        <td>Regression Testing Practice</td>
+        <td>Regression testing</td>
         <td>PC (Game Pass)</td>
         <td>Save/load · Input mapping · UI scaling</td>
         <td>Complete</td>
@@ -943,7 +766,7 @@
             Shadow Point
           </a>
         </td>
-        <td>VR Comfort &amp; Accessibility Practice</td>
+        <td>VR comfort &amp; accessibility</td>
         <td>Quest 3</td>
         <td>Comfort · Tracking · Subtitle legibility</td>
         <td>Complete</td>
@@ -955,7 +778,7 @@
             The Chef's Shift
           </a>
         </td>
-        <td>Core Loop &amp; System Interaction Practice</td>
+        <td>Core loop &amp; system interaction</td>
         <td>PC</td>
         <td>Core loop · Input reliability · System interaction</td>
         <td>Complete</td>
@@ -967,81 +790,28 @@
       
     <hr>
 
-<section class="section faq-accordion" id="faq">
-  <h2>Early QA Projects FAQ</h2>
-
+<section class="section faq-accordion" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Game QA Learning Projects FAQ</h2>
   <details>
-    <summary>What do these early QA projects include?</summary>
-    <div class="faq-answer">
-      <p>
-        These projects include foundational QA practice such as bug reports, structured test cases, exploratory testing sessions, and basic regression checks across PC and mobile games.
-      </p>
-    </div>
+    <summary>Are these studio projects or independent QA case studies?</summary>
+    <div class="faq-answer"><p>These are completed, self-directed projects using real games and playable builds. They demonstrate how I developed my QA methodology, rather than claiming employment by the studios or full production coverage.</p></div>
   </details>
-
   <details>
-    <summary>What QA skills are demonstrated in these projects?</summary>
-    <div class="faq-answer">
-      <p>
-        The projects demonstrate core QA fundamentals including functional testing, exploratory testing, basic regression testing, and clear bug reporting with reproducible steps.
-      </p>
-    </div>
+    <summary>What Game QA methods do these projects demonstrate?</summary>
+    <div class="faq-answer"><p>They cover functional testing, charter-based exploratory testing, smoke and regression testing, risk-based test design, gameplay systems, input handling, evidence capture and defect investigation.</p></div>
   </details>
-
   <details>
-    <summary>What level are these QA projects aimed at?</summary>
-    <div class="faq-answer">
-      <p>
-        These projects represent early-stage QA learning and are designed to demonstrate foundational skills and structured thinking as part of skill development.
-      </p>
-    </div>
+    <summary>How are findings documented?</summary>
+    <div class="faq-answer"><p>Each case study includes the relevant test documentation and defect log. Where available, findings are supported by reproduction steps, expected and actual results, severity, screenshots and video evidence.</p></div>
   </details>
-
   <details>
-    <summary>Are these real QA projects or training work?</summary>
-    <div class="faq-answer">
-      <p>
-        These are self-directed learning projects created during QA training. They use real games and builds but are focused on developing and demonstrating core QA methods rather than production-level testing.
-      </p>
-    </div>
+    <summary>Does this portfolio include VR and accessibility testing?</summary>
+    <div class="faq-answer"><p>Yes. Shadow Point covers VR comfort, seated usability, subtitle readability and non-audio cues on Meta Quest 3. The Chef’s Shift demonstrates how I applied learning from my APX Practitioner certification to accessibility-related gameplay risks.</p></div>
   </details>
-
   <details>
-    <summary>How are bugs documented in these projects?</summary>
-    <div class="faq-answer">
-      <p>
-        Bugs are documented with clear reproduction steps, expected vs actual results, and basic severity assessment. Some projects include supporting screenshots or video evidence.
-      </p>
-    </div>
+    <summary>Where can I see your current Game QA work?</summary>
+    <div class="faq-answer"><p>Visit my <a href="/Game-QA-Portfolio.html">main Game QA portfolio</a> for development QA case studies, shipped titles, work samples and developer feedback.</p></div>
   </details>
-
-  <details>
-    <summary>How was testing approached in these projects?</summary>
-    <div class="faq-answer">
-      <p>
-        Testing was guided by structured learning goals, focusing on understanding core systems, identifying issues, and practicing documentation rather than full production coverage.
-      </p>
-    </div>
-  </details>
-
-  <details>
-    <summary>Does this section include accessibility testing?</summary>
-    <div class="faq-answer">
-      <p>
-        Some projects may touch on accessibility considerations, but dedicated accessibility testing is more fully demonstrated in the main QA portfolio.
-      </p>
-    </div>
-  </details>
-
-  <details>
-    <summary>Where should I start if I want to see current QA work?</summary>
-    <div class="faq-answer">
-      <p>
-        For production-style QA work, visit the main QA Portfolio. This section is best viewed as background showing how foundational QA skills were developed.
-      </p>
-    </div>
-  </details>
-
 </section>
 <hr>
       
@@ -1060,61 +830,23 @@ QA tools used for manual game testing, bug tracking, documentation, and evidence
   <li>YouTube (evidence hosting)</li>
   <li>scrcpy (Android)</li>
   <li>Meta Quest built-in recording</li>
-  <li>HTML (basic)</li>
-  <li>CSS (basic)</li>
+  <li>HTML &amp; CSS</li>
 </ul>
 
 <hr>
 
-<h2 id="skills">🎯 Skills</h2>
-<section class="skills-block">
-  <p class="hint">
-    Manual QA across PC, mobile, and VR. Clear bug reporting, evidence capture, and structured documentation.
-  </p>
-
-  <ul class="chips" role="list">
-    <li>Functional testing</li>
-    <li>Exploratory testing (charter-based)</li>
-    <li>Regression testing</li>
-    <li>Smoke testing</li>
-    <li>Risk-based test design</li>
-    <li>Core loop validation (gameplay flow testing)</li>
-    <li>System interaction testing (multi-system state validation)</li>
-    <li>Input reliability testing (typing, targeting, correction)</li>
-    <li>Failure and recovery testing</li>
-    <li>Pressure and overlap scenario testing</li>
-    <li>Bug reporting (repro steps, expected vs actual)</li>
-    <li>Severity and priority triage</li>
-    <li>Test documentation (workbooks, matrices, session logs)</li>
-    <li>Evidence capture (clips and screenshots)</li>
-    <li>Mobile interruptions and recovery</li>
-    <li>VR comfort and accessibility testing</li>
-    <li>Narrative and localisation QA basics</li>
-    <li>Input and controller testing</li>
-  </ul>
 </section>
-
-  <hr>
-  
-<h2 id="summary"><span aria-hidden="true">📊</span> Summary</h2>
-
-<p>
-  I’m a Game QA tester who built foundational experience across PC, mobile, and VR through structured practice projects focused on core gameplay systems and player-facing issues.
-</p>
-
-<p>
-  Each project was scoped as a small, timeboxed QA exercise to develop key skills such as identifying issues, writing clear reproduction steps, and documenting findings with supporting evidence.
-</p>
-
-<p>
-  The work focused on understanding how systems behave under normal gameplay conditions, recognising where issues occur, and improving clarity and structure in QA reporting.
-</p>
-      
+<hr>
+<section class="section" aria-labelledby="summary">
+  <h2 id="summary">Explore My Current Game QA Work</h2>
+  <p>For development QA, shipped games, professional work samples and developer testimonials, visit my <a href="/Game-QA-Portfolio.html">main Game QA portfolio</a>.</p>
 <div class="cta-row" style="text-align:center;">
   <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
   <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-  <a class="cta-btn" href="https://kelinacowellqa.github.io/">Back to Homepage</a>
+  <a class="cta-btn" href="/Game-QA-Portfolio.html">Main QA Portfolio</a>
+  <a class="cta-btn" href="/">Back to Homepage</a>
 </div>
+</section>
 
     </div> <!-- /.wrap -->
   </main>
