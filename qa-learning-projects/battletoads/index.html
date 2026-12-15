@@ -4,31 +4,11 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="91dd4980-fd90-49a2-bfd4-85a7a6778b60"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Battletoads - Functional Testing Case Study</title>
+  <title>Battletoads Functional Game QA Case Study | Kelina Cowell</title>
 
-  <!-- global styles -->
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
-
-  <!-- page-scoped spacing fix (goes AFTER site.css) -->
-  <style>
-    body h2{ margin:32px 0 12px !important; }
-    body hr{ margin:28px 0 !important; }
-    body p{ line-height:1.7 !important; margin:0 0 14px !important; }
-    body ul, body ol{ margin:12px 0 20px !important; padding-left:1.3rem !important; }
-    body li{ line-height:1.7 !important; margin:8px 0 !important; }
-    details + *{ margin-top:16px !important; }
-    .embed{ margin:12px 0 18px !important; }
-  </style>
+  <meta name="description" content="Battletoads PC Game Pass functional QA case study by Kelina Cowell: 11 test cases, 18 test runs, four reproducible high-severity input ownership defects and supporting Jira evidence.">
   <link rel="canonical" href="https://kelinacowellqa.github.io/qa-learning-projects/battletoads/">
-</head>
-<body>
-  <main class="wrap">
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Battletoads - Functional Testing Case Study</title>
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=4">
+  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
 
   <!-- Page-scoped helpers for this case study only -->
   <style>
@@ -68,6 +48,21 @@
     /* small helper */
     .method-note{ margin:-6px 0 10px; font-size:.95rem; color:#a9b3bd; opacity:.9; }
     .cta-row .cta-btn { margin: 6px 8px; }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
     @media (max-width:560px){ .cta-row .cta-btn{display:block;margin:8px auto;width:fit-content} }
   </style>
 
@@ -93,23 +88,39 @@
       <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/media/battletoads-header-hero-banner.webp" alt="Battletoads case study hero banner used as the page header">
     </header>
 
-       <p class="cta-row" style="text-align:center;">
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to QA Learning Projects Hub</a>
-    </p>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
+    </nav>
 
-<h1>🎮 Battletoads - Functional Testing (PC Game Pass)</h1>
-<p class="meta">Tested: 27 Oct–1 Nov 2025</p>
+    <h1>Battletoads – Functional Testing (PC Game Pass)</h1>
+    <p class="meta">Independent QA learning project · Tested 27 Oct–1 Nov 2025 · Windows 11</p>
+    <p>I conducted a one-week functional testing project focused on core gameplay flows, keyboard and controller input ownership, and player-facing risks. This was an independent study, not commissioned studio QA.</p>
 
-    <section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 About this work</h2>
-  <ul>
-    <li><strong>Author:</strong> Kelina Cowell - Junior QA Tester (Games)</li>
-    <li><strong>Context:</strong> Self-directed Game QA portfolio project</li>
-    <li><strong>Timebox:</strong> 1 week (27 Oct–1 Nov 2025)</li>
-    <li><strong>Platform:</strong> PC (Xbox Game Pass) • Windows 11</li>
-    <li><strong>Focus:</strong> Functional testing of core gameplay flows and input ownership</li>
-  </ul>
-</section>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>11</strong><span>Test cases</span></div>
+        <div><strong>18</strong><span>Test runs</span></div>
+        <div><strong>14 / 18</strong><span>Passed (77.8%)</span></div>
+        <div><strong>4</strong><span>High-severity defects</span></div>
+      </div>
+      <p>Four test runs failed and none were blocked. The four defects were consistently reproducible (5/5, 5/5, 3/3 and 3/3 attempts). The highest-impact issues involved keyboard input being ignored or opening the Join-In overlay unexpectedly when a controller was active.</p>
+    </section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#test-cases">Test cases</a>
+      <a href="#bugs">Bug reports &amp; videos</a>
+      <a href="#core-findings">Jira evidence</a>
+      <a href="#workbook">Full workbook</a>
+      <a href="#results">Detailed findings</a>
+      <a href="#applied-insight">Comparative study</a>
+    </nav>
 
 <script type="application/ld+json">
 {
@@ -183,93 +194,19 @@
 }
 </script>
 
-    <!-- Intro -->
-  <h2>Introduction</h2>
-<p>
-  This case study is part of my <a href="https://kelinacowellqa.github.io/qa-learning-projects/">game QA portfolio</a>.
-</p>
-
-<p>
-  One-week functional test pass on <em>Battletoads</em> (PC Game Pass, Win11 @1080p/144Hz) focused on core gameplay flows and input ownership.
-  I built a compact test suite, captured short evidence clips, and logged four reproducible defects with clear Jira-style reports.
-</p>
-
-    <ul>
-     <li><strong>Scope:</strong> start → first control, Pause/Resume, keyboard ↔ controller hand-off, local co-op join/leave, HUD/readability, respawn & checkpoints, Game Over flow, and stability/performance sanity.</li>
-      <li><strong>Approach:</strong> before running the detailed test cases, I started each session with a quick smoke pass (launch → main menu → start Level 1 → open/close Pause & Settings → clean exit) to make sure the build was stable enough to test.</li>
-      <li><strong>Outcome:</strong> <strong>4 input-ownership issues</strong> with <strong>100% repro</strong>, each with a 10–30s video thumbnail below.</li>
-      <li><strong>Evidence:</strong> comparison snapshots, bugs table with YouTube thumbnails, and Jira board screenshots.</li>
-    </ul>
-    
-<p class="method-note">Accessibility note: readability observations include a dyslexic tester perspective.</p>
-
-    <table>
-      <thead>
-        <tr><th>Studio</th><th>Platform</th><th>Scope</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Dlala Studios / Rare</td>
-          <td>PC (Game Pass)</td>
-          <td>Gameplay logic • UI • Audio • Performance</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Three-up feature grid -->
-    <div class="grid-3">
-      <section class="card">
-        <h3>🎯 Goal</h3>
-        <p>Demonstrate core QA fundamentals by validating key gameplay flows and documenting reproducible defects with clear severity and repro steps.</p>
-      </section>
-
-      <section class="card">
-        <h3>🧭 Focus Areas</h3>
-        <ul>
-          <li>Gameplay logic</li>
-          <li>UI / navigation</li>
-          <li>Input &amp; controller</li>
-          <li>Audio</li>
-          <li>Performance</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h3>📄 Deliverables</h3>
-        <ul>
-          <li>Test plan (Google Sheets)</li>
-          <li>Bug report (PDF)</li>
-          <li>Evidence videos (YouTube)</li>
-          <li>Jira workflow / board screenshots</li>
-          <li>STAR summary</li>
-        </ul>
-      </section>
-    </div>
-    <!-- /grid -->
+    <section aria-labelledby="about-this-work">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> PC Xbox Game Pass, Windows 11, build 1.1F.42718, 1920×1080 at 144Hz; Diswoe X360 controller (Xbox-compatible mapping) and keyboard.</li>
+        <li><strong>Coverage:</strong> first control, Pause/Resume, keyboard/controller hand-off, local co-op Join-In/Leave, HUD readability, respawn and checkpoints, arena-clear progression, Game Over, controller disconnect/reconnect, audio and performance sanity.</li>
+        <li><strong>Execution:</strong> daily smoke checks (launch, menu, Level 1, Pause, Settings, clean exit) followed by structured test cases and short evidence clips captured with Xbox Game Bar/OBS.</li>
+        <li><strong>Documentation:</strong> test plan, test cases and runs, observations, Jira tickets and supporting videos/screenshots.</li>
+      </ul>
+      <p class="method-note">Readability observations include my dyslexic tester perspective.</p>
+      <p><strong>Game studio:</strong> Dlala Studios / Rare.</p>
+    </section>
 
     <hr>
-   <h2 id="metrics">📊 Metrics</h2>
-    <table>
-      <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Total Bugs Logged</td><td>4</td></tr>
-        <tr><td>High</td><td>4</td></tr>
-        <tr><td>Medium</td><td>0</td></tr>
-        <tr><td>Low</td><td>0</td></tr>
-        <tr><td>Test Runs Executed</td><td>18</td></tr>
-        <tr><td>Repro Consistency</td><td><strong>100%</strong> (across 4 issues)</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-    <h2>⭐ STAR SUMMARY – Battletoads QA (PC Game Pass)</h2>
-    <p><strong>Situation:</strong> One-week functional test of Battletoads on Win11, Game Pass build 1.1F.42718, 1920×1080@144Hz, Diswoe X360 controller (Xbox-compatible mapping) + keyboard.</p>
-    <p><strong>Task:</strong> Validate core gameplay logic, UI flow, input handling (keyboard/controller focus), audio cues, and basic performance.</p>
-    <p><strong>Action:</strong> Built a test plan, executed the suite daily, captured repro video with Xbox Game Bar/OBS, and logged defects in Jira with clear titles, steps, and evidence.</p>
-    <p><strong>Result:</strong> All four issues were fully reproducible, with clear evidence clips for each.</p>
-
-    <hr>
-    
     <section aria-labelledby="sources-oracles">
   <h2 id="sources-oracles">📖 Sources & oracles used</h2>
   <ul>
@@ -283,7 +220,7 @@
 
     <hr>
     
-    <h2>📚 JIRA Courses & Application</h2>
+    <h2 id="jira">Jira Workflow &amp; Training</h2>
    <p class="method-note">
   Before this project I’d only raised two bug tickets during a 
   <a href="https://www.gameacademy.co/" target="_blank" rel="noopener noreferrer">Game Academy Bootcamp</a> (Sep 2025 cohort), 
@@ -296,13 +233,13 @@
     <p><strong>Practice in this project</strong></p>
     <ul>
       <li>Created issues directly from test runs, attaching repro clips and exact steps.</li>
-      <li>Used <strong>Blocked</strong> to surface input-ownership problems quickly, then moved to <strong>Verified</strong> with video proof after re-test.</li>
+      <li>Used <strong>Blocked</strong> to flag input-ownership problems and <strong>Verified</strong> once I had reconfirmed reproduction with video evidence. Verified means the defect was reproduced, not that a developer fix was tested.</li>
       <li>Maintained short, consistent titles so tickets were scannable on the board and in the README.</li>
     </ul>
     
   <h3 id="certs">🎓 Certificates</h3>
 
-<table class="table-certs">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-certs">
   <thead>
     <tr>
       <th>Certificate</th>
@@ -339,39 +276,36 @@
 </td>
     </tr>
   </tbody>
-</table>
+</table></div>
 
     <hr>
-    <h2 id="evidence">📷 Evidence &amp; Media</h2>
-
-    <p class="method-note">These links are the <strong>complete artefacts</strong> for this project. They contain:</p>
-<ul class="method-note">
-  <li>Overview</li>
-  <li>Test cases &amp; test runs</li>
-  <li>Observations</li>
-  <li>STAR summary &amp; metrics</li>
-  <li>Glossary</li>
-</ul>
-
-    <div id="workbook"></div>
-    <table>
+    <h2 id="evidence">QA Documentation &amp; Evidence</h2>
+    <h3 id="test-cases">Test Cases</h3>
+    <p>View the standalone test case sample for the planned checks, execution details, expected results and notes.</p>
+    <a class="evidence-sample" href="/assets/img/battletoads-test-cases.png?v=2" target="_blank" rel="noopener">
+      <img src="/assets/img/battletoads-test-cases.png?v=2" alt="Battletoads functional QA test case worksheet showing test IDs, steps, expected results and notes" loading="lazy">
+    </a>
+    <p><a class="cta-btn" href="/assets/img/battletoads-test-cases.png?v=2" target="_blank" rel="noopener">View Test Cases (PNG)</a></p>
+    <h3 id="workbook">Complete QA Workbook</h3>
+    <p>The full workbook contains the overview, test cases and runs, observations, STAR summary, metrics and glossary.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>Type</th><th>File / Link</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td><a href="https://docs.google.com/spreadsheets/d/17_BCpZrtCTItn-ieGcG1PExIGnlLe1Bg/edit?usp=sharing">Open Workbook</a></td>
+          <td><a href="https://docs.google.com/spreadsheets/d/17_BCpZrtCTItn-ieGcG1PExIGnlLe1Bg/edit?usp=sharing" target="_blank" rel="noopener">Open Complete Workbook</a></td>
         </tr>
         <tr>
           <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td><a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/bug_reports/Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf">Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf</a></td>
+          <td><a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/bug_reports/Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf" target="_blank" rel="noopener">Open Complete Workbook (PDF)</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
-<h2 id="core-findings">🧪 Core Project Findings - Test Cases & Bugs</h2>
+<h2 id="core-findings">Jira Board &amp; Bug Reports</h2>
 <p class="method-note">
-Executed test cases and logged 4 High-severity input-ownership defects, all consistently reproducible. Evidence below: Jira board, verified thumbnails, and bug table with video links.
+The Jira board and bug reports below show the four high-severity findings, their reproduction rates and supporting evidence.
 </p>
     
    <h3>📁 Jira Board Screenshot - Overview</h3>
@@ -389,46 +323,47 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
 <div style="clear:both;"></div>
 
 <!-- force a visible, teal-styled heading -->
-<h3 id="jira-verified">🗂️ Jira Board — Verified Screenshots (thumbnails)</h3>
-<table>
+<h3 id="jira-verified">Jira Board – Reproduction Verified</h3>
+<p>These screenshots document confirmed reproduction in the tested build, not verified developer fixes.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified.png" target="_blank" rel="noopener">
         <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified.png"
-             alt="Jira board filtered to Verified issues showing resolved/verified input-ownership defects with evidence attachments 1" width="160" height="160" loading="lazy"
+             alt="Jira board filtered to Verified issues showing reproduction-verified input-ownership defects with evidence attachments 1" width="160" height="160" loading="lazy"
              style="border-radius:8px; object-fit:cover;">
       </a>
     </td>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified2.png" target="_blank" rel="noopener">
         <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified2.png"
-             alt="Jira board filtered to Verified issues showing resolved/verified input-ownership defects with evidence attachments 2" width="160" height="160" loading="lazy"
+             alt="Jira board filtered to Verified issues showing reproduction-verified input-ownership defects with evidence attachments 2" width="160" height="160" loading="lazy"
              style="border-radius:8px; object-fit:cover;">
       </a>
     </td>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified3.png" target="_blank" rel="noopener">
         <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified3.png"
-             alt="Jira board filtered to Verified issues showing resolved/verified input-ownership defects with evidence attachments 3" width="160" height="160" loading="lazy"
+             alt="Jira board filtered to Verified issues showing reproduction-verified input-ownership defects with evidence attachments 3" width="160" height="160" loading="lazy"
              style="border-radius:8px; object-fit:cover;">
       </a>
     </td>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified4.png" target="_blank" rel="noopener">
         <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/jira_workflow/battletoads_jira_board_verified4.png"
-             alt="Jira board filtered to Verified issues showing resolved/verified input-ownership defects with evidence attachments 4" width="160" height="160" loading="lazy"
+             alt="Jira board filtered to Verified issues showing reproduction-verified input-ownership defects with evidence attachments 4" width="160" height="160" loading="lazy"
              style="border-radius:8px; object-fit:cover;">
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 <p class="method-note" style="margin-top:8px;">Click any thumbnail to view the full-size image.</p>
 
 <!-- safety: break any float/margin-collapsing before next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-    <h3 id="bugs">🐞 Bugs - Summary + Videos</h3>
-    <table>
+    <h3 id="bugs">Bug Reports &amp; Video Evidence</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>ID</th><th>Title</th><th>Sev</th><th>Repro</th><th>Video</th></tr></thead>
       <tbody>
         <tr><td>01</td><td>[PC][UI][Pause] Esc key does not open Pause menu when controller is connected</td><td>High</td><td>5/5</td><td><a href="https://www.youtube.com/watch?v=2CAUt8gxH3M" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/2CAUt8gxH3M/hqdefault.jpg" alt="Bug 01 video" width="140" loading="lazy"></a></td></tr>
@@ -436,7 +371,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
         <tr><td>03</td><td>[PC][Input][Pause] Inconsistent keyboard/controller hand-off on Pause menu</td><td>High</td><td>3/3</td><td><a href="https://www.youtube.com/watch?v=EJFduFM28Is" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/EJFduFM28Is/hqdefault.jpg" alt="Bug 03 video" width="140" loading="lazy"></a></td></tr>
         <tr><td>04</td><td>[PC][Input][Join] Keyboard Enter from Pause opens Join In and disables controller input</td><td>High</td><td>3/3</td><td><a href="https://www.youtube.com/watch?v=CXFI2a6DEpM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CXFI2a6DEpM/hqdefault.jpg" alt="Bug 04 video" width="140" loading="lazy"></a></td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <details id="inline-videos">
   <summary><span class="details-btn">Show inline videos</span></summary>
@@ -486,11 +421,8 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
 <!-- break margin-collapsing + clear any floats before the next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h2 id="results">📈 Results</h2>
+<h2 id="results">Detailed Results &amp; Player Risks</h2>
 <ul>
-  <li>Executed <strong>18 test runs</strong> across <strong>11 test cases</strong>; <strong>78.00%</strong> pass rate - 14 passed, 4 failed, 0 blocked.</li>
-
-  <li><strong>4 defects</strong> logged (High: 4, Medium: 0, Low: 0).</li>
 
   <!-- Key risks from your “Key Risks” field, written plainly with evidence -->
   <li><strong>Mixed-input focus:</strong> using the keyboard after the controller can leave the controller unresponsive on Join In and Pause. Evidence: <code>RUN-20251101-004</code> (TC-008 — Fail).</li>
@@ -500,7 +432,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
   <!-- Performance summary from Observations -->
   <li><strong>Performance:</strong> baseline ~140–144 FPS; >40&nbsp;ms spikes: <strong>0</strong>. Evidence: <code>RUN-20251029-001</code>, <code>RUN-20251029-002</code>.</li>
 </ul>
-<p class="method-note">See <a href="#metrics">Metrics</a> above for the full table and run references.</p>
+<p class="method-note">See the <a href="#workbook">complete workbook</a> for the individual test run records.</p>
 
  <hr>
 
@@ -520,7 +452,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
 
 <h2>➕ Add-on Study - Comparative Findings - First-Minute to Control, Pause → Back, HUD Readability</h2>
 
-<table class="table-insight">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-insight">
   <thead>
     <tr>
       <th>Source</th>
@@ -576,14 +508,14 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
   </td>
 </tr>
   </tbody>
-</table>
+</table></div>
     
 <h3 id="addon-comparative">⭐ MICRO-STAR SUMMARY – Comparative Findings</h3>
 
 <p><strong>Situation:</strong> Post-pass curiosity: how do similar titles handle first-minute flow, Pause→Back, and HUD readability?</p>
 <p><strong>Task:</strong> Benchmark <em>Battletoads</em> against <em>Teenage Mutant Ninja Turtles: Shredder’s Revenge</em> and <em>Disney Illusion Island</em> to highlight UX strengths/risks.</p>
 <p><strong>Action:</strong> Timed title→control presses; reviewed Pause→Back behaviour; captured HUD readability snapshots.</p>
-<p><strong>Result:</strong> <em>Battletoads</em> reached control fastest (4 presses) and resumed cleanly; biggest risk: HUD readability in combat.</p>
+<p><strong>Result:</strong> <em>Battletoads</em> reached control in the fewest presses (4), and the ordinary Pause → Back path resumed cleanly. Mixed-input pause defects are documented separately above; HUD readability was a separate comparative observation.</p>
     
     <h3>📊 Summary Metrics (across all three tests)</h3>
     <ul>
@@ -593,7 +525,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
     </ul>
 
     <!-- Comparison Table -->
-    <table class="table-compare">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-compare">
       <thead>
         <tr>
           <th>Game</th>
@@ -727,14 +659,14 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
           </td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <p><sub><strong>Method (Disney Illusion Island rows):</strong> Not hands-on — I reviewed public longplay/stream footage. Where behaviour wasn’t visible, it’s recorded as <em>Not observed in available footage</em> rather than guessed.</sub></p>
 
     <h3>🏁 Result & takeaway</h3>
-<p><strong>Result:</strong> Battletoads reaches first control in <strong>4 presses</strong> (Teenage Mutant Ninja Turtles: Shredder’s Revenge <strong>6</strong>, Disney Illusion Island <strong>13</strong>) and resumes cleanly from Pause.</p>
+<p><strong>Result:</strong> Battletoads reaches first control in <strong>4 presses</strong> (Teenage Mutant Ninja Turtles: Shredder’s Revenge <strong>6</strong>, Disney Illusion Island <strong>13</strong>) and the ordinary Pause → Back path resumed cleanly. This does not contradict the separate mixed-input Pause defects documented above.</p>
 
-<p><strong>Takeaway:</strong> Battletoads was fastest to control among the three; the primary risk is <strong>HUD readability</strong> during combat.</p>
+<p><strong>Takeaway:</strong> Battletoads was fastest to control among the three; the main readability risk in the comparative review is <strong>HUD readability</strong> during combat.</p>
 
     <hr>
 
@@ -748,21 +680,10 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
     </ul>
 
     <hr>
-
-    <h2>🔚 Conclusion</h2>
-    <p>Full functional pass complete on <em>Battletoads</em> (PC Game Pass). I validated core flows end-to-end, stress-checked stability/performance, and documented <strong>4 input-ownership defects</strong> with <strong>100% repro</strong>, each backed by short videos and tidy Jira cards.</p>
-    <ul>
-      <li><strong>Coverage delivered:</strong> start→first control (4-press baseline), Pause/Resume behaviour, keyboard↔controller focus/hand-off, local co-op Join/Leave, respawn & checkpoint integrity, arena-clear progression timing, audio pause/resume, HUD restoration/readability, Game Over flow, controller disconnect/reconnect, performance sanity (avg ~140 FPS; no sustained dips), and stress/transition checks.</li>
-      <li><strong>Highest-impact finding:</strong> Pause/Join-In hand-off issues that can confuse or block input ownership.</li>
-      <li><strong>Evidence maturity:</strong> Every finding has a video thumbnail in the bugs table plus clear repro steps and severity in Jira.</li>
-    </ul>
-
-    <hr>
-
     <section aria-labelledby="author">
   <h2 id="author">👤 Author</h2>
   <p>
-    <strong>Kelina Cowell</strong> - Junior QA Tester (Games).  
+    <strong>Kelina Cowell</strong> – Freelance Game QA Tester.  
     Focused on manual testing, evidence-led bug reporting, and player-impact analysis.
   </p>
   <p>
@@ -805,15 +726,11 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
 <p>Run a retest pass on logged issues, deepen functional coverage around input ownership scenarios, and create a small regression checklist for the highest-impact flows.</p>
 </section>
 
-    <p><strong>Up next:</strong> I’m moving on to an <em>Exploratory &amp; Edge-Case Testing</em> project on <em>Rebel Racing</em> (Mobile) focused on <strong>device compatibility</strong>, <strong>input latency</strong>, <strong>UI scaling</strong>, and <strong>crash handling</strong>.</p>
-
-    <hr>
-    
 <section class="section" aria-labelledby="related">
   <h2 id="related">🔗 Related</h2>
   <ul>
     <li><a href="/game-qa-articles/functional-game-qa-testing.html">What I learned - Battletoads (Functional Testing)</a></li>
-    <li><a href="/qa-learning-projects/rebel-racing/">Next project - Rebel Racing: Exploratory &amp; Edge-Case Testing</a></li>
+    <li><a href="/qa-learning-projects/rebel-racing/">Related project – Rebel Racing: Exploratory &amp; Edge-Case Testing</a></li>
   </ul>
 </section>
 
@@ -822,7 +739,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
     <p class="cta-row" style="text-align:center;">
       <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
       <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to Manual Portfolio hub</a>
+      <a class="cta-btn" href="/qa-learning-projects/">Back to QA Learning Projects</a>
       <a class="cta-btn" href="https://kelinacowellqa.github.io/freelance-game-qa-services.html">QA Services</a>
     </p>
 
@@ -831,6 +748,7 @@ Executed test cases and logged 4 High-severity input-ownership defects, all cons
     <h2>📎 Disclaimer</h2>
     <p><em>This is a personal, non-commercial portfolio for educational and recruitment purposes. I’m not affiliated with or endorsed by any game studios or publishers. All trademarks, logos, and game assets are the property of their respective owners. Any screenshots or short clips are included solely to document testing outcomes. If anything here needs to be removed or credited differently, please contact me and I’ll update it promptly.</em></p>
   
+</main>
 <footer>
   <!-- keep your existing footer content here; or if you already have a <footer> earlier, remove this block -->
   <div class="wrap">© <script>document.write(new Date().getFullYear())</script> Kelina Cowell • QA Portfolio</div>
