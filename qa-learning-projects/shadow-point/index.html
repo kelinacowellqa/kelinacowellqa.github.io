@@ -4,31 +4,11 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="91dd4980-fd90-49a2-bfd4-85a7a6778b60"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Shadow Point - Accessibility & VR Comfort Testing Case Study</title>
+  <title>Shadow Point VR Accessibility &amp; Comfort QA Case Study | Kelina Cowell</title>
 
-  <!-- global styles -->
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
-
-  <!-- page-scoped spacing fix (goes AFTER site.css) -->
-  <style>
-    body h2{ margin:32px 0 12px !important; }
-    body hr{ margin:28px 0 !important; }
-    body p{ line-height:1.7 !important; margin:0 0 14px !important; }
-    body ul, body ol{ margin:12px 0 20px !important; padding-left:1.3rem !important; }
-    body li{ line-height:1.7 !important; margin:8px 0 !important; }
-    details + *{ margin-top:16px !important; }
-    .embed{ margin:12px 0 18px !important; }
-  </style>
+  <meta name="description" content="Shadow Point VR accessibility and comfort QA case study by Kelina Cowell: Meta Quest 3 seated testing, 20 sessions, 11 issues, subtitle readability, non-audio feedback and seated reach.">
   <link rel="canonical" href="https://kelinacowellqa.github.io/qa-learning-projects/shadow-point/">
-</head>
-<body>
-  <main class="wrap">
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Shadow Point - Accessibility & VR Comfort Testing Case Study</title>
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=4">
+  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
 
   <!-- Page-scoped helpers for this case study only -->
   <style>
@@ -65,9 +45,41 @@
     .embed{position:relative;padding-top:56.25%;margin:12px 0}
     .embed>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
     /* small helper */
     .method-note{ margin:-6px 0 10px; font-size:.95rem; color:#a9b3bd; opacity:.9; }
     .cta-row .cta-btn { margin: 6px 8px; }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+
+    .evidence-sample img{max-height:330px;object-fit:cover;object-position:top}
+    .barrier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+    .barrier-grid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .barrier-grid h3{margin:0 0 8px}
+    @media(max-width:750px){.barrier-grid{grid-template-columns:1fr}}
+
     @media (max-width:560px){ .cta-row .cta-btn{display:block;margin:8px auto;width:fit-content} }
   </style>
 
@@ -93,25 +105,58 @@
   <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/sp_header.jpg" alt="Shadow Point Banner">
 </header>
     
-       <p class="cta-row" style="text-align:center;">
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to QA Learning Projects Hub</a>
-    </p>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
+    </nav>
+    <h1>Shadow Point – VR Accessibility &amp; Comfort Testing (Meta Quest 3)</h1>
+    <p class="meta">Independent QA learning project · Tested 8–13 Dec 2025 · Quest 3 standalone</p>
+    <p>I conducted a charter-driven accessibility and comfort assessment of Shadow Point from a seated, first-time player perspective. I investigated how VR movement, subtitle readability, interaction reach and feedback can affect access to early puzzle gameplay. This was a scoped heuristic review, not a full accessibility audit, user study or commissioned studio QA.</p>
 
- <h1>🎮 Shadow Point - Accessibility & VR Comfort Testing Case Study (Quest 3)</h1>
-    <p class="meta">Tested: 08 Dec–13 Dec 2025</p>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>20</strong><span>Logged sessions</span></div>
+        <div><strong>11</strong><span>Issues documented</span></div>
+        <div><strong>7</strong><span>Medium severity</span></div>
+        <div><strong>4</strong><span>Low severity</span></div>
+      </div>
+      <p>Six issues reproduced 3/3, one reproduced 2/2 and four were observed once (1/1). The bug log records reproduction attempts and supporting evidence without assuming broader reproducibility.</p>
+    </section>
 
-    <section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 About this work</h2>
-  <ul>
-    <li><strong>Author:</strong> Kelina Cowell - Junior QA Tester (Games)</li>
-    <li><strong>Context:</strong> Self-directed Game QA portfolio project</li>
-    <li><strong>Timebox:</strong> 1 week</li>
-    <li><strong>Platform:</strong> Meta Quest 3 (standalone)</li>
-    <li><strong>Build:</strong> 1.4</li>
-    <li><strong>Scope:</strong> Tutorial and early chapters, first-time player viewpoint (seated VR)</li>
-    <li><strong>Focus:</strong> VR comfort and accessibility testing (tutorial clarity, subtitles/readability, non-audio confirmations, seated reach, UI legibility)</li>
-  </ul>
-</section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#charter-matrix">Charter matrix</a>
+      <a href="#bugs">Bug reports &amp; evidence</a>
+      <a href="#core-findings">Jira evidence</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Detailed findings</a>
+      <a href="#accessibility-training">Accessibility training</a>
+      <a href="#applied-insight">Applied insight</a>
+    </nav>
+
+    <section aria-labelledby="player-barriers">
+      <h2 id="player-barriers">Key Player Barriers</h2>
+      <div class="barrier-grid">
+        <div><h3>Subtitle readability</h3><p>Held objects, backpack UI and cable car positioning obscured or replaced subtitle text, interrupting comprehension for players relying on captions (SP-12, SP-17, SP-24, SP-25).</p></div>
+        <div><h3>Non-audio feedback</h3><p>At volume zero, some tutorial steps lacked visible or haptic completion confirmation. The whiteboard also became blank from behind (SP-27, SP-28).</p></div>
+        <div><h3>Seated reach &amp; interaction</h3><p>Highlighted objects could show a grab icon but remain unreachable at normal seated reach. Other signalling issues affected clarity in Room 3 (SP-18 to SP-21).</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="charter-matrix">
+      <h2 id="charter-matrix">Accessibility &amp; Comfort Charter Matrix</h2>
+      <p>The original charter matrix records the risk tags, direct and side checks, outcomes, evidence and boundaries of this one-week review. Open the complete standalone image to see all three matrix pages combined, with the duplicate headings removed. The bug log contains the final issue IDs.</p>
+      <a class="evidence-sample" href="/assets/img/shadow-point-charter-matrix.png" target="_blank" rel="noopener">
+        <img src="/assets/img/shadow-point-charter-matrix.png" alt="Preview of Shadow Point VR charter matrix showing accessibility risk tags, checks, statuses, results and evidence." loading="lazy">
+      </a>
+      <p><a class="cta-btn" href="/assets/img/shadow-point-charter-matrix.png" target="_blank" rel="noopener">View Charter Matrix (PNG)</a></p>
+    </section>
 
 <script type="application/ld+json">
 {
@@ -192,185 +237,24 @@
 }
 </script>
 
-<!-- Intro -->
-<h2>Introduction</h2>
-
-<p>
-  This case study is part of my <a href="https://kelinacowellqa.github.io/qa-learning-projects/">game QA portfolio</a>.
-</p>
-
-<p>
-  One-week, solo, self directed QA portfolio project on <em>Shadow Point</em> (Meta Quest 3, standalone), tested from
-  8 to 13 December 2025. The project focused on accessibility, comfort, and seated VR play, with particular attention to
-  early-game onboarding, locomotion, camera behaviour, text readability, audio cues, and cognitive load during puzzle interaction.
-</p>
-
-<p>
-  Testing was exploratory and charter driven, using structured comfort, accessibility, and cognitive heuristics rather than
-  full functional or content coverage. The scope did not aim to replicate studio QA or full regression, but to evaluate access
-  and comfort risks that could affect usability, retention, and first-time VR experience.
-</p>
-
-<p>
-  Charters and checks were informed by established XR accessibility guidance and applied insight from industry practitioners,
-  including Ian Hamilton’s VR comfort principles, BBC XR cognitive barriers, W3C XR Accessibility User Requirements, Game
-  Accessibility Guidelines, and practitioner feedback from Dr Tracy Gardner on cybersickness and movement risk. These
-  frameworks were used to shape charter design, session focus, and how findings were framed and prioritised.
-</p>
-
-<ul>
-  <li>
-    <strong>Scope:</strong> Solo, self directed one-week portfolio pass on <em>Shadow Point</em> using Meta Quest standalone
-    (build 1.4). Coverage focused on VR accessibility, comfort, and seated usability in the early rooms, including subtitles,
-    non-audio cue redundancy, input flexibility, comprehension and expectation checks, and comfort stability during locomotion
-    and the cable car sequence. No claim of studio coverage or full regression.
-  </li>
-
-  <li>
-    <strong>Approach:</strong> Risk-based charter testing executed through a Charter Matrix and time-boxed Session Log.
-    Charters were marked complete or consolidated where coverage overlapped, with follow-up checks only when new risks surfaced
-    (for example, subtitle behaviour triggering deeper subtitle-specific coverage). Applied Insight notes were used to shape
-    charters and expectations for accessibility and comfort checks.
-  </li>
-
-  <li>
-    <strong>Outcome:</strong> 20 logged sessions (S-001 to S-020) produced 11 tracked issues. Key themes included subtitle
-    readability and occlusion (SP-12, SP-17, SP-24, SP-25), clarity and confirmation gaps when audio cues were removed
-    (SP-27, SP-28), and Room 3 seated interaction and UI clarity issues (SP-18 to SP-21). One additional low priority visual
-    issue was logged for hand alignment during move plus look (SP-4).
-  </li>
-
-  <li>
-    <strong>Evidence:</strong> Workbook tabs exported as PDF (Session Log, Charter Matrix, Bug Log) supported by video and
-    screenshot evidence per session and per issue. Sessions include timestamp anchors for key observations, and Bug Log entries
-    record the matching media type (video, screenshot, or both).
-  </li>
-</ul>
-
-<table>
-  <thead>
-    <tr><th>Studio</th><th>Platform</th><th>Scope</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Coatsink</td>
-      <td>Meta Quest standalone (Quest 3), build 1.4</td>
-      <td>
-       Charter-driven VR accessibility and comfort pass focused on seated play, subtitles, non-audio cue redundancy,
-        locomotion comfort, and early-room cognitive barriers.
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- Three-up feature grid -->
-<div class="grid-3">
-  <section class="card">
-    <h3>🎯 Goal</h3>
-    <p>
-      Show how I run a realistic one-week VR accessibility and comfort pass on <em>Shadow Point</em> (Meta Quest 3, standalone),
-      using charter-driven sessions to evaluate seated play, comfort stability, subtitle accessibility, non-audio cue redundancy,
-      and early-game cognitive barriers.
-    </p>
-  </section>
-
-  <section class="card">
-    <h3>🧭 Focus Areas</h3>
-    <ul>
-      <li>Camera behaviour and horizon stability, including the cable car sequence</li>
-      <li>Locomotion and turning comfort options (seated controller play)</li>
-      <li>Subtitles: availability, legibility, and occlusion</li>
-      <li>Non-audio confirmation at volume 0 (visual and haptic cues)</li>
-      <li>Seated reach and input strain checks (including trigger and grip interactions)</li>
-      <li>Cognitive barriers in early rooms: comprehension, expectation, and wayfinding</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h3>📄 Deliverables</h3>
-    <ul>
-      <li>Session Log with time-boxed runs, results summaries, and evidence type per session (S-001 to S-020)</li>
-      <li>Charter Matrix showing planned coverage, what was completed, and where checks were consolidated</li>
-      <li>Bug Log with severity, reproducibility, and media type (video and screenshots) per issue</li>
-      <li>Applied Insight document showing the accessibility frameworks used to shape charters and checks</li>
-    </ul>
-  </section>
-</div>
-
-    <!-- /grid -->
-<hr>
-<h2 id="metrics">📊 Metrics</h2>
-<table>
-  <thead>
-    <tr><th>Metric</th><th>Value</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Total Bugs Logged</td><td>11</td></tr>
-    <tr><td>Critical</td><td>0</td></tr>
-    <tr><td>High</td><td>0</td></tr>
-    <tr><td>Medium</td><td>7</td></tr>
-    <tr><td>Low</td><td>4</td></tr>
-    <tr><td>Repro Rate</td><td><strong>6× 3/3</strong>, <strong>1× 2/2</strong>, <strong>4× 1/1</strong></td></tr>
-  </tbody>
-</table>
-
     <hr>
-<h2 id="star-summary">⭐ STAR SUMMARY – Shadow Point VR Accessibility and Comfort QA (Meta Quest 3)</h2>
-
-<p><strong>Situation:</strong> One-week, solo, self directed QA portfolio project on <strong>Shadow Point</strong> on Meta Quest 3 standalone (build <strong>1.4</strong>). Testing focused on early game play in seated VR, where comfort, readability, and clarity issues can quickly become access barriers.</p>
-
-<p><strong>Task:</strong> Run a realistic charter-driven accessibility and comfort pass for seated VR play. Prioritise high-risk areas including locomotion and turning comfort, horizon stability, camera predictability, subtitle legibility, non-audio cue redundancy (especially at volume 0), input flexibility and fatigue, and cognitive barriers during puzzle interaction (comprehension, expectation, and wayfinding).</p>
-
-<p><strong>Action:</strong> Created a charter set informed by applied XR accessibility guidance (comfort fundamentals, cognitive barriers, and XR accessibility requirements), then executed <strong>20</strong> time-boxed sessions (S-001 to S-020) with timestamp anchors and evidence capture. Coverage and decisions were tracked through a Charter Matrix, with outcomes summarised in a 1-Liner Summary for fast review. Issues were logged in a structured Bug Log with severity, reproducibility, and linked evidence, and high-impact themes were followed up in targeted rechecks (for example, subtitle behaviour driving deeper subtitle-specific coverage).</p>
-
-<p><strong>Result:</strong> Logged <strong>11</strong> issues in total (<strong>7 medium</strong>, <strong>4 low</strong>), with reproducibility recorded per issue (1/1, 2/2, or 3/3). The main risk areas identified were subtitle accessibility (readability and occlusion), early-game clarity and confirmation gaps when audio cues were removed, and seated interaction and UI clarity issues in Room 3. Comfort checks for movement, turning, and stability were also exercised across multiple sessions, with findings recorded against the relevant charters.</p>
-
+    <section aria-labelledby="about-this-work" id="star-summary">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> Meta Quest 3 standalone, build 1.4, seated controller play; tutorial and early chapters.</li>
+        <li><strong>Comfort:</strong> camera predictability, locomotion and turning, horizon stability, vignettes and the cable car sequence.</li>
+        <li><strong>Accessibility:</strong> subtitle options, legibility and occlusion; audio-free confirmation; seated reach and input strain; UI and text clarity in-headset; cognitive checks for comprehension, expectation, wayfinding and timing.</li>
+        <li><strong>Execution:</strong> risk-based charters and 20 timeboxed sessions, with timestamped evidence. Overlapping checks were consolidated and emerging risks such as subtitle occlusion prompted focused rechecks.</li>
+        <li><strong>Coverage limits:</strong> later-chapter progression and the focus/memory charter were not verified. Testing stopped in the later room when motion sickness made continuing uncomfortable.</li>
+        <li><strong>Documentation:</strong> charter matrix, session log, bug log, STAR summaries, applied insight and video/screenshot evidence.</li>
+      </ul>
+      <p><strong>Game studio:</strong> Coatsink.</p>
+    </section>
     <hr>
-<h2 id="applied-insight">🤝 Networking &amp; Applied Insight</h2>
 
-<p class="method-note">
-  For this project, I did not rely on personal preference or gut feel. I built the charters and checks on top of
-  established XR accessibility guidance, plus targeted input from people actively working in VR and XR accessibility.
-</p>
-
-<p class="method-note">
-  <strong>Ian Hamilton</strong> (VR accessibility guidance) formed the comfort foundation of the project. I used his comfort
-  fundamentals to shape the “spine” charters for camera behaviour, locomotion, vignettes, horizon stability, seated play, and
-  VR text readability.
-</p>
-
-<p class="method-note">
-  <strong>Jamie Knight</strong> (BBC XR Barriers, cognitive accessibility) influenced the cognitive layer of the pass.
-  Based on his direction via a phonecall, I used the BBC XR Barriers framework as a set of heuristics and built COG01 to COG05 around
-  comprehension, expectation, wayfinding, timing, and focus and memory. This was treated as a heuristic accessibility review,
-  not a user study.
-</p>
-
-<p class="method-note">
-  <strong>Dr Tracy Gardner PhD FRSA</strong> (Co-founder and CTO - Flip Computing & Flock XR) reinforced that movement design is one of the highest risk areas
-  for VR accessibility because poor locomotion can trigger nausea and put players off VR entirely. Her feedback helped frame
-  locomotion and rotation checks as access barriers and retention risks, not just “comfort preferences”, and it pushed me to
-  strengthen checks around text controls and multi-modal communication.
-</p>
-
-<p class="method-note">
-  I also used <strong>W3C XR Accessibility User Requirements (XAUR)</strong> as the standards layer to keep checks aligned with
-  formal XR accessibility expectations. This supported charters around seated posture, alternative input paths, reduced motor
-  strain, multi-sensory communication, and UI clarity.
-</p>
-
-<p class="method-note">
-  Finally, I used <strong>Game Accessibility Guidelines</strong> as the practical pattern layer. This strengthened expectations
-  around text size and contrast, subtitle and audio cue patterns, and cognitive load reduction (chunking, re-readable
-  instructions, and reducing multi-task overload).
-</p>
-
-<p class="method-note">
-  Together, these layers shaped how I wrote the charters, what I prioritised in sessions, and how I described player impact
-  in the final write-up.
-</p>
-
-<table class="table-insight">
+<h2 id="applied-insight">Networking &amp; Applied Insight</h2>
+<p>I used established XR guidance and practitioner insight to shape the charters: Ian Hamilton’s VR comfort principles, Jamie Knight’s BBC XR cognitive barriers guidance, Dr Tracy Gardner’s advice on movement risk, W3C XR Accessibility User Requirements and Game Accessibility Guidelines. The table explains how each informed the checks.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-insight">
   <thead>
     <tr>
       <th>Source</th>
@@ -501,11 +385,12 @@
     </tr>
 
   </tbody>
-</table>
+</table></div>
 
     <hr>
     
-    <h2 id="accessibility-training">📚 Accessibility Training &amp; Application</h2>
+    <h2 id="accessibility-training">Accessibility Training &amp; Application</h2>
+<p><strong>Training context:</strong> This December 2025 project predates my APX Practitioner qualification (February 2026). I used Microsoft Gaming Accessibility Fundamentals and the XR guidance above at the time. For an example of my later APX-informed testing, see <a href="/qa-learning-projects/chefs-shift/">The Chef’s Shift case study</a>.</p>
 
 <p class="method-note">
   In preparation for this project I completed Microsoft’s <strong>Gaming Accessibility Fundamentals</strong> to get a structured view of how disabled
@@ -558,7 +443,8 @@
   </p>
     
     <hr>
-<h2>📷 Evidence &amp; Media</h2>
+<h2 id="evidence">QA Documentation &amp; Evidence</h2>
+<h3 id="workbook">Complete Accessibility &amp; Comfort Workbook</h3>
 
 <p class="method-note">These links are the <strong>complete artefacts</strong> for this project. They contain:</p>
 <ul class="method-note">
@@ -569,37 +455,24 @@
   <li>Glossary and methodology notes</li>
 </ul>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>Type</th><th>File / Link</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td><a href="https://docs.google.com/spreadsheets/d/1YUXIjYWyeuaH8hWhHAxmAMtr05DNHzJb/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true">Open Workbook</a></td>
+          <td><a href="https://docs.google.com/spreadsheets/d/1YUXIjYWyeuaH8hWhHAxmAMtr05DNHzJb/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">Open Complete Workbook</a></td>
         </tr>
         <tr>
           <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/Shadow_Point_QA_Accessibilty_Comfort_Workbook_QUEST3_Kelina_Cowell_PORTFOLIO.pdf">Open PDF</a></td>
+          <td><a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/Shadow_Point_QA_Accessibilty_Comfort_Workbook_QUEST3_Kelina_Cowell_PORTFOLIO.pdf" target="_blank" rel="noopener">Open Complete Workbook (PDF)</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
-<h2 id="core-findings">📌 Core Project Findings - Sessions and Bugs</h2>
+<h2 id="core-findings">Jira Board &amp; Bug Reports</h2>
+<p>These screenshots and videos document the 11 findings and the corresponding issue records. They are observations of the tested build, not verification of developer fixes.</p>
 
-<p class="method-note">
-  This project was a charter-driven accessibility and comfort pass for seated VR play on <em>Shadow Point</em> (Meta Quest 3,
-  standalone, build 1.4). Across 20 logged sessions (S-001 to S-020), I focused on comfort
-  stability (camera behaviour, locomotion, horizon reference points), subtitle accessibility, non-audio cue redundancy, seated
-  reach and input strain, and cognitive barriers during early puzzle interaction.
-</p>
-
-<p class="method-note">
-  Across the project I logged 11 issues in the Bug Log. The main themes were subtitle accessibility problems, including
-  readability and occlusion (SP-12, SP-17, SP-24, SP-25), clarity and confirmation gaps when audio cues were removed or volume
-  was set to 0 (SP-27, SP-28), and Room 3 seated interaction and UI clarity issues (SP-18 to SP-21). One additional low
-  priority visual issue was logged for hand alignment during move plus look (SP-4).
-</p>
-    
    <h3>📁 Jira Board Screenshot - Overview</h3>
 <p>
   <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/Jira1.png" target="_blank" rel="noopener">
@@ -620,15 +493,14 @@
   </a>
 </p>
 
-<!-- make sure the previous block is closed -->
-</p>
+
 
 <!-- hard break to avoid any float/overlap -->
 <div style="clear:both;"></div>
 
 <!-- force a visible, teal-styled heading -->
 <h3 id="jira-verified">🗂️ Jira Board - Overview Continued</h3>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/Jira3.png" target="_blank" rel="noopener">
@@ -645,11 +517,11 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 <p class="method-note" style="margin-top:8px;">Click any thumbnail to view the full-size image.</p>
 
 <h3 id="jira-bug">🗂️ Jira - Bug Ticket Layout Example</h3>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/media/bugticket.png" target="_blank" rel="noopener">
@@ -659,15 +531,15 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 
 <p class="method-note" style="margin-top:8px;">Click thumbnail to view the full-size image.</p>
 
 <!-- safety: break any float/margin-collapsing before next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h3>🐞 Bugs – Summary + Screenshots/Videos</h3>
-<table>
+<h3 id="bugs">Bug Reports &amp; Video and Screenshot Evidence</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <thead>
     <tr>
       <th>ID</th>
@@ -827,28 +699,15 @@
       </td>
     </tr>
   </tbody>
-</table>
+</table></div>
 
 
 <!-- break margin-collapsing + clear any floats before the next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h2 id="results">📈 Results</h2>
+<h2 id="results">Detailed Results &amp; Player Risks</h2>
 
 <ul>
-  <li>
-    Completed a one-week, charter-driven accessibility and comfort pass for seated VR play on Meta Quest 3 standalone
-    (build 1.4), across 20 logged sessions (S-001 to S-020).
-  </li>
-
-  <li>
-    Logged <strong>11 issues in total</strong> in the Bug Log: <strong>7 medium</strong> and <strong>4 low</strong>.
-  </li>
-
-  <li>
-    Repro evidence was recorded per issue, with a mix of <strong>3/3</strong>, <strong>2/2</strong>, and <strong>1/1</strong> depending on how many rechecks were run.
-  </li>
-
   <li>
     <strong>Primary theme: subtitles (accessibility and readability).</strong> Multiple issues centred on subtitle legibility and occlusion,
     including UI overlays and held objects obscuring subtitles, and subtitle behaviour during the cable car sequence
@@ -856,8 +715,7 @@
   </li>
 
   <li>
-    <strong>Audio removed: confirmation gaps.</strong> When volume was set to 0, tutorial steps relied on audio without sufficient
-    visual or haptic confirmation, creating a non-audio cue redundancy risk (SP-27, SP-28).
+    <strong>Audio removed: confirmation gaps.</strong> When volume was set to 0, tutorial steps relied on audio without sufficient visual or haptic confirmation (SP-27). The instruction whiteboard also became blank from behind, creating a separate clarity issue when audio was off (SP-28).
   </li>
 
   <li>
@@ -872,25 +730,13 @@
 </ul>
 
 <p class="method-note">
-  See Metrics above for the full table of runs and references.
+  See the <a href="#charter-matrix">charter matrix</a> and <a href="#workbook">complete workbook</a> for full session and issue records.
 </p>
 
  <hr>
-<h3>🏁 Result and takeaway</h3>
-
-<p>
-  <strong>Result:</strong> Across a one-week, charter-driven accessibility and comfort pass on <em>Shadow Point</em> (Meta Quest 3, standalone, build 1.4),
-  I completed 20 logged sessions and recorded 11 issues in the Bug Log (7 medium, 4 low), each with captured evidence and a recorded repro rate.
-</p>
-
-<p>
-  <strong>Takeaway:</strong> The highest-impact risks were concentrated in subtitle accessibility and clarity when audio cues were removed.
-  Subtitle occlusion and behaviour issues can block comprehension for players who rely on subtitles, and non-audio confirmation gaps at volume 0
-  create avoidable barriers for Deaf and hard of hearing players or anyone playing with reduced audio. Seated interaction and UI clarity issues in Room 3
-  also show how small reach and signalling problems can turn into friction and frustration in puzzle progression.
-</p>
-
-    <hr>
+<h3 id="conclusion">Result &amp; Takeaway</h3>
+<p>The most significant risks were subtitle occlusion, confirmation gaps at volume zero and seated reach limitations. A successful core interaction does not guarantee that the feedback or guidance is accessible to players relying on alternative cues.</p>
+<hr>
 
 <h2 id="what-i-learned">🧠 What I learned</h2>
 
@@ -933,50 +779,40 @@
 
     <hr>
 
-<h2 id="conclusion">🔚 Conclusion</h2>
+<section aria-labelledby="author">
+  <h2 id="author">Author</h2>
+  <p><strong>Kelina Cowell</strong> – Freelance Game QA Tester and APX Practitioner (qualified February 2026). Focused on practical accessibility testing, player-facing risks and evidence-led defect reporting.</p>
+  <p><a href="/education/">Education &amp; professional development</a> · <a href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</section>
 
-<p>
-  One-week, charter-driven accessibility and comfort pass completed on <em>Shadow Point</em> (Meta Quest 3, standalone, build 1.4),
-  tested from 8 to 13 December 2025. The project was tightly scoped to seated VR play and high-risk accessibility surfaces,
-  using structured charters rather than broad, unbounded exploration.
-</p>
+<hr>
 
-<ul>
-  <li>
-    <strong>Coverage delivered:</strong>
-    comfort stability checks for camera behaviour and horizon reference points, locomotion and turning options, and the cable car sequence,
-    plus seated reach and input strain checks, subtitle availability and readability, non-audio cue redundancy at volume 0,
-    and early-room cognitive barrier checks (comprehension, expectation, and wayfinding).
-  </li>
+<section class="section faq-accordion" aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details><summary>What was the goal of this project?</summary><div class="faq-answer"><p>To investigate VR comfort and accessibility risks in Shadow Point's early gameplay from a seated, first-time player perspective, using structured charters and evidence-led reporting.</p></div></details>
+  <details><summary>Which platform and build did you test?</summary><div class="faq-answer"><p>Meta Quest 3 standalone, build 1.4, using seated controller play. This was not tested on other headsets or PC VR.</p></div></details>
+  <details><summary>What accessibility guidance did you use?</summary><div class="faq-answer"><p>Microsoft Gaming Accessibility Fundamentals, Ian Hamilton’s VR accessibility guidance, BBC XR Barriers, W3C XR Accessibility User Requirements, Game Accessibility Guidelines and practitioner feedback. I earned my APX Practitioner qualification after this project.</p></div></details>
+  <details><summary>What were the main accessibility findings?</summary><div class="faq-answer"><p>Subtitle text being obscured or replaced, tutorial steps lacking visible or haptic confirmation at volume zero, and seated reach or misleading interaction cues in early rooms.</p></div></details>
+  <details><summary>How did you document the testing?</summary><div class="faq-answer"><p>I logged 20 sessions and 11 issues, with a charter matrix, session and bug logs, tracked reproduction attempts and timestamped video or screenshot evidence.</p></div></details>
+  <details><summary>Was this a full accessibility audit?</summary><div class="faq-answer"><p>No. It was a scoped, independent heuristic review of the tutorial and early chapters, not a full regression pass or a representative player study. Later-room progression and the focus/memory charter were outside the verified scope.</p></div></details>
+</section>
 
-  <li>
-    <strong>Highest-impact findings:</strong>
-    subtitle accessibility issues, including occlusion and behaviour problems (SP-12, SP-17, SP-24, SP-25),
-    and confirmation gaps when audio was removed or reduced (SP-27, SP-28). These risks can block comprehension and increase friction,
-    especially for players who rely on subtitles or non-audio cues.
-  </li>
+<hr>
 
-  <li>
-    <strong>Evidence maturity:</strong>
-    Coverage and outcomes are traceable through the Charter Matrix and Session Log, with 11 logged issues recorded in the Bug Log.
-    Each issue includes severity, repro rate, and the matching evidence type (video, screenshot, or both), providing a clear audit trail
-    from session observations to final conclusions.
-  </li>
-</ul>
+<section aria-labelledby="related">
+  <h2 id="related">Related</h2>
+  <ul>
+    <li><a href="/game-qa-articles/vr-game-comfort-testing.html">VR Game Comfort Testing article</a></li>
+    <li><a href="/qa-learning-projects/chefs-shift/">The Chef’s Shift – APX-informed accessibility case study</a></li>
+  </ul>
+</section>
 
-<p>
-  <strong>Up next:</strong> <strong>Educational UX and cognitive load testing</strong> on a <strong>browser-based 3D game design tool</strong> for young learners. This planned case study focuses on first-time onboarding and the “what do I do now?” moment, learning
-  flow and pacing of concepts, feedback and error recovery, and lightweight accessibility checks for text, contrast, icons, and
-  hit targets. Planned deliverables include a first-time learner journey map, a short set of UX and accessibility findings with
-  practical recommendations, and an issue list grouped by onboarding, learning flow, and editor usability. The product name will
-  remain anonymous by agreement, and findings will be shared privately unless I have approval to publish a named case study.
-</p>
-
+<hr>
 
     <p class="cta-row" style="text-align:center;">
       <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
       <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to Manual Portfolio hub</a>
+      <a class="cta-btn" href="/qa-learning-projects/">Back to QA Learning Projects</a>
       <a class="cta-btn" href="https://kelinacowellqa.github.io/freelance-game-qa-services.html">QA Services</a>
     </p>
 
@@ -985,6 +821,7 @@
     <h2>📎 Disclaimer</h2>
     <p><em>This is a personal, non-commercial portfolio for educational and recruitment purposes. I’m not affiliated with or endorsed by any game studios or publishers. All trademarks, logos, and game assets are the property of their respective owners. Any screenshots or short clips are included solely to document testing outcomes. If anything here needs to be removed or credited differently, please contact me and I’ll update it promptly.</em></p>
   
+</main>
 <footer>
   <!-- keep your existing footer content here; or if you already have a <footer> earlier, remove this block -->
   <div class="wrap">© <script>document.write(new Date().getFullYear())</script> Kelina Cowell • QA Portfolio</div>
