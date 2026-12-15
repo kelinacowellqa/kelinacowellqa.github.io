@@ -371,7 +371,7 @@
 
 .recognition-row{
   display:grid;
-  grid-template-columns:repeat(3, 1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
   margin:26px 0 32px;
 }
@@ -419,6 +419,14 @@
 
 .recognition-content{
   flex:1;
+  min-width:0;
+}
+
+.recognition-link{
+  margin-top:12px;
+  padding:8px 12px;
+  font-size:.9rem;
+  text-align:center;
 }
 
 .recognition-content h3{
@@ -639,6 +647,27 @@
         Awarded a <strong>Prince William BAFTA Bursary</strong> to support professional development,
         training, equipment, and career progression within the games industry.
       </p>
+    </div>
+
+    <div class="recognition-card recognition-card-featured">
+      <img
+        src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/APX%20Badge.png"
+        alt="Accessible Player Experiences (APX) Certified Practitioner badge"
+        class="recognition-badge"
+        decoding="async"
+      >
+
+      <div class="recognition-content">
+        <h3>APX Certified Practitioner</h3>
+        <p>
+          Certified in Accessible Player Experiences® through AbleGamers.
+          I apply accessibility-focused testing to identify player-facing barriers
+          in readability, controls, guidance and interaction.
+        </p>
+        <a class="cta-btn recognition-link" href="/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/">
+          View Shadow Point accessibility case study
+        </a>
+      </div>
     </div>
 
   </div>
