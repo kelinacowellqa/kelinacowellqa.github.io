@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <title>Runic Tower - QA Pass: Ability Interaction & Combat Clarity (PC)</title>
-  <meta name="description" content="Targeted QA pass on Runic Tower (PC, v1.7.0.0), focused on onboarding clarity, ability feedback, system behaviour, Background and Aspect consistency, and player-facing system clarity." />
+  <title>Runic Tower Ability Systems &amp; Combat Clarity QA Case Study | Kelina Cowell</title>
+  <meta name="description" content="Independent Runic Tower PC game QA case study: build selection mismatch, Player vs Tower ability assignment, combat feedback and onboarding clarity in v1.7.0.0." />
 
-  <meta property="og:title" content="Runic Tower - Targeted QA Pass (PC)" />
+  <meta property="og:title" content="Runic Tower – Ability Systems &amp; Combat Clarity QA" />
   <meta property="og:description" content="Focused QA pass on Runic Tower covering onboarding clarity, ability feedback, Background and Aspect consistency, Player vs Tower assignment, and system behaviour under gameplay pressure." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://kelinacowellqa.github.io/qa-learning-projects/demos/runic-tower.html" />
@@ -183,6 +183,39 @@
 .service-card.hero-copy .lead{
   margin-bottom:20px;
 }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
+
+    .site-nav.cta-row{margin:10px auto 0!important}
+    .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+    .comparison-grid .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .comparison-grid h3{margin:0 0 10px}
+    @media(max-width:640px){.comparison-grid{grid-template-columns:1fr}.hero{height:auto}.hero img{height:auto;object-fit:contain}}
+    @media(prefers-reduced-motion:reduce){.hero::after,.hero img{animation:none!important}}
+
 </style>
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
@@ -196,29 +229,37 @@
       <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/runic-tower-banner.avif" alt="Runic Tower QA Pass Banner">
     </header>
 
- <nav style="text-align:center;margin-bottom:20px;">
-      <a class="cta-btn" href="https://kelinacowellqa.github.io/Game-QA-Portfolio.html">Back to Portfolio Hub</a>
+ <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
     </nav>
-
-
-<h1>Runic Tower - QA Pass: Ability Interaction & Combat Clarity (PC)</h1>
-<p class="meta">Tested: 29 Apr 2026 • Build: v1.7.0.0</p>
-
-<section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 Test Overview</h2>
-
-  <ul>
-    <li><strong>Platform:</strong> PC</li>
-
-    <li><strong>Focus Areas:</strong>
-      Onboarding clarity, ability feedback, Background and Aspect behaviour, Player vs Tower assignment, and how clearly the game communicates system behaviour during gameplay
-    </li>
-
-    <li><strong>Why this was tested:</strong>
-      To check how understandable and reliable the game feels after recent updates, especially during active play
-    </li>
-  </ul>
-</section>
+    <h1>Runic Tower – Ability Systems, Build Selection &amp; Combat Clarity QA (PC)</h1>
+    <p class="meta">Independent game QA project · Tested 29 Apr 2026 · Live build v1.7.0.0</p>
+    <p>I conducted a targeted exploratory QA pass on <em>Runic Tower</em> following the v1.7 update, focused on whether build selections carry through into combat and whether players can understand how abilities interact. This was independent testing of the public build, not commissioned studio QA.</p>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>2</strong><span>Logged sessions (80 minutes)</span></div>
+        <div><strong>4</strong><span>Issues logged</span></div>
+        <div><strong>2</strong><span>High-severity functional issues</span></div>
+        <div><strong>2</strong><span>Medium-severity clarity issues</span></div>
+      </div>
+      <p>I identified a mismatch between a selected Aspect and the actual loaded ability behaviour, reproduced in 3/3 attempts. Reviewing the defeat screen also revealed inconsistent ability assignment between Player and Tower. Two further clarity issues were reproduced in 3/3 attempts each.</p>
+    </section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#core-findings">Build selection investigation</a>
+      <a href="#bugs-logged">Bug reports &amp; evidence</a>
+      <a href="#player-experience">Player experience observations</a>
+      <a href="#workbook">Complete workbook</a>
+      <a href="#results">Coverage &amp; results</a>
+      <a href="#conclusion">Recommendations</a>
+    </nav>
 
 <script type="application/ld+json">
 {
@@ -266,191 +307,37 @@
     { "@type": "PropertyValue", "name": "Timebox", "value": "Short focused QA pass" },
     { "@type": "PropertyValue", "name": "Tested date", "value": "2026-04-29" },
     { "@type": "PropertyValue", "name": "Scope", "value": "Onboarding clarity, ability feedback, Background and Aspect behaviour, Player vs Tower assignment, and system clarity under gameplay pressure" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Charter-driven exploratory QA focused on player-facing clarity and system consistency following the v1.7 update" },
+    { "@type": "PropertyValue", "name": "Testing approach", "value": "Independent charter-driven exploratory QA focused on player-facing clarity, ability behaviour and system consistency following the v1.7 update" },
     { "@type": "PropertyValue", "name": "Evidence approach", "value": "Session notes, bug log, risk matrix, one-line summary, player experience notes, and linked video evidence" },
-    { "@type": "PropertyValue", "name": "Issues logged", "value": "4" }
+    { "@type": "PropertyValue", "name": "Issues logged", "value": "4 (2 High functional issues, 2 Medium clarity issues with high player-learning impact)" }
   ]
 }
 </script>
 
- <h2>Introduction</h2>
+    <section aria-labelledby="about-this-work">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> Windows 11, 1080p, keyboard and mouse, public PC build v1.7.0.0.</li>
+        <li><strong>Method:</strong> Two exploratory charters covering first-time player understanding and ability feedback; compared selected builds, repeated ability use and reviewed combat and defeat-screen feedback.</li>
+        <li><strong>Documentation:</strong> QA workbook, charters, session notes, bug log, risk matrix, one-line summary, player experience notes, screenshots and gameplay footage.</li>
+      </ul>
+    </section>
 
-<p>
-This is a focused QA pass on <em>Runic Tower</em>, tested on PC using build v1.7.0.0.
-</p>
-
-<p>
-The goal was to check how clearly the game communicates its systems after the recent update, especially during active gameplay.
-</p>
-
-<p>
-Testing focused on:
-</p>
-
-<ul>
-  <li>Onboarding clarity</li>
-  <li>Ability feedback (active vs passive)</li>
-  <li>Background and Aspect behaviour</li>
-  <li>Player vs Tower assignment</li>
-  <li>Whether selections match actual gameplay behaviour</li>
-</ul>
-
-<p>
-Findings are based on direct testing and supported by reproducible behaviour and evidence.
-</p>
-
-    <table>
-      <thead>
-        <tr><th>Game</th><th>Platform</th><th>Scope</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Runic Tower</td>
-          <td>PC, live build v1.7.0.0</td>
-          <td>
-            Targeted QA pass focused on onboarding clarity, ability feedback, Background and Aspect consistency, Player vs Tower assignment, and system clarity under gameplay pressure.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="grid-3">
-      <section class="card">
-        <h3>🎯 Goal</h3>
-        <p>
-          Evaluate whether onboarding, abilities, and build systems are understandable to the player, and whether updated systems behave consistently during real gameplay.
-        </p>
-      </section>
-
-      <section class="card">
-        <h3>🧭 Focus Areas</h3>
-        <ul>
-          <li>Onboarding and first-time player clarity</li>
-          <li>Active vs passive ability feedback</li>
-          <li>Background and Aspect system behaviour</li>
-          <li>Player vs Tower ability assignment</li>
-          <li>Combat readability under overlapping effects</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h3>📄 Deliverables</h3>
-        <ul>
-          <li>QA workbook with README, charters, session notes, bug log, risk matrix, and player experience notes</li>
-          <li>One-line findings summary for quick review</li>
-          <li>Bug log with reproducible steps and evidence links</li>
-          <li>Short video evidence for key findings</li>
-        </ul>
-      </section>
+    <h2 id="core-findings">Key Investigation: Build Selection &amp; Ability Assignment</h2>
+    <p>After investigating the initial onboarding experience, I focused on whether selected Backgrounds and Aspects matched the abilities presented and used during play. I tested abilities in isolation and under combat pressure, then reviewed the end-of-run results.</p>
+    <div class="comparison-grid">
+      <section class="card"><h3>Selected Build</h3><ul><li>Background: Burning Emissary.</li><li>Aspect: Fell Huntress.</li><li>Expected: the chosen Aspect is loaded and reflected in gameplay and HUD.</li></ul></section>
+      <section class="card"><h3>Observed Behaviour</h3><ul><li>Infernal Tyrant loaded instead.</li><li>HUD and ability behaviour both reflected the incorrect Aspect.</li><li>Reproduced 3/3 times (RT-C02-003).</li></ul></section>
     </div>
+    <p><strong>Player impact:</strong> The selected build may not be the build used in combat, undermining the player's ability to make informed gameplay decisions.</p>
+    <h3>Investigating the Defeat Screen</h3>
+    <p>Reviewing the ability breakdown after defeat exposed two further concerns: Background and Aspect abilities were classified as Passive and Active without explanation, and the assignment of Aspect abilities between Player and Tower varied across runs. The assignment rules were not communicated, and further validation was required (RT-C02-004).</p>
+    <p><strong>Positive finding:</strong> Active ability inputs and immediate visual feedback were clear in isolation. Under overlapping effects, however, passive and system-driven effects were difficult to recognise and audio feedback was minimal. This made linking actions to outcomes harder during combat.</p>
 
     <hr>
+    <h2 id="bugs-logged">Bugs Logged &amp; Evidence</h2>
 
-    <h2 id="metrics">📊 Metrics</h2>
-    <table>
-      <thead>
-        <tr><th>Metric</th><th>Value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Total Sessions Logged</td><td>2</td></tr>
-        <tr><td>Total Bugs Logged</td><td>4</td></tr>
-        <tr><td>Critical</td><td>0</td></tr>
-        <tr><td>High</td><td>2</td></tr>
-        <tr><td>Medium</td><td>2</td></tr>
-        <tr><td>Low</td><td>0</td></tr>
-        <tr><td>Primary Risk Area</td><td>System clarity and Background/Aspect consistency</td></tr>
-        <tr><td>Repro Rate</td><td>Varied by issue, including 3/3 and inconsistent behaviour across runs</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-<h2>📷 Evidence</h2>
-
-<p>
-Supporting evidence is included to clearly show the issues and make them easy to reproduce.
-</p>
-
-<ul>
-  <li>Short gameplay clips showing system clarity issues, Aspect mismatch, and Player vs Tower assignment behaviour</li>
-  <li>Screenshots highlighting unclear feedback and system behaviour</li>
-  <li>Bug notes with steps, expected vs actual behaviour, and linked evidence</li>
-</ul>
-    
-    <table>
-      <thead>
-        <tr><th>Type</th><th>File / Link</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td>
-            <a href="https://docs.google.com/spreadsheets/d/1aIx1sCWidcjmYy1PCx5ymJQNss7tK9-U/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">
-              Open Workbook
-            </a>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td>
-            <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/RunicTower_QA_v1.7_TargetedPass_Onboarding_AbilityFeedback_SystemClarity_Kelina_Cowell.pdf" target="_blank" rel="noopener">
-              Open PDF
-            </a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2 id="core-findings">📌 Key Findings</h2>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Area</th>
-          <th>Finding</th>
-          <th>Evidence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Onboarding</td>
-          <td>Core controls and gameplay flow are not communicated, forcing players to rely on guesswork to begin playing.</td>
-          <td>S001 session results</td>
-        </tr>
-        <tr>
-          <td>Ability Feedback</td>
-          <td>Active abilities are readable, but passive effects and system-driven behaviour are unclear and not communicated.</td>
-          <td>S002 observations</td>
-        </tr>
-        <tr>
-          <td>System Behaviour</td>
-          <td>Background and Aspect systems are inconsistent, with selections not reliably reflected in HUD or gameplay.</td>
-          <td>RT-C02-003 clip</td>
-        </tr>
-        <tr>
-          <td>Ability Assignment</td>
-          <td>Abilities are assigned between Player and Tower without clear rules or player control.</td>
-          <td>RT-C02-004 clip</td>
-        </tr>
-        <tr>
-          <td>Combat Clarity</td>
-          <td>Overlapping effects reduce clarity, making it difficult to track cause-and-effect during gameplay.</td>
-          <td>S002 observations</td>
-        </tr>
-        <tr>
-          <td>Audio Feedback</td>
-          <td>Ability audio is minimal and does not meaningfully support player understanding.</td>
-          <td>S002 observations</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2>🐞 Bugs Logged</h2>
-
- <table class="table-compare">
+ <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-compare">
   <thead>
     <tr>
       <th>ID</th>
@@ -478,7 +365,7 @@ Supporting evidence is included to clearly show the issues and make them easy to
                  border-radius:8px;
                  border:1px solid rgba(255,255,255,.08);
                  box-shadow:0 4px 12px rgba(0,0,0,.3);
-               ">
+               "><br>Watch evidence clip
         </a>
       </td>
     </tr>
@@ -487,7 +374,7 @@ Supporting evidence is included to clearly show the issues and make them easy to
       <td>RT-C02-002</td>
       <td>[Clarity][Systems] Background and Aspect are mapped to Passive/Active abilities without explanation</td>
       <td>Medium</td>
-      <td>1/1</td>
+      <td>3/3</td>
       <td>
         <a href="https://drive.google.com/file/d/1RmBe7-CrZ_KP1PuqXVw0lMsllFCkDoyM/view?usp=sharing" target="_blank" rel="noopener">
           View Screenshot
@@ -499,7 +386,7 @@ Supporting evidence is included to clearly show the issues and make them easy to
       <td>RT-C02-003</td>
       <td>[Functional][Systems] Selected Aspect does not match loaded Aspect in gameplay</td>
       <td>High</td>
-      <td>1/1, requires further validation</td>
+      <td>3/3</td>
       <td>
         <a href="https://youtu.be/Op9B9ifhtjM" target="_blank" rel="noopener">
           <img src="https://img.youtube.com/vi/Op9B9ifhtjM/hqdefault.jpg"
@@ -512,7 +399,7 @@ Supporting evidence is included to clearly show the issues and make them easy to
                  border-radius:8px;
                  border:1px solid rgba(255,255,255,.08);
                  box-shadow:0 4px 12px rgba(0,0,0,.3);
-               ">
+               "><br>Watch evidence clip
         </a>
       </td>
     </tr>
@@ -521,7 +408,7 @@ Supporting evidence is included to clearly show the issues and make them easy to
       <td>RT-C02-004</td>
       <td>[Functional][Systems] Aspect abilities inconsistently assigned to Player or Tower</td>
       <td>High</td>
-      <td>Inconsistent, observed across multiple runs</td>
+      <td>Inconsistent across multiple runs; requires further validation</td>
       <td>
         <a href="https://drive.google.com/file/d/1dL10uzRkZfyDyBKflRtbSoF2Ki3FN7AX/view?usp=sharing" target="_blank" rel="noopener">
           View Screenshot
@@ -529,24 +416,21 @@ Supporting evidence is included to clearly show the issues and make them easy to
       </td>
     </tr>
   </tbody>
-</table>
+</table></div>
 
  <p class="method-note bug-log-note">
   Full bug log with repro steps, expected vs actual, and evidence:
   <a href="/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/BugLog_RunicTower_QA_v1.7_TargetedPass_Onboarding_AbilityFeedback_SystemClarity_Kelina_Cowell.pdf" target="_blank" rel="noopener">
-    Download Bug Log (PDF)
+    Open Bug Log (PDF)
   </a>
 </p>
 
-    <p class="method-note">
-      The strongest functional issue was RT-C02-003, where the selected Aspect did not match the Aspect loaded in gameplay. RT-C02-004 expanded the system risk by showing that ability assignment between Player and Tower was not clearly communicated and behaved inconsistently across runs.
-    </p>
-
+    
+    <p class="method-note">The two clarity issues were rated Medium from a functional perspective and High for player understanding and learning in the original workbook. Reproduction rates are taken from the original bug log; three entries are 3/3, while RT-C02-004 needs further investigation.</p>
     <hr>
+    <h2 id="player-experience">Player Experience Observations</h2><p>These three observations describe player-facing friction across the run; they are not additional entries in the bug log.</p>
 
-    <h2 id="player-experience">🧠 Player Experience Notes</h2>
-
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead>
         <tr>
           <th>Moment</th>
@@ -583,80 +467,63 @@ Supporting evidence is included to clearly show the issues and make them easy to
           <td>High</td>
         </tr>
       </tbody>
-    </table>
-
+    </table></div>
+    <hr>
+    <h2 id="results">Coverage &amp; Results</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <thead><tr><th>Session</th><th>Scope</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>S001 · 20 min</td><td>Onboarding and first-time control discovery</td><td>No tutorial found; settings were needed to discover attack and ability inputs. The objective and cause of defeat were unclear. No separate bug logged.</td></tr>
+        <tr><td>S002 · 60 min</td><td>Ability feedback, system interactions and combat</td><td>Four issues logged. Active inputs were readable in isolation; passive effects, selected Aspect consistency and assignment between Player and Tower were problematic.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Long-term progression, balancing, damage-number tuning and late-game systems were outside this focused pass. No developer fix or root cause was verified.</p>
+    <hr>
+    <h2 id="workbook">Original QA Evidence &amp; Workbook</h2>
+    <p>The source workbook contains the original charter objectives, session notes, risk matrix, defect reproduction steps and evidence.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <thead>
+        <tr><th>Type</th><th>File / Link</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>QA Workbook (Google Sheets)</strong></td>
+          <td>
+            <a href="https://docs.google.com/spreadsheets/d/1aIx1sCWidcjmYy1PCx5ymJQNss7tK9-U/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">
+              Open Workbook
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>QA Workbook (PDF Export)</strong></td>
+          <td>
+            <a href="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/RunicTower_QA_v1.7_TargetedPass_Onboarding_AbilityFeedback_SystemClarity_Kelina_Cowell.pdf" target="_blank" rel="noopener">
+              Open PDF
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table></div>
     <hr>
 
-    <h2 id="results">📈 Results</h2>
-
-    <ul>
-      <li>Completed 2 focused QA sessions on <em>Runic Tower</em>.</li>
-      <li>Logged 4 issues covering onboarding, system clarity, ability mapping, and functional build-selection behaviour.</li>
-      <li>Confirmed active ability feedback is readable in isolation.</li>
-      <li>Identified passive ability behaviour as unclear and not meaningfully communicated.</li>
-      <li>Observed mismatches between selected Aspect, HUD display, and loaded gameplay behaviour.</li>
-      <li>Identified unclear and inconsistent assignment of abilities between Player and Tower.</li>
+    <h2 id="conclusion">QA Summary &amp; Recommended Next Steps</h2>
+    <ul id="key-points">
+      <li>Prioritise verifying that the selected Aspect matches the loaded HUD and gameplay behaviour across build combinations.</li>
+      <li>Investigate the rules for applying abilities to Player versus Tower and clarify that relationship during selection and in results.</li>
+      <li>Improve onboarding for controls and objectives and distinguish passive and active effects with clear feedback.</li>
+      <li>After relevant updates, retest both direct ability behaviour and overlapping effects, including the defeat-screen classification.</li>
     </ul>
-
     <hr>
-
- <h2 id="key-points">🔍 Key Points for the Developer</h2>
-
-<ul>
-  <li>
-    <strong>System feedback is inconsistent outside of active abilities.</strong>
-    Active abilities are clear, but passive and background effects are not communicated well, making it hard to understand what is influencing gameplay.
-  </li>
-
-  <li>
-    <strong>Aspect selection does not reliably match gameplay behaviour.</strong>
-    Selected Aspects do not consistently align with what is loaded in-game, breaking trust in the build system.
-  </li>
-
-  <li>
-    <strong>End screens expose underlying system issues.</strong>
-    The defeat screen revealed problems with ability classification and Player vs Tower assignment that are harder to identify during combat.
-  </li>
-
-  <li>
-    <strong>System relationships are not clearly explained.</strong>
-    Background, Aspect, passive, active, Player, and Tower roles are not clearly connected, making it difficult to understand or control builds.
-  </li>
-
-  <li>
-    <strong>This area should be prioritised after updates.</strong>
-    These issues affect multiple systems and should be rechecked after any related changes.
-  </li>
-</ul>
-
+    <section class="section faq-accordion" aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <details><summary>What was the focus of this QA pass?</summary><div class="faq-answer"><p>I investigated onboarding, active and passive ability feedback, Background and Aspect selections, Player versus Tower assignment and combat readability following the v1.7 update.</p></div></details>
+      <details><summary>What was the strongest functional finding?</summary><div class="faq-answer"><p>Selecting Fell Huntress with Burning Emissary resulted in Infernal Tyrant loading instead. Both the HUD and ability behaviour reflected the incorrect Aspect, so the observation was not limited to visual display.</p></div></details>
+      <details><summary>How consistently did the Aspect mismatch occur?</summary><div class="faq-answer"><p>The original bug log records 3/3 reproductions of RT-C02-003. Player versus Tower assignment (RT-C02-004) varied across runs and requires further validation; no root cause was confirmed.</p></div></details>
+      <details><summary>Why did the defeat screen matter?</summary><div class="faq-answer"><p>The results screen presented ability classifications and Player versus Tower assignments that were not explained during selection or play. This provided another way to investigate inconsistencies that were difficult to distinguish in combat.</p></div></details>
+      <details><summary>Were all four findings functional defects?</summary><div class="faq-answer"><p>No. Two were High-severity functional system issues. The other two were logged as Medium from a functional perspective, but High in terms of player learning and system understanding.</p></div></details>
+      <details><summary>What areas were not tested?</summary><div class="faq-answer"><p>Long-term progression, balancing, damage-number tuning and late-game systems were not explored. The original workbook and evidence describe the scope of the targeted pass.</p></div></details>
+    </section>
     <hr>
-
-  <h2 id="conclusion">🔚 QA Summary & Next Steps</h2>
-
-<p>
-The main issue in this build is weak system clarity. Active abilities are readable, but passive effects and system-driven behaviour are not clearly communicated, making it difficult to understand what is happening during gameplay.
-</p>
-
-<p>
-A key functional problem is that selected Aspects do not reliably match the behaviour loaded in-game. This is confirmed through both HUD display and ability behaviour, making it more than a visual issue.
-</p>
-
-<p>
-Build control is also unclear. The relationship between Background, Aspect, passive and active roles, and Player vs Tower assignment is not explained well enough for players to make informed decisions.
-</p>
-
-<p>
-Recommended next steps:
-</p>
-
-<ul>
-  <li>Fix Aspect selection so it consistently matches gameplay behaviour.</li>
-  <li>Improve feedback for passive and system-driven effects.</li>
-  <li>Clarify how Background, Aspect, and role systems interact.</li>
-  <li>Re-test system behaviour after updates, especially around build selection and assignment.</li>
-</ul>
-
-   <hr>
 
 <section class="section" aria-labelledby="contact">
   <div class="service-card hero-copy">
@@ -688,9 +555,6 @@ Recommended next steps:
   </div>
 </section>
 
-</div>
-
-    <hr>
 
     <hr>
 
