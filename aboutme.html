@@ -260,7 +260,7 @@
     align-self:start;
   }
 
-  .portfolio-preview h3{
+  .portfolio-preview h2{
     margin:0 0 12px;
     color:var(--teal);
   }
@@ -339,47 +339,13 @@
     margin:0;
   }
 
-  /* ---------- Credibility ---------- */
-
-  .credibility-row{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:16px;
-    margin:24px 0;
-  }
-
-  .credibility-card{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(0,255,240,.16);
-    border-radius:14px;
-    padding:14px 16px;
-    min-height:80px;
-  }
-
-  .credibility-badge{
-    width:60px;
-    height:60px;
-    object-fit:contain;
-    flex-shrink:0;
-    margin:0;
-  }
-
-  .credibility-card p{
-    margin:0;
-    font-weight:600;
-    text-align:left;
-  }
-
   /* ---------- Recognition ---------- */
 
   .recognition-row{
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    grid-template-columns:repeat(2, minmax(0, 1fr));
     gap:16px;
-    margin:26px 0 32px;
+    margin:20px 0;
   }
 
   .recognition-card{
@@ -429,6 +395,10 @@
     margin-top:0;
   }
 
+  .recognition-content p + p{
+    margin-top:10px;
+  }
+
   /* ---------- Footer ---------- */
 
   footer{
@@ -442,14 +412,6 @@
   }
 
   /* ---------- Responsive ---------- */
-
-  @media (max-width:1000px){
-
-    .credibility-row{
-      grid-template-columns:repeat(2, 1fr);
-    }
-
-  }
 
   @media (max-width:900px){
 
@@ -508,10 +470,6 @@
       font-size:1.12rem;
     }
 
-    .credibility-row{
-      grid-template-columns:1fr;
-    }
-
   }
 
 </style>
@@ -543,7 +501,7 @@
       <img
         class="banner"
         src="assets/img/linkedinbanner.png"
-        alt="QA tester across PC, console, VR and mobile platforms, cinematic banner."
+        alt="Kelina Cowell Game QA portfolio banner"
         loading="eager"
         decoding="async"
       />
@@ -563,44 +521,6 @@
 
     <hr class="rule">
 
-  <section class="credibility-strip" aria-labelledby="credibility">
-
-  <div class="credibility-row">
-
-      <div class="credibility-card">
-      <img
-        src="https://kelinacowellqa.github.io/assets/img/IG50-Winner.png"
-        alt="IG50 Winner 2026"
-        class="credibility-badge"
-      >
-      <p>IG50 Winner 2026</p>
-    </div>
-
-     <div class="credibility-card">
-      <img
-        src="/assets/img/LB_Mentee_Badge.webp"
-        alt="Limit Break Mentee 2026"
-        class="credibility-badge"
-      >
-      <p>Limit Break Mentee 2026</p>
-    </div>
-
-    <div class="credibility-card">
-      <p>Prince William BAFTA Bursary Recipient 2026</p>
-    </div>
-
-     <div class="credibility-card">
-      <img
-        src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/assets/img/APX Badge.png"
-        alt="APX Certified Practitioner"
-        class="credibility-badge"
-      >
-      <p>APX Certified Practitioner</p>
-    </div>
-
-  </div>
-
-</section>
     <!-- Intro -->
 <section class="section" aria-labelledby="about-title">
   <h1 id="about-title">About Kelina Cowell</h1>
@@ -622,17 +542,23 @@
       <div class="about-text">
 
         <p class="about-intro">
-          UK-based <strong>Game QA Tester</strong> working across indie projects
-          from early development through release.
+          I’m a UK-based <strong>Game QA Tester</strong> supporting solo developers and small indie studios throughout development, release and post-launch.
+        </p>
+        <p>
+          My approach is independent, organised and analytical. I investigate how gameplay systems interact, identify progression blockers, reproduce defects and provide developers with clear, actionable evidence.
+        </p>
+        <p>
+          As an <strong>Accessible Player Experiences (APX) Certified Practitioner</strong>, I also assess onboarding, readability, usability and accessibility from the player’s perspective.
         </p>
 
+        <h2 id="experience">Game QA Experience</h2>
         <div class="qa-role">
           <h3>Head of QA</h3>
-          <p class="qa-studio">Loom &amp; Lore Games</p>
+          <p class="qa-studio">Loom &amp; Lore Interactive Games</p>
           <p>
             <span class="status-label">Shipped:</span>
-            <em>Mama Llama’s Food Cart Adventure</em>,
-            <em>Dungeon Raiders</em>
+            <a href="/Game-QA-Portfolio/Mama-Llama.html">Mama Llama’s Food Cart Adventure</a>,
+            <a href="/Game-QA-Portfolio/dungeon-raiders.html">Dungeon Raiders</a>
           </p>
           <p>
             <span class="status-label">In Development:</span>
@@ -640,7 +566,7 @@
           </p>
           <p>
             <span class="status-label">Development Paused:</span>
-            <em>Prime Time: Slime Time</em>
+            <a href="/Game-QA-Portfolio/Prime-Time-Slime-Time.html">Prime Time: Slime Time</a>
           </p>
         </div>
 
@@ -648,26 +574,33 @@
           <h3>QA Lead</h3>
           <p class="qa-studio">GDO Games</p>
           <p>
-            <span class="status-label">In Development:</span>
-            <em>Grove Bound</em>
+            <span class="status-label">In Development · Public Demo:</span>
+            <a href="/Game-QA-Portfolio/grove-bound.html">Grove Bound</a>
           </p>
         </div>
 
         <div class="qa-role">
-          <h3>Dev QA</h3>
+          <h3>Development QA Tester</h3>
           <p class="qa-studio">Dandelion Developers</p>
           <p>
-            <span class="status-label">Shipped:</span>
-            <em>Nothing Strange Here</em>
+            <span class="status-label">Steam Next Fest Demo:</span>
+            <a href="/Game-QA-Portfolio/Nothing-Strange-Here.html">Nothing Strange Here</a>
           </p>
+        </div>
+
+        <div class="qa-role">
+          <h3>Freelance Game QA Tester</h3>
+          <p class="qa-studio">Self-employed</p>
+          <p>Flexible functional, exploratory and regression testing for indie games, from focused QA passes to ongoing development support.</p>
+          <p><a href="/freelance-game-qa-services.html">View my freelance QA services</a></p>
         </div>
 
       </div>
 
     </div> <!-- closes about-left -->
 
-    <aside class="portfolio-preview">
-      <h3>QA Portfolio</h3>
+    <aside class="portfolio-preview" aria-labelledby="portfolio-preview-title">
+      <h2 id="portfolio-preview-title">QA Portfolio</h2>
 
       <p>
         Explore the projects behind my QA experience, from shipped titles to
@@ -681,6 +614,7 @@
         <li>Studio testimonials</li>
         <li>Shipped game credits</li>
         <li>QA workflows and methodologies</li>
+        <li><a href="/Game-QA-Portfolio.html#qa-work-samples">Sample reports, bug logs and test documentation</a></li>
       </ul>
 
       <a class="btn" href="Game-QA-Portfolio.html">
@@ -695,7 +629,7 @@
 <hr>
 
  <section class="recognition-strip" aria-labelledby="recognition">
-  <h2 id="recognition">Industry Recognition</h2>
+  <h2 id="recognition">Industry Recognition &amp; Qualifications</h2>
 
   <div class="recognition-row">
 
@@ -751,7 +685,23 @@
       </p>
     </div>
 
+    <div class="recognition-card recognition-card-featured">
+      <img
+        src="/Manual-QA-Portfolio-Kelina-Cowell/assets/img/APX%20Badge.png"
+        alt="Accessible Player Experiences (APX) Certified Practitioner badge"
+        class="recognition-badge"
+        loading="lazy"
+        decoding="async"
+      >
+      <div class="recognition-content">
+        <h3>APX Certified Practitioner</h3>
+        <p>Certified in Accessible Player Experiences® through AbleGamers. I apply accessibility-focused testing to identify player-facing barriers in readability, controls, guidance and interaction.</p>
+        <p><a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/shadow-point/">View my Shadow Point accessibility case study</a></p>
+      </div>
+    </div>
+
   </div>
+  <a class="btn" href="/Manual-QA-Portfolio-Kelina-Cowell/education/">View my education and qualifications</a>
 </section>
 
     <hr>
@@ -760,13 +710,14 @@
   <h2 id="how">How I Work</h2>
 
   <ul>
-    <li>Plan focused QA passes around active builds, recent updates, and player-facing risk.</li>
-    <li>Use exploratory testing and targeted retesting to validate gameplay systems and progression flow.</li>
-    <li>Reproduce and isolate issues before reporting them.</li>
-    <li>Capture screenshots and video evidence to support bug reports and observations.</li>
-    <li>Communicate findings with clear context, impact, and practical next steps.</li>
-    <li>Adapt reporting depth based on project scope, team size, and development stage.</li>
+    <li><strong>Scope:</strong> Agree testing priorities based on the build, development stage and player-facing risks.</li>
+    <li><strong>Plan:</strong> Define test objectives, exploratory charters or structured test cases.</li>
+    <li><strong>Test:</strong> Investigate gameplay systems, progression, usability, accessibility and edge cases.</li>
+    <li><strong>Investigate:</strong> Isolate defects, establish reproduction steps and capture screenshots or video evidence.</li>
+    <li><strong>Report:</strong> Communicate findings, severity, coverage and outstanding risks clearly.</li>
+    <li><strong>Verify:</strong> Retest fixes and perform targeted regression testing to identify unintended effects.</li>
   </ul>
+  <p><strong>Tools:</strong> Jira, Google Sheets and Docs, structured QA workbooks, screenshots and video evidence. I adapt my reporting to the project and the developer’s workflow.</p>
 </section>
 
 <hr>
