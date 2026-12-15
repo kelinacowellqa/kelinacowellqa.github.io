@@ -45,6 +45,16 @@
     .embed{position:relative;padding-top:56.25%;margin:12px 0}
     .embed>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
     /* small helper */
     .method-note{ margin:-6px 0 10px; font-size:.95rem; color:#a9b3bd; opacity:.9; }
     .cta-row .cta-btn { margin: 6px 8px; }
@@ -701,29 +711,43 @@ The Jira board and bug reports below show the four high-severity findings, their
 
 <hr>
     
-    <section class="section" aria-labelledby="faq">
+    <section class="section faq-accordion" aria-labelledby="faq">
   <h2 id="faq">❓ FAQ</h2>
 
-  <h3>What was the goal of this project?</h3>
-  <p>To demonstrate a structured manual QA workflow, clear bug reporting, and evidence-led communication in a timeboxed solo project.</p>
+  <details>
+  <summary>What was the goal of this project?</summary>
+  <div class="faq-answer"><p>To demonstrate a structured manual QA workflow, clear bug reporting, and evidence-led communication in a timeboxed solo project.</p></div>
+</details>
 
-  <h3>What exactly did you deliver?</h3>
-  <p>A bug log with reproduction steps and expected vs actual results, supporting video/screenshot evidence, and a structured QA workbook showing coverage and outcomes.</p>
+  <details>
+  <summary>What exactly did you deliver?</summary>
+  <div class="faq-answer"><p>A bug log with reproduction steps and expected vs actual results, supporting video/screenshot evidence, and a structured QA workbook showing coverage and outcomes.</p></div>
+</details>
 
-  <h3>How did you decide what to test first?</h3>
-  <p>I started with start→first control and Pause/Resume flows, then prioritised keyboard↔controller hand-off scenarios once input ownership issues appeared.</p>
+  <details>
+  <summary>How did you decide what to test first?</summary>
+  <div class="faq-answer"><p>I started with start→first control and Pause/Resume flows, then prioritised keyboard↔controller hand-off scenarios once input ownership issues appeared.</p></div>
+</details>
 
-  <h3>Is this representative of how you would work in a team?</h3>
-  <p>Yes. The workflow, artefacts, and Jira usage mirror how I would operate within a small QA team, with the difference that this project was executed solo.</p>
+  <details>
+  <summary>Is this representative of how you would work in a team?</summary>
+  <div class="faq-answer"><p>Yes. The workflow, artefacts, and Jira usage mirror how I would operate within a small QA team, with the difference that this project was executed solo.</p></div>
+</details>
 
-  <h3>How do you ensure your bugs are actionable for developers?</h3>
-  <p>Each issue includes clear repro steps, expected vs actual behaviour, environment details, and evidence that shows the defect and context.</p>
+  <details>
+  <summary>How do you ensure your bugs are actionable for developers?</summary>
+  <div class="faq-answer"><p>Each issue includes clear repro steps, expected vs actual behaviour, environment details, and evidence that shows the defect and context.</p></div>
+</details>
 
-  <h3>How do you handle duplicate findings or “same symptom, different cause” issues?</h3>
-  <p>I group related observations, reference existing entries, and only create separate issues when the reproduction conditions or impact are clearly different.</p>
+  <details>
+  <summary>How do you handle duplicate findings or “same symptom, different cause” issues?</summary>
+  <div class="faq-answer"><p>I group related observations, reference existing entries, and only create separate issues when the reproduction conditions or impact are clearly different.</p></div>
+</details>
 
- <h3>What would you do next if this project continued?</h3>
-<p>Run a retest pass on logged issues, deepen functional coverage around input ownership scenarios, and create a small regression checklist for the highest-impact flows.</p>
+ <details>
+  <summary>What would you do next if this project continued?</summary>
+  <div class="faq-answer"><p>Run a retest pass on logged issues, deepen functional coverage around input ownership scenarios, and create a small regression checklist for the highest-impact flows.</p></div>
+</details>
 </section>
 
 <section class="section" aria-labelledby="related">
