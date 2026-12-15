@@ -4,31 +4,11 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="91dd4980-fd90-49a2-bfd4-85a7a6778b60"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rebel Racing - Charter-based Exploratory & Edge-Case Testing Case Study</title>
+  <title>Rebel Racing Mobile Game QA Case Study | Kelina Cowell</title>
 
-  <!-- global styles -->
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
-
-  <!-- page-scoped spacing fix (goes AFTER site.css) -->
-  <style>
-    body h2{ margin:32px 0 12px !important; }
-    body hr{ margin:28px 0 !important; }
-    body p{ line-height:1.7 !important; margin:0 0 14px !important; }
-    body ul, body ol{ margin:12px 0 20px !important; padding-left:1.3rem !important; }
-    body li{ line-height:1.7 !important; margin:8px 0 !important; }
-    details + *{ margin-top:16px !important; }
-    .embed{ margin:12px 0 18px !important; }
-  </style>
+  <meta name="description" content="Rebel Racing mobile Game QA case study by Kelina Cowell: charter-based exploratory testing, Android interruption and recovery testing, two documented defects, network and accessibility observations.">
   <link rel="canonical" href="https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/">
-</head>
-<body>
-  <main class="wrap">
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rebel Racing - Charter-based Exploratory & Edge-Case Testing Case Study</title>
-  <link rel="stylesheet" href="/assets/css/learning-site.css?v=4">
+  <link rel="stylesheet" href="/assets/css/learning-site.css?v=5">
 
   <!-- Page-scoped helpers for this case study only -->
   <style>
@@ -65,9 +45,35 @@
     .embed{position:relative;padding-top:56.25%;margin:12px 0}
     .embed>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+    /* FAQ accordion matches the learning-projects hub */
+    .faq-accordion details{margin:10px 0!important;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+    .faq-accordion details:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+    .faq-accordion summary{cursor:pointer;font-weight:800;font-size:1.15rem;color:var(--teal);line-height:1.4;list-style:none}
+    .faq-accordion summary::-webkit-details-marker{display:none}
+    .faq-accordion summary::before{content:"▸";margin-right:8px;display:inline-block;transition:transform .2s}
+    .faq-accordion details[open] summary::before{transform:rotate(90deg)}
+    .faq-accordion summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    .faq-answer{margin-top:10px;opacity:.95;line-height:1.6}
+    .faq-answer p{margin:0 0 10px!important}
     /* small helper */
     .method-note{ margin:-6px 0 10px; font-size:.95rem; color:#a9b3bd; opacity:.9; }
     .cta-row .cta-btn { margin: 6px 8px; }
+    .site-nav.cta-row .cta-btn { margin:0; }
+    .site-nav a[aria-current="true"] { border-color:var(--teal); }
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .summary-grid div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:center}
+    .summary-grid strong{display:block;font-size:1.7rem;color:var(--teal);margin-bottom:5px}
+    .summary-grid span{display:block;line-height:1.45}
+    .case-jumps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+    .case-jumps a{text-decoration:underline;text-underline-offset:3px}
+    .table-scroll{max-width:100%;overflow-x:auto;}
+    .table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    img{max-width:100%;height:auto}
+    .evidence-sample{display:block;width:min(100%,820px);margin:12px 0}
+    .evidence-sample img{width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:640px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-jumps{gap:12px}.table-scroll table{min-width:600px}.table-scroll .table-certs{min-width:0}.hero{padding:0}}
+
+
     @media (max-width:560px){ .cta-row .cta-btn{display:block;margin:8px auto;width:fit-content} }
   </style>
 
@@ -93,23 +99,39 @@
   <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_header.jpg" alt="Rebel Racing Banner">
 </header>
     
-       <p class="cta-row" style="text-align:center;">
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to QA Learning Projects Hub</a>
-    </p>
+    <nav class="site-nav cta-row" aria-label="Primary">
+      <a class="cta-btn" href="/">Home</a>
+      <a class="cta-btn" href="/freelance-game-qa-services.html">QA Services</a>
+      <a class="cta-btn" href="/Game-QA-Portfolio.html">QA Portfolio</a>
+      <a class="cta-btn" href="/qa-learning-projects/" aria-current="true">QA Learning Projects</a>
+      <a class="cta-btn" href="/game-qa-articles/">Game QA Articles</a>
+      <a class="cta-btn" href="/aboutme.html">About Me</a>
+      <a class="cta-btn" href="/contact/">Contact</a>
+      <a class="cta-btn" href="/education/">Education</a>
+    </nav>
+    <h1>Rebel Racing – Charter-based Exploratory &amp; Edge-Case Testing (Android)</h1>
+    <p class="meta">Independent QA learning project · Tested 17–22 Nov 2025 · Android</p>
+    <p>I ran a one-week exploratory testing project on a live mobile racing game, prioritising interruption and recovery scenarios, daily smoke checks, and realistic coverage on one physical device. This was an independent study, not commissioned studio QA.</p>
 
-    <h1>📱 Rebel Racing - Charter-based Exploratory & Edge-Case Testing (Mobile)</h1>
-    <p class="meta">Tested: 17 Nov–22 Nov 2025</p>
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Key Contributions &amp; Outcomes</h2>
+      <div class="summary-grid">
+        <div><strong>2</strong><span>Defects logged</span></div>
+        <div><strong>1</strong><span>High-severity soft lock</span></div>
+        <div><strong>1</strong><span>Low-severity audio defect</span></div>
+        <div><strong>0</strong><span>Crashes observed</span></div>
+      </div>
+      <p>All planned daily smoke checks and charter runs were completed. The post-race Rewards soft lock (RR-1) was observed once (1/1), with a documented workaround. The separate audio tempo defect (RR-37) reproduced in three out of three attempts. Both were recorded with supporting video evidence.</p>
+    </section>
 
-    <section aria-labelledby="about-this-work">
-  <h2 id="about-this-work">🧾 About this work</h2>
-  <ul>
-    <li><strong>Author:</strong> Kelina Cowell - Junior QA Tester (Games)</li>
-    <li><strong>Context:</strong> Self-directed Game QA portfolio project</li>
-    <li><strong>Timebox:</strong> 1 week</li>
-    <li><strong>Platform:</strong> Mobile (Android)</li>
-    <li><strong>Focus:</strong> Daily golden-path smoke, interruptions & recovery, device/network variation, and basic UI scaling/readability</li>
-  </ul>
-</section>
+    <nav class="case-jumps" aria-label="Case study sections">
+      <a href="#workbook">Charters &amp; workbook</a>
+      <a href="#bugs">Bug reports &amp; videos</a>
+      <a href="#core-findings">Jira evidence</a>
+      <a href="#results">Detailed findings</a>
+      <a href="#applied-insight">Applied insight</a>
+      <a href="#peer-comparison">Comparative study</a>
+    </nav>
 
 <script type="application/ld+json">
 {
@@ -190,166 +212,23 @@
 }
 </script>
 
-    <!-- Intro -->
- <h2>Introduction</h2>
-
-<p>
-  This case study is part of my <a href="https://kelinacowellqa.github.io/qa-learning-projects/">game QA portfolio</a>.
-</p>
-
-<p>
-  One-week exploratory / edge-case pass on <em>Rebel Racing</em> (Android, Moto g54 5G, Android 15 @2400×1080/120Hz) focused on daily golden-path smoke, interruptions &amp; recovery, device/network variation, and basic UI scaling/readability. I built a small set of charters, ran daily smoke passes across the week, and logged one high-impact soft-lock defect plus a separate low-severity audio issue, both with full evidence and STAR summaries.
-</p>
-    
-<ul>
-  <li>
-    <strong>Scope:</strong> daily golden-path smoke (launch → hub → 1 race → rewards → hub), interruptions &amp; recovery
-    (alarms, notification shade, Home/Return, LTE force-close, screen lock/unlock), UI scaling &amp; readability in core
-    menus, performance &amp; device feel (Wi-Fi vs warm vs LTE), input responsiveness (race + menus), network &amp; live
-    surfaces (Store/Events, Wi-Fi/LTE toggles), and light Bluestacks visual-only layout/aspect checks (16:9 hub baseline
-    plus Portrait with an attempted (but blocked) 20:9 preset).
-  </li>
-
-  <li>
-    <strong>Approach:</strong> charter-based sessions designed from senior QA insight (Nathan Glatus &amp; Radu Posoi),
-    time-boxed to ~20–45 minutes each, with one smoke pass per day plus focused charters layered on top. High-impact issues
-    were captured with short 1080p videos, clear repro steps, device/network context, and a simple device/network matrix
-    to keep coverage realistic on a single physical phone.
-  </li>
-
-  <li>
-    <strong>Outcome:</strong> all planned smoke and charter runs completed on Moto g54 with no crashes; one Rewards
-    soft-lock after an alarm + app close (RR-1) captured with 1/1 repro and documented to backlog; an additional audio issue
-    on the Results/Rewards screen after lock/unlock (RR-37) captured with 1/1 repro and logged as a low-severity backlog
-    item; LTE felt noticeably slower than Wi-Fi with a results-loading delay; Bluestacks 16:9 (1920×1080) gave a clean
-    hub/layout baseline as a visual-only check, while <strong>Portrait</strong> mode showed stretched background and very
-    small text (visual-only, 20:9 preset attempts blocked by the emulator); Android Studio AVD was blocked by Play Store
-    eligibility.
-  </li>
-
-  <li>
-    <strong>Evidence:</strong> Google Sheets workbook (README, 1-liner summary, charters, session notes, bug log, STAR,
-    daily smoke, device matrix, glossary), YouTube playlists grouped by area (smoke, interruptions, UI scaling, performance,
-    input, network, Bluestacks), and Jira-style bug/STAR summaries suitable for review.
-  </li>
-</ul>
-
-      <table>
-      <thead>
-        <tr><th>Studio</th><th>Platform</th><th>Scope</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Hutch Games</td>
-          <td>Android (Moto g54 5G - Android 15)</td>
-          <td>Exploratory &amp; edge-case: smoke runs • interruptions &amp; recovery • UI scaling/readability • performance &amp; device feel • input responsiveness • network &amp; live surfaces</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Three-up feature grid -->
-  <div class="grid-3">
-  <section class="card">
-    <h3>🎯 Goal</h3>
-    <p>Show how I approach exploratory and edge case testing on a live mobile F2P racer by scoping realistic charters, running daily smoke checks, and capturing any high impact issues with clear repro steps, evidence, and context.</p>
-  </section>
-
-   <section class="card">
-  <h3>🧭 Focus Areas</h3>
- <ul>
-  <li>Daily smoke runs</li>
-  <li>Interruptions and recovery</li>
-  <li>UI scaling and readability</li>
-  <li>Input responsiveness in menus and races</li>
-  <li>Performance and device feel on WiFi, warm device, and LTE</li>
-  <li>Network and live surfaces in Store and Events</li>
-  <li>Visual-only layout/aspect checks in Bluestacks (16:9 hub baseline, Portrait stretch, 20:9 preset blocked)</li>
-</ul>
-</section>
-    
-  <section class="card">
-  <h3>📄 Deliverables</h3>
-  <ul>
-    <li>Exploratory and edge case workbook (Google Sheets)</li>
-    <li>Bug log and STAR summary (PDF export)</li>
-    <li>Evidence videos grouped by area (YouTube playlists)</li>
-    <li>Jira style bug and summary examples</li>
-    <li>Networking and applied insight notes from senior QA leads</li>
-  </ul>
-</section>
-</div>
-    <!-- /grid -->
-<hr>
-<h2 id="metrics">📊 Metrics</h2>
-<table>
-  <thead>
-    <tr><th>Metric</th><th>Value</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Total Bugs Logged</td><td>2</td></tr>
-    <tr><td>Critical</td><td>0</td></tr>
-    <tr><td>Major</td><td>1</td></tr>
-    <tr><td>Minor</td><td>1</td></tr>
-    <tr><td>Repro Consistency</td><td><strong>100%</strong></td></tr>
-  </tbody>
-</table>
+    <section aria-labelledby="about-this-work" id="star-summary">
+      <h2 id="about-this-work">Test Scope &amp; Approach</h2>
+      <ul>
+        <li><strong>Environment:</strong> Moto g54 5G, Android 15, app build 27.01.18975, 2400×1080 at 120Hz; Wi-Fi and LTE.</li>
+        <li><strong>Coverage:</strong> daily launch → hub → race → rewards → hub smoke checks; alarms, notifications, Home/Return, app closure, lock/unlock, input responsiveness, network changes, Store and Events, UI readability and device performance.</li>
+        <li><strong>Execution:</strong> focused, timeboxed exploratory charters guided by senior QA advice, with a device/network matrix to track conditions on one physical phone.</li>
+        <li><strong>Additional coverage:</strong> BlueStacks 5 visual-only layout checks (16:9 and Portrait). A 20:9 preset attempt was blocked, and Android Studio AVD was blocked by Google Play device eligibility. No wider physical-device compatibility is claimed.</li>
+        <li><strong>Documentation:</strong> charter and session notes, daily smoke results, bug log, Jira-style tickets, STAR summary and 1080p clips captured with scrcpy and OBS, plus ADB/logcat notes.</li>
+      </ul>
+      <p><strong>Game studio:</strong> Hutch Games.</p>
+    </section>
 
     <hr>
-<h2 id="star-summary">⭐ STAR SUMMARY - Rebel Racing QA (Android)</h2>
 
-<p><strong>Situation:</strong> One week of exploratory and edge-case testing on <strong>Rebel Racing</strong> on a Moto g54 5G running Android 15, build 27.01.18975, captured via scrcpy at 1080p on Wi-Fi and LTE.</p>
-
-<p><strong>Task:</strong> Keep scope realistic on a single physical device by running daily golden-path smoke checks, then pushing interruptions, UI scaling, performance and network edge cases to see where stability or player experience might break.</p>
-
-<p><strong>Action:</strong> Designed charters from the project brief and senior QA insight, ran daily smoke runs, and executed focused sessions for interruptions (alarms, notification shade, Home/Return, screen lock/unlock), scaling, performance, input and network. Captured short 1080p clips with scrcpy and OBS, and tracked results in a Google Sheets workbook with a clear bug log and STAR summary.</p>
-
-<p><strong>Result:</strong> All smoke runs passed with no crashes. I found and documented one soft lock in the post-race rewards flow after an alarm and app close (<strong>RR-1</strong>), plus a separate low-severity audio issue where background music speeds up after lock/unlock on the Results/Rewards screen (<strong>RR-37</strong>), both captured with full video evidence. I also recorded smaller observations on LTE load delays, warm-device feel, and Bluestacks visual-only behaviour that can inform future testing and device coverage.</p>
-
-    <hr>
-<h2 id="applied-insight">🤝 Networking &amp; Applied Insight</h2>
-
-<p class="method-note">
-  During this project I did not guess the scope in isolation, I treated it like a mini live-ops assignment and shaped it around advice from senior QA leads.
-</p>
-
-<p class="method-note">
-  <a href="https://www.linkedin.com/in/nathan-glatus/" target="_blank" rel="noopener">
-    <strong>Nathan Glatus</strong>
-  </a>
-  (ex Senior QA / Game Integrity Analyst, Fortnite, Epic Games) helped me set the initial scope. His advice
-  was to treat Rebel Racing as what it is: a live mobile F2P racer, not a lab toy for every possible edge
-  case. That translated into a small set of focused charters rather than a giant “test everything” list:
-  daily golden-path smoke on a single physical device, input and handling tiers, collisions / exits and race
-  flow, and UI scaling and key live surfaces (store, events, hub). He also pushed me to keep runs to realistic
-  45–60 minute sessions with clear exit criteria, and to write tighter bug reports with strong oracles, clear
-  summaries and bundled evidence (video, device/build metadata, repro steps, repro rate) instead of vague
-  “it feels off” notes. His framing around realistic coverage on an approved device list is why this case
-  study is scoped to one main phone but documented in a way that could scale to a real QA team.
-</p>
-
-<p class="method-note">
-  <a href="https://www.linkedin.com/in/raduposoi/" target="_blank" rel="noopener">
-    <strong>Radu Posoi</strong>
-  </a>
-  (Founder, AlkoTech Labs, ex Ubisoft QA Lead) then helped me iterate the scope so it matched how mobile QA
-  is actually run day to day. His feedback led me to define clear performance anchors (hub, pre-race, race
-  start, mid-race, results) instead of vague “seems fine” checks; treat interruptions as a first-class surface
-  covering lock screen, app switching, app kill and recovery, and notification shade; and turn battery, heat and
-  multi-touch stress into dedicated charters rather than random one-off experiments. Because Rebel Racing blocks
-  standard Android Studio emulators on the Play Store, he also recommended using Bluestacks as a visual-only
-  oracle for odd aspect ratios and layout stretch while keeping all real testing and bug reproduction on my
-  physical Moto g54. That combination turned my original “nice to have” ideas into a concrete device and network
-  approach that looks like a small slice of a real mobile QA lab rather than a student project.
-</p>
-
-<p class="method-note">
-  Their insight directly shaped the final list of charters, including the extra lock/unlock interruption runs
-  that revealed the audio issue on the Results/Rewards screen (RR-37). It also shaped how I recorded device and
-  network context, how I wrote and prioritised bug reports, and the STAR summary for this case study, so the
-  project reads more like a realistic live mobile QA engagement than a purely academic exercise.
-</p>
-
-<table class="table-insight">
+<h2 id="applied-insight">Networking &amp; Applied Insight</h2>
+<p>I shaped the project around guidance from <a href="https://www.linkedin.com/in/nathan-glatus/" target="_blank" rel="noopener">Nathan Glatus</a> and <a href="https://www.linkedin.com/in/raduposoi/" target="_blank" rel="noopener">Radu Posoi</a>. Their advice helped me prioritise realistic mobile testing on a single device, structure interruption and recovery charters, and document results with clear player impact. The extra lock/unlock sessions led to the RR-37 audio finding.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-insight">
   <thead>
     <tr>
       <th>Source</th>
@@ -376,7 +255,7 @@
         <ul>
           <li>Scoped the week around <strong>daily golden-path smoke runs</strong> from launch → hub → race → rewards on one physical device.</li>
           <li>Wrote focused charters for <strong>input &amp; handling tiers</strong>, <strong>collisions / exits</strong>, and <strong>UI scaling + key live surfaces</strong> (hub, store, events).</li>
-          <li>Structured each session as a realistic <strong>45–60 minute run</strong> with clear exit criteria instead of open-ended “play until bored” testing.</li>
+          <li>Structured timeboxed sessions with clear exit criteria instead of open-ended “play until bored” testing.</li>
           <li>Improved bug reports by using <strong>clear titles, strong oracles and bundled evidence</strong> (video, device/build context, repro steps, repro rate) instead of vague “feels off” notes.</li>
         </ul>
       </td>
@@ -411,7 +290,7 @@
           <li>Defined <strong>performance anchors</strong> at hub, pre-race, race start, mid-race and results, and used them in my charters instead of vague “seems fine” checks.</li>
           <li>Created dedicated charters for <strong>interruptions &amp; recovery</strong> (notification shade, Home/Return, lock screen and unlock, app switch, app kill and return to race / hub), including the extra lock/unlock runs that later revealed the Rewards BGM tempo issue (<strong>RR-37</strong>).</li>
           <li>Turned <strong>battery / heat</strong> and <strong>multi-touch stress</strong> into structured sessions rather than ad-hoc “let’s see what happens” experiments.</li>
-          <li>Because Rebel Racing blocks standard Android Studio emulators on the Play Store, used <strong>Bluestacks as a visual-only oracle</strong> for odd aspect ratios and layout stretch, keeping all real testing and bug reproduction on my physical Moto g54.</li>
+          <li>Because the Android Studio emulator was not eligible to install Rebel Racing from Google Play, used <strong>Bluestacks as a visual-only oracle</strong> for odd aspect ratios and layout stretch, keeping all real testing and bug reproduction on my physical Moto g54.</li>
           <li>Kept scope realistic for a solo tester by limiting device coverage and focusing the workbook on <strong>evidence and outcomes</strong> rather than padding it with low-value checks.</li>
         </ul>
       </td>
@@ -425,7 +304,7 @@
     </tr>
 
   </tbody>
-</table>
+</table></div>
     
     <hr>
    <h2 id="jira-courses">📚 JIRA Courses &amp; Application</h2>
@@ -482,7 +361,7 @@
     
   <h3 id="certs">🎓 Certificates</h3>
 
-<table class="table-certs">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-certs">
   <thead>
     <tr>
       <th>Certificate</th>
@@ -521,10 +400,11 @@
   </td>
 </tr>
   </tbody>
-</table>
+</table></div>
 
     <hr>
-<h2>📷 Evidence &amp; Media</h2>
+<h2 id="evidence">QA Documentation &amp; Evidence</h2>
+<h3 id="workbook">Exploratory Charters &amp; Complete Workbook</h3>
 
 <p class="method-note">These links are the <strong>complete artefacts</strong> for this project. They contain:</p>
 <ul class="method-note">
@@ -536,22 +416,22 @@
   <li>Glossary and methodology notes</li>
 </ul>
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <thead><tr><th>Type</th><th>File / Link</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>QA Workbook (Google Sheets)</strong></td>
-          <td><a href="https://docs.google.com/spreadsheets/d/1t8ygM7So4BDj-dJcvd9GC-uyEmycDUg8/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true">Open Workbook</a></td>
+          <td><a href="https://docs.google.com/spreadsheets/d/1t8ygM7So4BDj-dJcvd9GC-uyEmycDUg8/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" target="_blank" rel="noopener">Open Complete Workbook</a></td>
         </tr>
         <tr>
           <td><strong>QA Workbook (PDF Export)</strong></td>
-          <td><a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/Rebel_Racing_QA_Exploritoray_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf">Open PDF</a></td>
+          <td><a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/Rebel_Racing_QA_Exploritoray_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf" target="_blank" rel="noopener">Open Complete Workbook (PDF)</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <hr>
-<h2 id="core-findings">📌 Core Project Findings - Sessions and Bugs</h2>
+<h2 id="core-findings">Jira Board &amp; Bug Reports</h2>
 
 <p class="method-note">
   All planned charters and daily smoke runs were completed on the Moto g54 with no crashes. The build
@@ -572,15 +452,15 @@
   </a>
 </p>
 
-<!-- make sure the previous block is closed -->
-</p>
+
 
 <!-- hard break to avoid any float/overlap -->
 <div style="clear:both;"></div>
 
 <!-- force a visible, teal-styled heading -->
-<h3 id="jira-verified">🗂️ Jira Board - Verified Screenshots (thumbnails)</h3>
-<table>
+<h3 id="jira-verified">Jira Board – Verified Screenshots</h3>
+<p>Verified entries document the observed behaviour in the tested build, not confirmation of a developer fix.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/jira-board2.png" target="_blank" rel="noopener">
@@ -597,11 +477,11 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 <p class="method-note" style="margin-top:8px;">Click any thumbnail to view the full-size image.</p>
 
 <h3 id="jira-bug">🗂️ Jira - Bug Ticket Layout</h3>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <tr>
     <td>
       <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/bug-ticket.png" target="_blank" rel="noopener">
@@ -618,15 +498,15 @@
       </a>
     </td>
   </tr>
-</table>
+</table></div>
 
 <p class="method-note" style="margin-top:8px;">Click thumbnail to view the full-size image.</p>
 
 <!-- safety: break any float/margin-collapsing before next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
- <h3>🐞 Bugs - Summary + Videos</h3>
-<table>
+ <h3 id="bugs">Bug Reports &amp; Video Evidence</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
   <thead>
     <tr>
       <th>ID</th>
@@ -641,7 +521,7 @@
       <td>RR-1</td>
       <td>[Android][Interruptions][Rewards] Continue button unresponsive after OS alarm + app close</td>
       <td>High</td>
-      <td>1/1</td>
+      <td>1/1 (single observed run)</td>
       <td>
         <a href="https://www.youtube.com/watch?v=GTT35TmskNI" target="_blank" rel="noopener">
           <img
@@ -652,8 +532,6 @@
         </a>
       </td>
     </tr>
-</td>    
-  </tr>
     <tr>
       <td>RR-37</td>
       <td>[Android][Interruptions][Audio][Rewards] BGM tempo increases after lock/unlock on race results screen</td>
@@ -670,7 +548,7 @@
       </td>
     </tr>
   </tbody>
-</table>
+</table></div>
 
 <details id="inline-videos">
   <summary><span class="details-btn">Show inline video</span></summary>
@@ -704,28 +582,16 @@
   </div>
 </details>
 
-<h3>🔍 Other observations (non-blocking)</h3> <p class="method-note"> Smaller UX and performance findings taken from an extended LTE race/results run on the
+<h3 id="observations">Other Observations (Non-blocking)</h3> <p class="method-note"> Smaller UX and performance findings taken from an extended LTE race/results run on the
   Moto g54 and a Bluestacks Portrait visual-only check. These did not meet the bar for full
-  bug tickets but are still useful for future tuning or device coverage. </p> <table> <thead> <tr> <th>ID</th> <th>Observation</th> <th>Category</th> <th>Evidence</th> </tr> </thead> <tbody> <tr> <td>OBS-01</td> <td>[Android][Network][Results] Longer load spinner before Rewards on LTE compared to Wi-Fi</td> <td>Performance / UX</td> <td> <a href="https://www.youtube.com/watch?v=8wVeGDqdJs8" target="_blank" rel="noopener"> <img src="https://img.youtube.com/vi/8wVeGDqdJs8/hqdefault.jpg" alt="OBS-01 – LTE results delay vs Wi-Fi" width="140" loading="lazy"> </a> </td> </tr> <tr> <td>OBS-02</td> <td>[Android][Device feel] Moto g54 felt warm but stable during the extended LTE run (same session as OBS-01)</td> <td>Device feel</td> <td> <br> <small>Same run as OBS-01; device warmth noted during this session.</small> </td> </tr> <tr> <td>OBS-03</td> <td> [Bluestacks][Visual-only] Portrait mode: background and menu bar backgrounds stretched; buttons/text very small (hard to read). Functional taps OK for this sweep. </td> <td>Visual-only sanity check</td> <td> <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_BlueStacks_Portrait_StretchedBG_Hub_2025-11-21.png" target="_blank" rel="noopener"> <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_BlueStacks_Portrait_StretchedBG_Hub_2025-11-21.png" alt="OBS-03 – Bluestacks Portrait mode showing stretched visuals and tiny text" width="140" loading="lazy"> </a> </td> </tr> </tbody> </table>
+  bug tickets but are still useful for future tuning or device coverage. </p> <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table> <thead> <tr> <th>ID</th> <th>Observation</th> <th>Category</th> <th>Evidence</th> </tr> </thead> <tbody> <tr> <td>OBS-01</td> <td>[Android][Network][Results] Longer load spinner before Rewards on LTE compared to Wi-Fi</td> <td>Performance / UX</td> <td> <a href="https://www.youtube.com/watch?v=8wVeGDqdJs8" target="_blank" rel="noopener"> <img src="https://img.youtube.com/vi/8wVeGDqdJs8/hqdefault.jpg" alt="OBS-01 – LTE results delay vs Wi-Fi" width="140" loading="lazy"> </a> </td> </tr> <tr> <td>OBS-02</td> <td>[Android][Device feel] Moto g54 felt warm but stable during the extended LTE run (same session as OBS-01)</td> <td>Device feel</td> <td> <br> <small>Same run as OBS-01; device warmth noted during this session.</small> </td> </tr> <tr> <td>OBS-03</td> <td> [Bluestacks][Visual-only] Portrait mode: background and menu bar backgrounds stretched; buttons/text very small (hard to read). Functional taps OK for this sweep. </td> <td>Visual-only sanity check</td> <td> <a href="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_BlueStacks_Portrait_StretchedBG_Hub_2025-11-21.png" target="_blank" rel="noopener"> <img src="/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_BlueStacks_Portrait_StretchedBG_Hub_2025-11-21.png" alt="OBS-03 – Bluestacks Portrait mode showing stretched visuals and tiny text" width="140" loading="lazy"> </a> </td> </tr> </tbody> </table></div>
 
 <!-- break margin-collapsing + clear any floats before the next section -->
 <div style="clear:both; padding-top:8px;"></div>
 
-<h2 id="results">📈 Results</h2>
+<h2 id="results">Detailed Results &amp; Player Risks</h2>
 
 <ul>
-  <li>
-    Completed all planned daily smoke runs and exploratory charters on the Moto g54 without
-    any crashes or hard failures.
-  </li>
-
-  <li>
-    Logged <strong>one major defect</strong> (RR-1 Rewards soft lock) with clear 1080p evidence and
-    a full bug entry, plus <strong>one low-severity audio defect</strong> (RR-37 BGM tempo increase after
-    lock/unlock on the Results/Rewards screen). Captured additional smaller UX and performance
-    observations for future device and network coverage.
-  </li>
-
   <li>
     Confirmed the core golden path (launch → race → rewards → hub) stayed stable on
     baseline Wi-Fi and across most interruption scenarios, including lock/unlock on race
@@ -739,14 +605,14 @@
     Rewards screen can appear with the <em>Continue</em> button unresponsive. Back, notification
     shade, Home → Return and Wi-Fi toggle do not recover the flow; the practical workaround
     is to Pause the app from Android app info, then Unpause and relaunch so Continue works
-    again. This was captured with video and documented as a high-severity soft lock.
+    again. This was captured with video and documented as a high-severity soft lock. It was observed in one run (1/1), so further testing would be needed to establish broader reproducibility.
   </li>
 
   <li>
     <strong>Rewards audio tempo issue (RR-37):</strong> when locking the device on the Results/Rewards
     screen and then unlocking back into the game, the background music resumes at a noticeably
     faster tempo and feels off beat compared to pre-lock playback. UI and progression are not
-    impacted, so this is logged as a low-severity audio defect rather than a blocking issue.
+    impacted, so this is logged as a low-severity audio defect rather than a blocking issue (3/3 attempts).
   </li>
 
   <li>
@@ -770,7 +636,7 @@
 </ul>
 
 <p class="method-note">
-  See Metrics above for the full table of runs and references.
+  See the <a href="#workbook">complete workbook</a> for full run records, reproduction details and references.
 </p>
 
  <hr>
@@ -804,7 +670,7 @@
   <li><strong>Hiccups:</strong> None observed in either title</li>
 </ul>
 
-<table class="table-compare">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="table-compare">
   <thead>
     <tr>
       <th>Game</th>
@@ -890,9 +756,9 @@
     </tr>
 
   </tbody>
-</table>
+</table></div>
 
-<p><h3>🏁 Result and takeaway</h3></p>
+<h3 id="conclusion">🏁 Result and takeaway</h3>
 <p><strong>Result:</strong> Rebel Racing reaches driving fastest (<strong>4 taps</strong>). Asphalt 9’s HUD readability was stronger due to clearer labels and boxed text.</p>
 
 <p><strong>Takeaway:</strong> Rebel Racing’s core loop is faster but could benefit from improved readability in HUD elements, especially small unboxed text.</p>
@@ -945,44 +811,40 @@
 
     <hr>
 
-<h2 id="conclusion">🔚 Conclusion</h2>
+<section aria-labelledby="author">
+  <h2 id="author">Author</h2>
+  <p><strong>Kelina Cowell</strong> – Freelance Game QA Tester. Focused on structured exploratory testing, evidence-led bug reporting and player-facing risks.</p>
+  <p><a href="/education/">Education &amp; professional development</a> · <a href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</section>
 
-<p>
-  Exploratory and edge-case pass complete on <em>Rebel Racing</em> (Android, Moto g54 5G). I kept device coverage
-  realistic on a single phone, ran daily golden-path smoke checks, pushed interruptions, network changes and basic
-  scaling, and documented one high-impact rewards soft lock plus one low-severity audio issue, both with clear repro
-  and short 1080p evidence.
-</p>
+<hr>
 
-<ul>
-  <li>
-    <strong>Coverage delivered:</strong> launch → hub → race → rewards golden path, daily smoke runs, alarms and
-    notification interruptions, Home, app-close behaviour and screen lock/unlock, LTE and Wi-Fi switching, light
-    performance and device-feel checks, UI scaling and readability, a visual-only Bluestacks layout/aspect check,
-    and a peer-style UX benchmark against Asphalt 9.
-  </li>
-  <li>
-    <strong>Highest-impact finding:</strong> rewards soft lock after an alarm and app close that leaves the
-    <em>Continue</em> button unresponsive and effectively forces a kill or pause of the app (RR-1), plus a separate
-    low-severity audio issue where rewards BGM speeds up after lock/unlock (RR-37), and smaller UX risks around LTE
-    load delays and HUD readability.
-  </li>
-  <li>
-    <strong>Evidence maturity:</strong> every key finding is backed by short clips, workbook entries, and a simple
-    device and network matrix, with bug and STAR-style summaries that could be lifted straight into Jira.
-  </li>
-</ul>
+<section class="section faq-accordion" aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details><summary>What was the goal of this project?</summary><div class="faq-answer"><p>To demonstrate charter-based exploratory testing on an Android game, focusing on interruption recovery, daily smoke checks and player-facing risks.</p></div></details>
+  <details><summary>Which devices and networks did you test?</summary><div class="faq-answer"><p>Physical testing was conducted on a Moto g54 5G running Android 15 over Wi-Fi and LTE. BlueStacks was used for visual-only layout checks, not broad device compatibility or functional testing.</p></div></details>
+  <details><summary>What were the main findings?</summary><div class="faq-answer"><p>A high-severity Rewards soft lock after an alarm and app closure (observed 1/1) and a low-severity audio tempo change after screen lock/unlock (3/3). The soft lock had a documented Pause/Unpause workaround.</p></div></details>
+  <details><summary>Why is the soft lock important if it happened only once?</summary><div class="faq-answer"><p>The player could not proceed past the Rewards screen without an unusual OS-level workaround. The report includes the conditions, video evidence and single observed reproduction, so a developer can investigate without overstating its frequency.</p></div></details>
+  <details><summary>What documentation did you produce?</summary><div class="faq-answer"><p>A complete workbook containing test charters, session notes, bug log, daily smoke results, a device and network matrix, STAR summaries, and supporting videos and Jira examples.</p></div></details>
+  <details><summary>What would you test next?</summary><div class="faq-answer"><p>I would repeat the Rewards soft-lock scenario to investigate reproducibility, test interruption recovery on more physical Android devices, and expand coverage across different network conditions.</p></div></details>
+</section>
 
-<p>
-  <strong>Up next:</strong> I am moving on to a one week <em>Regression Testing</em> project on <em>Sworn</em> (PC).
-  This one is focused on verifying recent fixes against patch notes, checking save/load safety, session start/quit
-  flows, stamina and quest systems, UI readability, and catching any side effects introduced by the latest update.
-</p>
+<hr>
+
+<section aria-labelledby="related">
+  <h2 id="related">Related</h2>
+  <ul>
+    <li><a href="/game-qa-articles/exploratory-game-qa-testing.html">Exploratory Game QA testing article</a></li>
+    <li><a href="/qa-learning-projects/sworn/">Sworn – Regression Testing case study</a></li>
+  </ul>
+</section>
+
+<hr>
 
     <p class="cta-row" style="text-align:center;">
       <a class="cta-btn" href="mailto:kelinacowell.qa@gmail.com">Email Me</a>
       <a class="cta-btn" href="https://www.linkedin.com/in/kelina-cowell-qa-tester" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="cta-btn" href="/qa-learning-projects/" target="_blank" rel="noopener">Back to Manual Portfolio hub</a>
+      <a class="cta-btn" href="/qa-learning-projects/">Back to QA Learning Projects</a>
       <a class="cta-btn" href="https://kelinacowellqa.github.io/freelance-game-qa-services.html">QA Services</a>
     </p>
 
@@ -991,6 +853,7 @@
     <h2>📎 Disclaimer</h2>
     <p><em>This is a personal, non-commercial portfolio for educational and recruitment purposes. I’m not affiliated with or endorsed by any game studios or publishers. All trademarks, logos, and game assets are the property of their respective owners. Any screenshots or short clips are included solely to document testing outcomes. If anything here needs to be removed or credited differently, please contact me and I’ll update it promptly.</em></p>
   
+</main>
 <footer>
   <!-- keep your existing footer content here; or if you already have a <footer> earlier, remove this block -->
   <div class="wrap">© <script>document.write(new Date().getFullYear())</script> Kelina Cowell • QA Portfolio</div>
