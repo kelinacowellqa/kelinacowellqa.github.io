@@ -1,0 +1,38 @@
+/* Keyboard-only shortcut to the main page content. */
+body > .qa-skip-navigation {
+  position:fixed !important;
+  top:12px;
+  left:12px;
+  z-index:10000;
+  max-width:calc(100vw - 24px);
+  box-sizing:border-box;
+  padding:12px 18px !important;
+  clip-path:inset(50%);
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  white-space:nowrap;
+  background:#0f1215;
+  color:#00fff0;
+  border:2px solid #00fff0;
+  border-radius:8px;
+  font-weight:700;
+}
+body > .qa-skip-navigation:focus {
+  clip-path:none;
+  width:auto;
+  height:auto;
+  overflow:visible;
+  outline:2px solid #ffffff;
+  outline-offset:2px;
+  white-space:normal;
+}
+/* Respect the OS preference while preserving the default glow. */
+@media (prefers-reduced-motion: reduce) {
+  .hero img,
+  img[alt*="Portfolio Banner"],
+  .banner-pulse,
+  .hero::after {
+    animation:none !important;
+  }
+}

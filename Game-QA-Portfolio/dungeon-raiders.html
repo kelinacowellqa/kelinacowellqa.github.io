@@ -414,10 +414,21 @@
   
   <script data-goatcounter="https://kelina.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/assets/css/responsive-evidence.css?v=1">
+<link rel="stylesheet" href="/assets/css/skip-navigation.css?v=1">
+
+  <meta property="og:site_name" content="Kelina Cowell Game QA" />
+  <meta property="og:image:alt" content="Dungeon Raiders case study banner" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dungeon Raiders - Ongoing Embedded QA Case Study" />
+  <meta name="twitter:description" content="Ongoing embedded QA case study showing how Kelina Cowell supports Android QA, regression testing, mobile usability, UI stability, player-facing readability, and release support for Dungeon Raiders." />
+  <meta name="twitter:image" content="https://kelinacowellqa.github.io/assets/img/dungeon-raiders-header.png" />
+  <meta name="twitter:image:alt" content="Dungeon Raiders case study banner" />
 </head>
 
 <body>
-  <main class="wrap">
+<a class="qa-skip-navigation" href="#qa-main-content">Skip to main content</a>
+  <main id="qa-main-content" tabindex="-1" class="wrap">
 
 <header class="hero">
   <img src="https://kelinacowellqa.github.io/assets/img/dungeon-raiders-header.png"
@@ -495,25 +506,67 @@
   "url": "https://kelinacowellqa.github.io/Game-QA-Portfolio/dungeon-raiders.html",
   "name": "Dungeon Raiders: Ongoing Embedded QA Case Study",
   "inLanguage": "en-GB",
-  "author": { "@type": "Person", "name": "Kelina Cowell" },
+  "author": {
+    "@type": "Person",
+    "name": "Kelina Cowell",
+    "@id": "https://kelinacowellqa.github.io/#kelina-cowell"
+  },
   "isBasedOn": {
     "@type": "VideoGame",
     "name": "Dungeon Raiders",
-    "gamePlatform": ["Android"]
+    "gamePlatform": [
+      "Android"
+    ]
   },
   "about": [
-    { "@type": "Thing", "name": "Embedded QA" },
-    { "@type": "Thing", "name": "Game QA" },
-    { "@type": "Thing", "name": "Android QA" },
-    { "@type": "Thing", "name": "Mobile game testing" },
-    { "@type": "Thing", "name": "Regression testing" },
-    { "@type": "Thing", "name": "Fix validation" },
-    { "@type": "Thing", "name": "Player-focused exploratory testing" },
-    { "@type": "Thing", "name": "Patch-note targeted regression" },
-    { "@type": "Thing", "name": "UI stability" },
-    { "@type": "Thing", "name": "Gameplay readability" },
-    { "@type": "Thing", "name": "Save and resume persistence" },
-    { "@type": "Thing", "name": "Class and ability testing" }
+    {
+      "@type": "Thing",
+      "name": "Embedded QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Game QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Android QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Mobile game testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Regression testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Fix validation"
+    },
+    {
+      "@type": "Thing",
+      "name": "Player-focused exploratory testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Patch-note targeted regression"
+    },
+    {
+      "@type": "Thing",
+      "name": "UI stability"
+    },
+    {
+      "@type": "Thing",
+      "name": "Gameplay readability"
+    },
+    {
+      "@type": "Thing",
+      "name": "Save and resume persistence"
+    },
+    {
+      "@type": "Thing",
+      "name": "Class and ability testing"
+    }
   ],
   "keywords": [
     "embedded game QA",
@@ -530,12 +583,36 @@
     "structured QA reporting"
   ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Role", "value": "Head of QA" },
-    { "@type": "PropertyValue", "name": "Studio", "value": "Loom & Lore Interactive Games" },
-    { "@type": "PropertyValue", "name": "Platform", "value": "Android" },
-    { "@type": "PropertyValue", "name": "Status", "value": "Released with ongoing QA support" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Player-focused exploratory testing, patch-note targeted regression, fix validation, persistence testing, and Android mobile usability checks" },
-    { "@type": "PropertyValue", "name": "Credit", "value": "Head of QA Kelina Cowell" }
+    {
+      "@type": "PropertyValue",
+      "name": "Role",
+      "value": "Head of QA"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Studio",
+      "value": "Loom & Lore Interactive Games"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Platform",
+      "value": "Android"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Status",
+      "value": "Released with ongoing QA support"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Testing approach",
+      "value": "Player-focused exploratory testing, patch-note targeted regression, fix validation, persistence testing, and Android mobile usability checks"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Credit",
+      "value": "Head of QA Kelina Cowell"
+    }
   ]
 }
 </script>
@@ -731,7 +808,8 @@
     The timeline below shows how my QA coverage has expanded and shifted alongside the project's development.
   </p>
 
-  <table class="qa-timeline">
+  <div class="qa-scroll-table" role="region" tabindex="0" aria-label="QA coverage and development timeline (scrollable table)">
+<table class="qa-timeline">
     <thead>
       <tr>
         <th>Testing Area</th>
@@ -840,6 +918,7 @@
       </tr>
     </tbody>
   </table>
+</div>
 
   <p class="table-note">
     ✓ Tested during this period &nbsp;&nbsp; — Not tested or not a focus during this period

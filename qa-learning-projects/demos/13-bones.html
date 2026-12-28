@@ -187,10 +187,22 @@
 
   <script data-goatcounter="https://kelina.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/assets/css/responsive-evidence.css?v=1">
+<link rel="stylesheet" href="/assets/css/skip-navigation.css?v=1">
+
+  <meta property="og:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/13-bones-banner.png" />
+  <meta property="og:site_name" content="Kelina Cowell Game QA" />
+  <meta property="og:image:alt" content="13 BONES QA case study banner" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="13 BONES - QA Mini-Pass (PC)" />
+  <meta name="twitter:description" content="Focused QA mini-pass on 13 BONES beta 0.8.1 covering turn resolution, status effects, damage feedback, and player-facing clarity." />
+  <meta name="twitter:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/13-bones-banner.png" />
+  <meta name="twitter:image:alt" content="13 BONES QA case study banner" />
 </head>
 
 <body>
-  <main class="wrap">
+<a class="qa-skip-navigation" href="#qa-main-content">Skip to main content</a>
+  <main id="qa-main-content" tabindex="-1" class="wrap">
 
     <header class="hero">
       <img src="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/exploratory-qa-live-testing/demos-alphas-betas/13-bones-banner.png" alt="13 BONES QA Mini-Pass Banner">
@@ -226,18 +238,52 @@
   "url": "https://kelinacowellqa.github.io/qa-learning-projects/demos/13-bones.html",
   "name": "13 BONES: QA Mini-Pass",
   "inLanguage": "en-GB",
-  "author": { "@type": "Person", "name": "Kelina Cowell" },
-  "isBasedOn": { "@type": "VideoGame", "name": "13 BONES" },
+  "author": {
+    "@type": "Person",
+    "name": "Kelina Cowell",
+    "@id": "https://kelinacowellqa.github.io/#kelina-cowell"
+  },
+  "isBasedOn": {
+    "@type": "VideoGame",
+    "name": "13 BONES"
+  },
   "about": [
-    { "@type": "Thing", "name": "Manual QA" },
-    { "@type": "Thing", "name": "Exploratory testing" },
-    { "@type": "Thing", "name": "Game QA" },
-    { "@type": "Thing", "name": "Turn resolution" },
-    { "@type": "Thing", "name": "Status effects" },
-    { "@type": "Thing", "name": "Card upgrade clarity" },
-    { "@type": "Thing", "name": "Damage feedback" },
-    { "@type": "Thing", "name": "Player-facing feedback" },
-    { "@type": "Thing", "name": "Evidence capture" }
+    {
+      "@type": "Thing",
+      "name": "Manual QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Exploratory testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Game QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Turn resolution"
+    },
+    {
+      "@type": "Thing",
+      "name": "Status effects"
+    },
+    {
+      "@type": "Thing",
+      "name": "Card upgrade clarity"
+    },
+    {
+      "@type": "Thing",
+      "name": "Damage feedback"
+    },
+    {
+      "@type": "Thing",
+      "name": "Player-facing feedback"
+    },
+    {
+      "@type": "Thing",
+      "name": "Evidence capture"
+    }
   ],
   "timeRequired": "P1D",
   "keywords": [
@@ -257,14 +303,46 @@
     "bug reporting"
   ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Platform", "value": "PC (Windows 11)" },
-    { "@type": "PropertyValue", "name": "Build", "value": "0.8.1 Beta, pre-Steam demo" },
-    { "@type": "PropertyValue", "name": "Timebox", "value": "Short focused QA mini-pass" },
-    { "@type": "PropertyValue", "name": "Tested date", "value": "2026-05-04" },
-    { "@type": "PropertyValue", "name": "Scope", "value": "Turn resolution, status effect clarity, card upgrade visibility, and damage feedback" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Charter-driven QA mini-pass focused on system stability and player-facing clarity" },
-    { "@type": "PropertyValue", "name": "Evidence approach", "value": "QA workbook, session notes, bug log, risk matrix, one-line summary, and short video evidence" },
-    { "@type": "PropertyValue", "name": "Issues logged", "value": "1 player clarity issue" }
+    {
+      "@type": "PropertyValue",
+      "name": "Platform",
+      "value": "PC (Windows 11)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Build",
+      "value": "0.8.1 Beta, pre-Steam demo"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Timebox",
+      "value": "Short focused QA mini-pass"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Tested date",
+      "value": "2026-05-04"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Scope",
+      "value": "Turn resolution, status effect clarity, card upgrade visibility, and damage feedback"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Testing approach",
+      "value": "Charter-driven QA mini-pass focused on system stability and player-facing clarity"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Evidence approach",
+      "value": "QA workbook, session notes, bug log, risk matrix, one-line summary, and short video evidence"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Issues logged",
+      "value": "1 player clarity issue"
+    }
   ]
 }
 </script>
@@ -403,7 +481,8 @@
 
     <h2 id="core-findings">📌 Key Findings</h2>
 
-    <table>
+    <div class="qa-scroll-table" role="region" tabindex="0" aria-label="Key findings (scrollable table)">
+<table>
       <thead>
         <tr>
           <th>Area</th>
@@ -429,6 +508,7 @@
         </tr>
       </tbody>
     </table>
+</div>
 
     <hr>
 
@@ -448,7 +528,8 @@ Feedback received from the developer following this QA pass:
 
     <h2 id="bugs-logged">🐞 Bugs Logged</h2>
 
-    <table class="table-compare">
+    <div class="qa-scroll-table" role="region" tabindex="0" aria-label="Bugs logged (scrollable table)">
+<table class="table-compare">
       <thead>
         <tr>
           <th>ID</th>
@@ -473,6 +554,7 @@ Feedback received from the developer following this QA pass:
         </tr>
       </tbody>
     </table>
+</div>
 
    <p class="method-note bug-log-note">
   Full bug log with repro steps, expected vs actual, and evidence:
@@ -489,7 +571,8 @@ Feedback received from the developer following this QA pass:
 
     <h2 id="risk-assessment">🧠 Risk Assessment & System Coverage</h2>
 
-    <table>
+    <div class="qa-scroll-table" role="region" tabindex="0" aria-label="Risk assessment and system coverage (scrollable table)">
+<table>
       <thead>
         <tr>
           <th>System Area</th>
@@ -531,6 +614,7 @@ Feedback received from the developer following this QA pass:
         </tr>
       </tbody>
     </table>
+</div>
 
     <hr>
 

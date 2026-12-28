@@ -90,9 +90,24 @@
     opacity: 1 !important;
   }
 </style>
+<link rel="stylesheet" href="/assets/css/skip-navigation.css?v=1">
+
+  <meta property="og:title" content="Rebel Racing Mobile Game QA Case Study | Kelina Cowell" />
+  <meta property="og:description" content="Rebel Racing mobile Game QA case study by Kelina Cowell: charter-based exploratory testing, Android interruption and recovery testing, two documented defects, network and accessibility observations." />
+  <meta property="og:url" content="https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_header.jpg" />
+  <meta property="og:site_name" content="Kelina Cowell Game QA" />
+  <meta property="og:image:alt" content="Rebel Racing case study banner" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rebel Racing Mobile Game QA Case Study | Kelina Cowell" />
+  <meta name="twitter:description" content="Rebel Racing mobile Game QA case study by Kelina Cowell: charter-based exploratory testing, Android interruption and recovery testing, two documented defects, network and accessibility observations." />
+  <meta name="twitter:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/RR_header.jpg" />
+  <meta name="twitter:image:alt" content="Rebel Racing case study banner" />
 </head>
 <body>
-  <main class="wrap">
+<a class="qa-skip-navigation" href="#qa-main-content">Skip to main content</a>
+  <main id="qa-main-content" tabindex="-1" class="wrap">
 
     <!-- Hero -->
   <header class="hero">
@@ -145,15 +160,40 @@
   "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/",
   "name": "Rebel Racing: Charter-based Exploratory & Edge-Case Testing (Mobile)",
   "inLanguage": "en-GB",
-  "author": { "@type": "Person", "name": "Kelina Cowell" },
-  "isBasedOn": { "@type": "VideoGame", "name": "Rebel Racing" },
+  "author": {
+    "@type": "Person",
+    "name": "Kelina Cowell",
+    "@id": "https://kelinacowellqa.github.io/#kelina-cowell"
+  },
+  "isBasedOn": {
+    "@type": "VideoGame",
+    "name": "Rebel Racing"
+  },
   "about": [
-    { "@type": "Thing", "name": "Manual QA" },
-    { "@type": "Thing", "name": "Exploratory testing" },
-    { "@type": "Thing", "name": "Edge-case testing" },
-    { "@type": "Thing", "name": "Bug reporting" },
-    { "@type": "Thing", "name": "Evidence capture" },
-    { "@type": "Thing", "name": "Interruption and recovery testing" }
+    {
+      "@type": "Thing",
+      "name": "Manual QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Exploratory testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Edge-case testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Bug reporting"
+    },
+    {
+      "@type": "Thing",
+      "name": "Evidence capture"
+    },
+    {
+      "@type": "Thing",
+      "name": "Interruption and recovery testing"
+    }
   ],
   "timeRequired": "P7D",
   "keywords": [
@@ -178,34 +218,109 @@
     "logcat"
   ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Platform", "value": "Android (Mobile)" },
-    { "@type": "PropertyValue", "name": "Environment", "value": "Moto g54 5G (Android 15) + BlueStacks 5 (visual-only)" },
-    { "@type": "PropertyValue", "name": "Timebox", "value": "1 week (solo)" },
-    { "@type": "PropertyValue", "name": "App build", "value": "27.01.18975" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Charter-based exploratory and edge-case testing focused on interruptions, rewards flow, and state recovery" },
-    { "@type": "PropertyValue", "name": "Evidence approach", "value": "scrcpy capture, OBS clips, ADB/logcat notes, workbook traceability" }
-
+    {
+      "@type": "PropertyValue",
+      "name": "Platform",
+      "value": "Android (Mobile)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Environment",
+      "value": "Moto g54 5G (Android 15) + BlueStacks 5 (visual-only)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Timebox",
+      "value": "1 week (solo)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "App build",
+      "value": "27.01.18975"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Testing approach",
+      "value": "Charter-based exploratory and edge-case testing focused on interruptions, rewards flow, and state recovery"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Evidence approach",
+      "value": "scrcpy capture, OBS clips, ADB/logcat notes, workbook traceability"
+    }
   ],
   "workExample": [
-    { "@type": "CreativeWork", "name": "QA workbook (Google Sheets)", "url": "https://docs.google.com/spreadsheets/d/1t8ygM7So4BDj-dJcvd9GC-uyEmycDUg8/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true" },
-    { "@type": "CreativeWork", "name": "QA workbook (PDF export)", "url": "https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/Rebel_Racing_QA_Exploritoray_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf" },
-    { "@type": "CreativeWork", "name": "Evidence & Media section", "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#evidence" },
-    { "@type": "CreativeWork", "name": "Workbook links", "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#workbook" },
-    { "@type": "CreativeWork", "name": "Bugs table", "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#bugs" }
+    {
+      "@type": "CreativeWork",
+      "name": "QA workbook (Google Sheets)",
+      "url": "https://docs.google.com/spreadsheets/d/1t8ygM7So4BDj-dJcvd9GC-uyEmycDUg8/edit?usp=sharing&ouid=101337383007576779931&rtpof=true&sd=true"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "QA workbook (PDF export)",
+      "url": "https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/rebel-racing/media/Rebel_Racing_QA_Exploritoray_Workbook_Android_Kelina_Cowell_PORTFOLIO.pdf"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Evidence & Media section",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#evidence"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Workbook links",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#workbook"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Bugs table",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/rebel-racing/#bugs"
+    }
   ],
   "hasPart": [
     {
       "@type": "ItemList",
       "name": "Skills demonstrated",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Charter-based exploratory testing" },
-        { "@type": "ListItem", "position": 2, "name": "Edge-case and interruption testing" },
-        { "@type": "ListItem", "position": 3, "name": "State recovery verification" },
-        { "@type": "ListItem", "position": 4, "name": "Bug reporting with reproducible steps" },
-        { "@type": "ListItem", "position": 5, "name": "Repro rate notes for low-frequency issues" },
-        { "@type": "ListItem", "position": 6, "name": "Evidence capture (scrcpy/OBS, screenshots)" },
-        { "@type": "ListItem", "position": 7, "name": "Environment and network variation notes" },
-        { "@type": "ListItem", "position": 8, "name": "Clear written communication for triage" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Charter-based exploratory testing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Edge-case and interruption testing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "State recovery verification"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bug reporting with reproducible steps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Repro rate notes for low-frequency issues"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Evidence capture (scrcpy/OBS, screenshots)"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Environment and network variation notes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Clear written communication for triage"
+        }
       ]
     }
   ]

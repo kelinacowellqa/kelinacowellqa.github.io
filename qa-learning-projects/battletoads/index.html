@@ -89,9 +89,24 @@
     opacity: 1 !important;
   }
 </style>
+<link rel="stylesheet" href="/assets/css/skip-navigation.css?v=1">
+
+  <meta property="og:title" content="Battletoads Functional Game QA Case Study | Kelina Cowell" />
+  <meta property="og:description" content="Battletoads PC Game Pass functional QA case study by Kelina Cowell: 11 test cases, 18 test runs, four reproducible high-severity input ownership defects and supporting Jira evidence." />
+  <meta property="og:url" content="https://kelinacowellqa.github.io/qa-learning-projects/battletoads/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/media/battletoads-header-hero-banner.webp" />
+  <meta property="og:site_name" content="Kelina Cowell Game QA" />
+  <meta property="og:image:alt" content="Battletoads case study banner" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Battletoads Functional Game QA Case Study | Kelina Cowell" />
+  <meta name="twitter:description" content="Battletoads PC Game Pass functional QA case study by Kelina Cowell: 11 test cases, 18 test runs, four reproducible high-severity input ownership defects and supporting Jira evidence." />
+  <meta name="twitter:image" content="https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/media/battletoads-header-hero-banner.webp" />
+  <meta name="twitter:image:alt" content="Battletoads case study banner" />
 </head>
 <body>
-  <main class="wrap">
+<a class="qa-skip-navigation" href="#qa-main-content">Skip to main content</a>
+  <main id="qa-main-content" tabindex="-1" class="wrap">
 
     <!-- Hero -->
     <header class="hero">
@@ -144,14 +159,36 @@
   "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/",
   "name": "Battletoads: Functional Testing (PC Game Pass)",
   "inLanguage": "en-GB",
-  "author": { "@type": "Person", "name": "Kelina Cowell" },
-  "isBasedOn": { "@type": "VideoGame", "name": "Battletoads" },
+  "author": {
+    "@type": "Person",
+    "name": "Kelina Cowell",
+    "@id": "https://kelinacowellqa.github.io/#kelina-cowell"
+  },
+  "isBasedOn": {
+    "@type": "VideoGame",
+    "name": "Battletoads"
+  },
   "about": [
-    { "@type": "Thing", "name": "Manual QA" },
-    { "@type": "Thing", "name": "Functional testing" },
-    { "@type": "Thing", "name": "Bug reporting" },
-    { "@type": "Thing", "name": "Evidence capture" },
-    { "@type": "Thing", "name": "Input ownership" }
+    {
+      "@type": "Thing",
+      "name": "Manual QA"
+    },
+    {
+      "@type": "Thing",
+      "name": "Functional testing"
+    },
+    {
+      "@type": "Thing",
+      "name": "Bug reporting"
+    },
+    {
+      "@type": "Thing",
+      "name": "Evidence capture"
+    },
+    {
+      "@type": "Thing",
+      "name": "Input ownership"
+    }
   ],
   "timeRequired": "P7D",
   "keywords": [
@@ -168,36 +205,124 @@
     "Jira"
   ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Platform", "value": "PC (Game Pass)" },
-    { "@type": "PropertyValue", "name": "OS", "value": "Windows 11" },
-    { "@type": "PropertyValue", "name": "Display", "value": "1920×1080 @ 144Hz" },
-    { "@type": "PropertyValue", "name": "Timebox", "value": "1 week (solo)" },
-    { "@type": "PropertyValue", "name": "Tested dates", "value": "2025-10-27 to 2025-11-01" },
-    { "@type": "PropertyValue", "name": "Testing approach", "value": "Manual functional testing focused on core gameplay flows and input ownership" },
-    { "@type": "PropertyValue", "name": "Evidence approach", "value": "Short video clips with timestamps, screenshots, workbook traceability" },
-    { "@type": "PropertyValue", "name": "Defects logged", "value": "4" },
-    { "@type": "PropertyValue", "name": "Repro consistency", "value": "100% (across 4 issues)" }
+    {
+      "@type": "PropertyValue",
+      "name": "Platform",
+      "value": "PC (Game Pass)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "OS",
+      "value": "Windows 11"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Display",
+      "value": "1920×1080 @ 144Hz"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Timebox",
+      "value": "1 week (solo)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Tested dates",
+      "value": "2025-10-27 to 2025-11-01"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Testing approach",
+      "value": "Manual functional testing focused on core gameplay flows and input ownership"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Evidence approach",
+      "value": "Short video clips with timestamps, screenshots, workbook traceability"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Defects logged",
+      "value": "4"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Repro consistency",
+      "value": "100% (across 4 issues)"
+    }
   ],
   "workExample": [
-    { "@type": "CreativeWork", "name": "QA workbook (Google Sheets)", "url": "https://docs.google.com/spreadsheets/d/17_BCpZrtCTItn-ieGcG1PExIGnlLe1Bg/edit?usp=sharing" },
-    { "@type": "CreativeWork", "name": "QA workbook (PDF export)", "url": "https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/bug_reports/Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf" },
-    { "@type": "CreativeWork", "name": "Evidence & Media section", "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#evidence" },
-    { "@type": "CreativeWork", "name": "Workbook links", "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#workbook" },
-    { "@type": "CreativeWork", "name": "Bugs table", "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#bugs" }
+    {
+      "@type": "CreativeWork",
+      "name": "QA workbook (Google Sheets)",
+      "url": "https://docs.google.com/spreadsheets/d/17_BCpZrtCTItn-ieGcG1PExIGnlLe1Bg/edit?usp=sharing"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "QA workbook (PDF export)",
+      "url": "https://kelinacowellqa.github.io/Manual-QA-Portfolio-Kelina-Cowell/projects/battletoads/bug_reports/Battletoads_QA_Functional_TestPlan_PCGamePass_Kelina_Cowell_PORTFOLIO.pdf"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Evidence & Media section",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#evidence"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Workbook links",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#workbook"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Bugs table",
+      "url": "https://kelinacowellqa.github.io/qa-learning-projects/battletoads/#bugs"
+    }
   ],
   "hasPart": [
     {
       "@type": "ItemList",
       "name": "Skills demonstrated",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Manual functional testing" },
-        { "@type": "ListItem", "position": 2, "name": "Test planning and structured coverage" },
-        { "@type": "ListItem", "position": 3, "name": "Bug reporting with reproducible steps" },
-        { "@type": "ListItem", "position": 4, "name": "Expected vs actual documentation" },
-        { "@type": "ListItem", "position": 5, "name": "Evidence capture (video and screenshots)" },
-        { "@type": "ListItem", "position": 6, "name": "Traceability using a QA workbook" },
-        { "@type": "ListItem", "position": 7, "name": "Timeboxed execution and prioritisation" },
-        { "@type": "ListItem", "position": 8, "name": "Clear written communication for developers" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Manual functional testing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Test planning and structured coverage"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bug reporting with reproducible steps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Expected vs actual documentation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Evidence capture (video and screenshots)"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Traceability using a QA workbook"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Timeboxed execution and prioritisation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Clear written communication for developers"
+        }
       ]
     }
   ]
